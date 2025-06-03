@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[2065],{82065:function(e,u,a){e.exports=a.p+"static/media/Pill.98a63341aa1403591714.md"}}]);

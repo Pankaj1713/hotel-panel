@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[272],{30272:function(e,c,u){e.exports=u.p+"static/media/SplineArea.9ebfc8e61d394cac6689.md"}}]);

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[6],{80006:function(e,c,u){e.exports=u.p+"static/media/DateViewCount.6c0f0b960c0cbedba469.md"}}]);

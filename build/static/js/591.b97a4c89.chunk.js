@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[591],{30591:function(e,u,c){e.exports=c.p+"static/media/GroupedBar.27fe9ab34b20b794eb31.md"}}]);

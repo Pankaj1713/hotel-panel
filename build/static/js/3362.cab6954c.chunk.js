@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[3362],{13362:function(e,a,u){e.exports=u.p+"static/media/LabelExtra.5b71ace70a75069a661a.md"}}]);

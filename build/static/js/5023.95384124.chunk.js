@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[5023],{45023:function(e,u,a){e.exports=a.p+"static/media/ChoroplethMap.27f1a4041b552da7b1d9.md"}}]);

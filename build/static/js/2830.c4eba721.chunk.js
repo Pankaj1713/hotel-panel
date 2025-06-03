@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[2830],{2830:function(e,u,s){e.exports=s.p+"static/media/Closable.d692de9ff3f661e69b42.md"}}]);

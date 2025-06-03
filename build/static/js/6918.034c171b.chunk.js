@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[6918],{56918:function(e,c,i){e.exports=i.p+"static/media/NotificationType.dbbb4adf386c8f0a505f.md"}}]);

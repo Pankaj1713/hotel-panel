@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[237],{30237:function(e,u,c){e.exports=c.p+"static/media/ControlledTabs.b7cbbe678d3b9e85737f.md"}}]);

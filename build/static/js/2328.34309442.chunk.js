@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[2328],{2328:function(e,u,c){e.exports=c.p+"static/media/AlertToast.7c6ef839923e8ef40f53.md"}}]);

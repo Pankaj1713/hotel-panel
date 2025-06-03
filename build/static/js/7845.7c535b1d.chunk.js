@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[7845],{7845:function(e,u,c){e.exports=c.p+"static/media/Icon.dd1a2ef44867af972200.md"}}]);

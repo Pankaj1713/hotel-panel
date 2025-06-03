@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[5218],{75218:function(e,u,f){e.exports=f.p+"static/media/CustomToggle.f9c7f10ff7f5d90f96ba.md"}}]);

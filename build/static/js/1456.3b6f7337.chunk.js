@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[1456],{1456:function(e,c,u){e.exports=u.p+"static/media/Disabled.cfa369c94b879fa6f195.md"}}]);

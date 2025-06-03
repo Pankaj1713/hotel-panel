@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[3106],{63106:function(e,c,u){e.exports=u.p+"static/media/PaginationTable.26df7835a3f7f3c776c9.md"}}]);

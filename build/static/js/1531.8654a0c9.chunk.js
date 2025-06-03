@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[1531],{71531:function(e,u,c){e.exports=c.p+"static/media/Affix.68b2d3386964d431f212.md"}}]);

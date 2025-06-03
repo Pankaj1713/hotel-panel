@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[7022],{17022:function(e,u,c){e.exports=c.p+"static/media/MapChartWithTexture.142f8c0a5c2a6d16f697.md"}}]);

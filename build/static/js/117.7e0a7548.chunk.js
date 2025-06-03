@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[117],{117:function(c,e,u){c.exports=u.p+"static/media/Inputtable.83a6cc0d417fb97c705d.md"}}]);

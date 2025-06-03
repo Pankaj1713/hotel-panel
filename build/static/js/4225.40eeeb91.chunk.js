@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[4225],{64225:function(e,t,u){e.exports=u.p+"static/media/MapChartWithTooltip.d7b4d9ebc8d903d7bf1f.md"}}]);

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[4800],{74800:function(c,e,a){c.exports=a.p+"static/media/BasicWorldMap.968aeecf0c49c3a7adc1.md"}}]);

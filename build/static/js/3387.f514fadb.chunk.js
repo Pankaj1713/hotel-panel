@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[3387],{33387:function(e,s,u){e.exports=u.p+"static/media/ExtraClass.d0980bfb6868c02fe394.md"}}]);

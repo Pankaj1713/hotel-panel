@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[2505],{52505:function(c,e,n){c.exports=n.p+"static/media/BasicAnnotation.c43c168d477ae925b912.md"}}]);

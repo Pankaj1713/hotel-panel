@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[6272],{16272:function(e,u,c){e.exports=c.p+"static/media/DropdownItemVariant.0d05b6f910178e7ca460.md"}}]);

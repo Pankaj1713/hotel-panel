@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[1203],{61203:function(e,c,u){e.exports=u.p+"static/media/Vertical.5f9410b48dc4fde46ded.md"}}]);

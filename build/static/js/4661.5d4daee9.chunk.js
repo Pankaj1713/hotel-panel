@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[4661],{4661:function(e,u,a){e.exports=a.p+"static/media/CustomIndicator.90d06e4e50c3abaa01a7.md"}}]);

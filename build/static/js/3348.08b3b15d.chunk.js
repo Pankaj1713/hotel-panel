@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[3348],{83348:function(e,t,u){e.exports=u.p+"static/media/GridTemplateStartEnd.ff446f658be57fdcb248.md"}}]);

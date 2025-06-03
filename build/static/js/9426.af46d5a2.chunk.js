@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[9426],{81832:function(e,u,c){e.exports=c.p+"static/media/Editable.84747555f531bd3c1e9b.md"}}]);

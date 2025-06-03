@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[4961],{44961:function(e,u,a){e.exports=a.p+"static/media/DisabledCertainDate.db86f3a4d3e19f7141b0.md"}}]);

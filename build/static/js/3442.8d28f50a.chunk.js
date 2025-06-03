@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[3442],{13442:function(e,u,c){e.exports=c.p+"static/media/CustomMarker.a52325f3017c101ca27f.md"}}]);
