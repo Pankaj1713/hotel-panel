@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[4927],{74927:function(e,t,s){e.exports=s.p+"static/media/ChoroplethQuantile.54d6aefae606499ae2ff.md"}}]);

@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[1268],{61268:function(e,u,t){e.exports=t.p+"static/media/ClearButton.8686889bd56840b53f8e.md"}}]);

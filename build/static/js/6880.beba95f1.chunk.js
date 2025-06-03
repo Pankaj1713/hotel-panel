@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[6880],{86880:function(e,u,c){e.exports=c.p+"static/media/TextOverflow.9309c4a723435015bff7.md"}}]);

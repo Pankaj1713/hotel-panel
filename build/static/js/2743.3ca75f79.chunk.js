@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[2743],{2743:function(e,s,i){e.exports=i.p+"static/media/SimplePie.8afdfea273930e254bab.md"}}]);

@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[2021],{12021:function(e,a,u){e.exports=u.p+"static/media/Textarea.65940eb1fb2689ae27aa.md"}}]);

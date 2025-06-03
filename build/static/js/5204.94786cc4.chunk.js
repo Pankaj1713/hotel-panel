@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[5204],{95204:function(e,u,i){e.exports=i.p+"static/media/BreakpointsMediaQueries.8af1e4d295b3f460f5b2.md"}}]);

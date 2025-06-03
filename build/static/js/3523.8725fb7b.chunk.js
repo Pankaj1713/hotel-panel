@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[3523],{63523:function(e,s,t){e.exports=t.p+"static/media/StackedColumn.50220da90eaf741d43e4.md"}}]);

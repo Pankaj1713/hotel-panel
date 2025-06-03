@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[6881],{86881:function(e,s,t){e.exports=t.p+"static/media/GridTemplateColumns.044b8fc0e7824bbe1df7.md"}}]);

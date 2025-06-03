@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[3661],{63661:function(e,c,u){e.exports=u.p+"static/media/BasicMarker.ad88cfd03286823f902b.md"}}]);

@@ -11,6 +11,9 @@ export function postApi(endpoint, payload) {
 export function putApi(endpoint, payload) {
   return BaseService.put(endpoint, payload).then((res) => res?.data);
 }
+export function deleteApi(endpoint, payload) {
+  return BaseService.delete(endpoint, payload).then((res) => res?.data);
+}
 
 export async function apiGetNotificationCount() {
   return ApiService.fetchData({

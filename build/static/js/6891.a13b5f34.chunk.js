@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[6891],{66891:function(e,u,c){e.exports=c.p+"static/media/WithRouterLink.afc25fb11f4941a9b9f1.md"}}]);

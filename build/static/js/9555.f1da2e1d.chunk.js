@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[9555],{39555:function(e,i,u){e.exports=u.p+"static/media/Notification.f24f9e1701a6719268b9.md"}}]);

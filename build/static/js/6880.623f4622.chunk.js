@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[6880],{86880:function(e,s,t){e.exports=t.p+"static/media/TextOverflow.9309c4a723435015bff7.md"}}]);

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[8880],{8880:function(t,e,f){t.exports=f.p+"static/media/EuropeMapWithGraticule.fb36f01a7df453b27cdf.md"}}]);

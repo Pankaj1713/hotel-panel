@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[7862],{87862:function(e,n,u){e.exports=u.p+"static/media/ZoomingAndPannning.be70ed6e71c687d1d3aa.md"}}]);

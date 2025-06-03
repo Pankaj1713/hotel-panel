@@ -29,4 +29,5 @@ export const APIS = {
   RESTAURANTS_LIST: "/admin/users",
   SUBSCRIPTIONS: "admin/subscriptions",
   BLOCK: "/admin/userAction",
+  DELETE_USER: "/admin/deleteUser",
 };

@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[5762],{45762:function(c,e,u){c.exports=u.p+"static/media/GridRowStartEnd.5804349bc4c7fc4ec030.md"}}]);

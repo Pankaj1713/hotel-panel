@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[4174],{54174:function(e,c,a){e.exports=a.p+"static/media/StaticBackdrop.7eb5da31a67bbd16face.md"}}]);

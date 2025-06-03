@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[9849],{39849:function(e,u,a){e.exports=a.p+"static/media/HeaderFooterBorder.a68e3a906f2f92d986f6.md"}}]);

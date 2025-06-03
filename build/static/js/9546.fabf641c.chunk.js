@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[9546],{9546:function(e,u,c){e.exports=c.p+"static/media/Resizable.e269aed99ef6f90c509e.md"}}]);

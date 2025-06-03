@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[4510],{44510:function(e,c,u){e.exports=u.p+"static/media/SchemaValidation.17c79b1ec0413e13cb6d.md"}}]);

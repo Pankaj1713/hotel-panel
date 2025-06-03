@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[3406],{53406:function(e,c,u){e.exports=u.p+"static/media/Creatable.99788c134a5d3dc0d5a9.md"}}]);

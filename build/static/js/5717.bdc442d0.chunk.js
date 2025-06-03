@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[5717],{65717:function(u,e,c){u.exports=c.p+"static/media/GridAutoColumns.321165cdb4abbc7daeab.md"}}]);

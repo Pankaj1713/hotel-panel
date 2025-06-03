@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[784],{10784:function(e,u,c){e.exports=c.p+"static/media/Color.3ba4728bebd0f1d16a66.md"}}]);

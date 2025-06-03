@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[492],{10492:function(e,c,u){e.exports=u.p+"static/media/Animation.bcbfee39ab9799c8e22e.md"}}]);

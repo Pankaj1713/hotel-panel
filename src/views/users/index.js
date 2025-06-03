@@ -3,12 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { Avatar, Badge, Button, Dialog } from "components/ui";
 import { AdaptableCard, DataTable } from "components/shared";
 import TableSearchBar from "components/ui/TableSearchBar";
-import StatusDialogBox from "components/custom/status";
-import { HiOutlinePlusCircle, HiTrash, HiEye } from "react-icons/hi";
-import useThemeClass from "utils/hooks/useThemeClass";
-import { getApi, putApi } from "services/CommonService";
-import { APIS, BLOCK_STATUS_ENUMS } from "constants/api.constant";
-import hasPermisson, { ACCESS, MODULE, newColumn } from "utils/hasPermission";
+import { HiTrash } from "react-icons/hi";
+import { deleteApi, getApi, putApi } from "services/CommonService";
+import { APIS } from "constants/api.constant";
 
 const statusColor = {
   false: "bg-red-500",
@@ -23,11 +20,11 @@ const Restaurant = () => {
   const [limit, setLimit] = useState(10);
   const [totalCount, setTotalCount] = useState(0);
   const [refresh, setRefresh] = useState(false);
+  const [showBlockModal, setShowBlockModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
 
   const navigate = useNavigate();
-  const { textTheme } = useThemeClass();
 
   useEffect(() => {
     fetchCustomers();
@@ -55,14 +52,23 @@ const Restaurant = () => {
       await putApi(APIS.BLOCK, {
         userId: user._id,
       });
+      setShowBlockModal(false);
+      setRefresh((prev) => !prev);
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
+  const handleDelete = async (user, isDelete = false) => {
+    const params = `${APIS.DELETE_USER}/?_id=${user._id}`;
+    console.log({ params });
+    try {
+      await deleteApi(params);
       setShowDeleteModal(false);
       setRefresh((prev) => !prev);
     } catch (error) {
       console.error("Error:", error);
     }
   };
-
-  console.log({ showDeleteModal });
 
   const columns = [
     {
@@ -95,7 +101,7 @@ const Restaurant = () => {
       ),
     },
     {
-      Header: "Block/Unblock",
+      Header: "Active/Inactive",
       accessor: "isBlocked",
       Cell: ({ row }) => {
         const isBlocked = row.original.isBlocked;
@@ -106,10 +112,10 @@ const Restaurant = () => {
             className={isBlocked ? "bg-green-500" : "bg-red-500"}
             onClick={() => {
               setSelectedUser(user);
-              setShowDeleteModal(true);
+              setShowBlockModal(true);
             }}
           >
-            {isBlocked ? "Unblock" : "Block"}
+            {isBlocked ? "Inactive" : "Active"}
           </Button>
         );
       },
@@ -123,16 +129,13 @@ const Restaurant = () => {
         return (
           <div className="flex items-center gap-2">
             <Button size="sm" variant="link">
-              <HiTrash size={20} />
-            </Button>
-            <Button
-              size="sm"
-              variant="link"
-              onClick={() =>
-                navigate("/app/restaurant-details", { state: { user } })
-              }
-            >
-              <HiEye size={20} />
+              <HiTrash
+                size={20}
+                onClick={() => {
+                  setSelectedUser(user);
+                  setShowDeleteModal(true);
+                }}
+              />
             </Button>
           </div>
         );
@@ -168,11 +171,25 @@ const Restaurant = () => {
         />
       </AdaptableCard>
 
+      {showBlockModal && (
+        <Dialog
+          isOpen={showBlockModal}
+          onClose={() => setShowBlockModal(false)}
+          onConfirm={() => handleBlockUnblock(selectedUser)}
+          title="Delete User"
+          confirmButtonText="Yes"
+          confirmButtonColor="red"
+        >
+          Are you sure you want to{" "}
+          {selectedUser?.isBlocked ? "Active" : "Inactive"} this restaurant?
+        </Dialog>
+      )}
+
       {showDeleteModal && (
         <Dialog
           isOpen={showDeleteModal}
           onClose={() => setShowDeleteModal(false)}
-          onConfirm={() => handleBlockUnblock(selectedUser)}
+          onConfirm={() => handleDelete(selectedUser)}
           title="Delete User"
           confirmButtonText="Yes"
           confirmButtonColor="red"

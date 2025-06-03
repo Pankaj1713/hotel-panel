@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[7195],{37195:function(e,a,c){e.exports=c.p+"static/media/AvatarImage.fb4722d4a69f058fabcc.md"}}]);

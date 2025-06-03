@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[1585],{11585:function(e,u,c){e.exports=c.p+"static/media/Localization.56fad895d996b0f80472.md"}}]);

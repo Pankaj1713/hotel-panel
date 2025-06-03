@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[1191],{1191:function(e,c,u){e.exports=u.p+"static/media/Placement.ad66a58247fcd091ba9e.md"}}]);

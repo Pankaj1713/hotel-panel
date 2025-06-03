@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[960],{20960:function(e,a,s){e.exports=s.p+"static/media/UsaStatesMapWithLabels.07d8c314a2eb4359a5d2.md"}}]);

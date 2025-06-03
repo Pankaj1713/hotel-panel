@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[5035],{15035:function(e,c,u){e.exports=u.p+"static/media/Circle.e6ee3e2ce7c495c5d92c.md"}}]);

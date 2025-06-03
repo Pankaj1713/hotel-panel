@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[6881],{86881:function(e,u,c){e.exports=c.p+"static/media/GridTemplateColumns.044b8fc0e7824bbe1df7.md"}}]);

@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[2111],{71293:function(e,u,c){e.exports=c.p+"static/media/HoverFocus.9fb5e781e89483bae9b2.md"}}]);

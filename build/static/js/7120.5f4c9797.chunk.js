@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[7120],{87120:function(e,c,u){e.exports=u.p+"static/media/CollapsableMenuItem.7ce0247b2cff49ecf94d.md"}}]);

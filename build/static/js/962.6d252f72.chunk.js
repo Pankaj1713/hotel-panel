@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[962],{60962:function(e,u,s){e.exports=s.p+"static/media/DashedLine.a411741b16f595f7b087.md"}}]);

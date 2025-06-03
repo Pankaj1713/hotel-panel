@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[9405],{69405:function(e,u,c){e.exports=c.p+"static/media/Graticule.0139e3de281a8cd84101.md"}}]);

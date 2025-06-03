@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[3590],{23590:function(s,e,f){s.exports=f.p+"static/media/Basic.72adf5b6b0d994bd3fef.md"}}]);

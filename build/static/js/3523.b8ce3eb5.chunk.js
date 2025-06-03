@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[3523],{63523:function(e,u,c){e.exports=c.p+"static/media/StackedColumn.50220da90eaf741d43e4.md"}}]);

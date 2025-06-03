@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[1191],{1191:function(e,s,t){e.exports=t.p+"static/media/Placement.ad66a58247fcd091ba9e.md"}}]);

@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkquick_menuz=self.webpackChunkquick_menuz||[]).push([[3668],{43668:function(e,n,u){e.exports=u.p+"static/media/LoadOptionOnExpand.54b53803d55e0474b91c.md"}}]);
