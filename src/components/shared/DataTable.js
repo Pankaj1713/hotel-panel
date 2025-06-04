@@ -203,9 +203,9 @@ const DataTable = (props) => {
               return (
                 <Tr
                   className="cursor-pointer"
-                  {...row.getRowProps({
-                    onClick: () => props.onRowClicked(row),
-                  })}
+                  // {...row.getRowProps({
+                  //   onClick: () => props.onRowClicked(row),
+                  // })}
                 >
                   {row.cells.map((cell) => {
                     return (

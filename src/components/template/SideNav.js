@@ -16,6 +16,7 @@ import navigationConfig from "configs/navigation.config";
 import VerticalMenuContent from "components/template/VerticalMenuContent";
 import useResponsive from "utils/hooks/useResponsive";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 const sideNavStyle = {
   width: SIDE_NAV_WIDTH,
@@ -46,6 +47,8 @@ const SideNav = () => {
   const businessName = useSelector(
     (state) => state.auth.user?.appConfig?.[0]?.businessName
   );
+
+  const navigate = useNavigate();
 
   const { larger } = useResponsive();
 
@@ -91,8 +94,12 @@ const SideNav = () => {
           )}
         >
           <div className="side-nav-header">
-            <div className="flex justify-center mt-5">
+            <div
+              className="flex justify-center mt-5"
+              onClick={() => navigate("/app-dashboard")}
+            >
               <Logo
+                className="cursor-pointer"
                 mode={logoMode()}
                 type={sideNavCollapse ? "streamline" : "full"}
                 gutter={

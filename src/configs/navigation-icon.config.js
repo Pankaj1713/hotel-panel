@@ -32,7 +32,12 @@ import {
   HiOutlinePlusCircle,
   HiOutlineTag,
 } from "react-icons/hi";
-import { MdOutlineBookmarks, MdOutlineContentCopy } from "react-icons/md";
+import {
+  MdOutlineBookmarks,
+  MdOutlineContentCopy,
+  MdOutlineLocalMovies,
+} from "react-icons/md";
+import { BiCategory } from "react-icons/bi";
 
 const navigationIcon = {
   apps: <HiOutlineViewGridAdd />,
@@ -74,6 +79,8 @@ const navigationIcon = {
   content: <MdOutlineContentCopy />,
   activity: <HiOutlineTrendingUp />,
   subscriptions: <HiOutlineGift />,
+  category: <BiCategory />,
+  movies: <MdOutlineLocalMovies />,
 };
 
 export default navigationIcon;

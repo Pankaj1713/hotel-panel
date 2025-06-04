@@ -49,9 +49,8 @@ const Restaurant = () => {
 
   const handleBlockUnblock = async (user, isDelete = false) => {
     try {
-      await putApi(APIS.BLOCK, {
-        userId: user._id,
-      });
+      const params = `${APIS.BLOCK}/?_id=${user._id}`;
+      await putApi(params);
       setShowBlockModal(false);
       setRefresh((prev) => !prev);
     } catch (error) {
@@ -60,7 +59,6 @@ const Restaurant = () => {
   };
   const handleDelete = async (user, isDelete = false) => {
     const params = `${APIS.DELETE_USER}/?_id=${user._id}`;
-    console.log({ params });
     try {
       await deleteApi(params);
       setShowDeleteModal(false);

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { AdaptableCard, DoubleSidedImage } from "components/shared";
 import { Upload } from "components/ui";
-import appConfig from "configs/app.config";
 
 const BannerImage = ({
   touched,
@@ -9,41 +8,41 @@ const BannerImage = ({
   title,
   values,
   setFieldValue,
-  file,
+  logo,
 }) => {
-  const [image, setImage] = useState(file);
-
-  const ImageHandler = (e) => {
-    const newFile = e[0];
-    setImage(URL.createObjectURL(newFile));
-    setFieldValue("file", newFile);
-  };
+  const [previewImage, setPreviewImage] = useState(null);
 
   useEffect(() => {
-    if (file) {
-      setImage(file);
+    if (logo && typeof logo !== "string") {
+      const objectUrl = URL.createObjectURL(logo);
+      setPreviewImage(objectUrl);
+
+      return () => URL.revokeObjectURL(objectUrl);
+    } else if (typeof logo === "string") {
+      setPreviewImage(logo);
+    } else {
+      setPreviewImage(null);
     }
-  }, [file]);
+  }, [logo]);
+
+  const ImageHandler = (e) => {
+    const newLogo = e[0];
+    setFieldValue("logo", newLogo);
+  };
 
   return (
     <AdaptableCard className="mb-4" divider>
       <h5>{title}</h5>
-      {!!(values?.file?.name || values?.file?.original || image) && (
+
+      {previewImage && (
         <div className="flex flex-col justify-end w-40">
-          <img
-            className="my-5 rounded-xl"
-            src={
-              !!image
-                ? image
-                : `${appConfig.imageBaseUrl}${values?.file?.original}?tr=w-300,h-200`
-            }
-            alt="Selected"
-          />
+          <img className="my-5 rounded-xl" src={previewImage} alt="Selected" />
         </div>
       )}
+
       <Upload
         draggable
-        name="file"
+        name="logo"
         uploadLimit={1}
         accept="image/*"
         showList={false}

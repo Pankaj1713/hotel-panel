@@ -27,7 +27,10 @@ export const APIS = {
   USERS: "/admin/emails",
   CHANGE_PASSWORD: "/admin/chnagePassword",
   RESTAURANTS_LIST: "/admin/users",
-  SUBSCRIPTIONS: "admin/subscriptions",
-  BLOCK: "/admin/userAction",
+  UPLOAD_CATEGORY: "/admin/category",
+  EDIT_CATEGORY: "/admin/editCategory",
+  CATEGORY: "/admin/categoryList",
+  BLOCK: "/admin/enableDisableUser",
   DELETE_USER: "/admin/deleteUser",
+  UPLOADS: "/admin/uploads",
 };
