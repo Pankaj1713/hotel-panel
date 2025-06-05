@@ -93,9 +93,9 @@ const FormItem = React.forwardRef((props, ref) => {
           {invalid && (
             <motion.div
               className="text-red-500 text-xs"
-                initial={initialStyle}
-                animate={enterStyle}
-                exit={exitStyle}
+              initial={initialStyle}
+              animate={enterStyle}
+              exit={exitStyle}
               transition={{ duration: 0.15, type: "tween" }}
             >
               {errorMessage}

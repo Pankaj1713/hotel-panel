@@ -33,4 +33,5 @@ export const APIS = {
   BLOCK: "/admin/enableDisableUser",
   DELETE_USER: "/admin/deleteUser",
   UPLOADS: "/admin/uploads",
+  UPLOAD_STATUS: "/admin/uploadApproveReject",
 };

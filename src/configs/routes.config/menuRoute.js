@@ -18,13 +18,6 @@ const menuRoute = [
     authority: [ADMIN, USER],
     show: () => true,
   },
-  // {
-  //   key: "routes.activity",
-  //   path: `${APP_PREFIX_PATH}/activity`,
-  //   component: React.lazy(() => import("views/userActivity")),
-  //   authority: [ADMIN, USER],
-  //   show: () => true,
-  // },
   {
     key: "routes.category",
     path: `${APP_PREFIX_PATH}/category`,
@@ -36,6 +29,13 @@ const menuRoute = [
     key: "routes.movies",
     path: `${APP_PREFIX_PATH}/movies`,
     component: React.lazy(() => import("views/movies")),
+    authority: [ADMIN, USER],
+    show: () => true,
+  },
+  {
+    key: "routes.csv",
+    path: `${APP_PREFIX_PATH}/csv`,
+    component: React.lazy(() => import("views/csv")),
     authority: [ADMIN, USER],
     show: () => true,
   },
