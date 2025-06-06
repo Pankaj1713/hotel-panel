@@ -4,13 +4,14 @@ import {
   Button,
   FormContainer,
   FormItem,
+  Notification,
   Spinner,
   toast,
 } from "components/ui";
 import { AdaptableCard, DataTable } from "components/shared";
-import { getApi } from "services/CommonService";
+import { getApi, postApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
-import { HiOutlinePlusCircle } from "react-icons/hi";
+import { HiOutlineDownload, HiOutlinePlusCircle } from "react-icons/hi";
 import TableSearchBar from "components/ui/TableSearchBar";
 import { statusOptions } from "views/account/KycForm/constants";
 import Modal from "react-modal";
@@ -42,7 +43,11 @@ const Csv = () => {
 
   const fetchSubscriptions = () => {
     setLoading(true);
-    const params = { page: !!page ? page - 1 : 0, limit };
+    const params = {
+      page: !!page ? page - 1 : 0,
+      limit,
+      status: "from_freeway",
+    };
 
     if (search) {
       params.search = search;
@@ -59,12 +64,16 @@ const Csv = () => {
 
   const handleCsvUpload = async (values, { setSubmitting, resetForm }) => {
     try {
-      const { file } = values;
-      const { fileUrl } = await uploadToS3(file);
-      toast.success("File uploaded successfully!");
+      const formData = new FormData();
+      formData.append("file", values.file);
+
+      const res = await postApi(APIS.UPLOAD_CSV, formData);
+      toast.push(
+        <Notification type="success">File uploaded successfully!</Notification>
+      );
       setDrawer(false);
       resetForm();
-      fetchSubscriptions(); // Refresh table
+      fetchSubscriptions();
     } catch (error) {
       console.error("Upload Error:", error);
       toast.error("Upload failed!");
@@ -77,15 +86,13 @@ const Csv = () => {
     {
       Header: "Movie Banner",
       accessor: "banner.url",
-      Cell: ({ row }) => (
-        <div className="flex items-center">
-          {row.original.banner?.url ? (
+      Cell: ({ row }) => {
+        return (
+          <div className="flex items-center">
             <Avatar src={row.original.banner.url} shape="circle" />
-          ) : (
-            <Avatar icon={<HiOutlinePlusCircle />} shape="circle" />
-          )}
-        </div>
-      ),
+          </div>
+        );
+      },
     },
     {
       Header: "Submitter Name",
@@ -105,11 +112,19 @@ const Csv = () => {
       accessor: "project.projectType",
       Cell: ({ value }) => `${value || "N/A"}`,
     },
+    {
+      Header: "Film Type",
+      accessor: "project.filmType",
+      Cell: ({ row }) => {
+        const filmType = row?.original?.filmType;
+        return <div className="capitalize">{filmType || "N/A"}</div>;
+      },
+    },
   ];
 
   return (
     <>
-      <div className="flex flex-col md:flex-row  md:justify-between gap-3 md:gap-4 mb-4">
+      <div className="flex flex-col md:flex-row md:justify-between gap-3 md:gap-4 mb-4">
         <TableSearchBar
           onChange={(query) => {
             setSearch(query);
@@ -117,15 +132,22 @@ const Csv = () => {
           }}
         />
 
-        <div className="mt-2 md:mt-0">
-          <Button
-            size="sm"
-            variant="solid"
-            onClick={() => setDrawer(true)}
-            icon={<HiOutlinePlusCircle />}
-          >
-            Upload Csv
-          </Button>
+        <div className="flex gap-3">
+          <div className="mt-2 md:mt-0">
+            <Button size="sm" variant="solid" icon={<HiOutlineDownload />}>
+              Download Sample
+            </Button>
+          </div>
+          <div className="mt-2 md:mt-0">
+            <Button
+              size="sm"
+              variant="solid"
+              onClick={() => setDrawer(true)}
+              icon={<HiOutlinePlusCircle />}
+            >
+              Upload Csv
+            </Button>
+          </div>
         </div>
       </div>
 

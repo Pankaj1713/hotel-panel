@@ -2,7 +2,6 @@ import React from "react";
 import { Box, Typography, useMediaQuery, useTheme, Card } from "@mui/material";
 import { MdAttachMoney } from "react-icons/md";
 import { FaUserAlt } from "react-icons/fa";
-
 import CountUp from "react-countup";
 
 const StatCard = ({ label, value, icon }) => {
@@ -52,9 +51,7 @@ const StatCard = ({ label, value, icon }) => {
   );
 };
 
-// Dashboard Container
 const ProjectDashboardHeader = ({ dashboardData }) => {
-  console.log({ dashboardData });
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 

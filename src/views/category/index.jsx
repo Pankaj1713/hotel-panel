@@ -26,6 +26,19 @@ const Category = () => {
   const [drawer, setDrawer] = useState(false);
   const [editCategory, setEditCategory] = useState(null);
   const [editCategoryDrawer, setEditCategoryDrawer] = useState(false);
+  const [drawerWidth, setDrawerWidth] = useState(350);
+
+  useEffect(() => {
+    const updateWidth = () => {
+      const isDesktop = window.innerWidth >= 768;
+      setDrawerWidth(isDesktop ? 500 : drawerWidth);
+    };
+
+    updateWidth(); // initial check
+    window.addEventListener("resize", updateWidth);
+
+    return () => window.removeEventListener("resize", updateWidth);
+  }, []);
 
   useEffect(() => {
     fetchSubscriptions();
@@ -158,7 +171,7 @@ const Category = () => {
         isOpen={drawer}
         onClose={closeDrawer}
         title="Add Category"
-        width={500}
+        width={drawerWidth}
         placement="right"
       >
         <AddCategory
@@ -171,7 +184,7 @@ const Category = () => {
         isOpen={editCategoryDrawer}
         onClose={closeDrawer}
         title="Edit Category"
-        width={500}
+        width={drawerWidth}
         placement="right"
       >
         <AddCategory

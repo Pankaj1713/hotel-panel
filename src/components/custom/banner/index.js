@@ -33,7 +33,6 @@ const BannerImage = ({
   return (
     <AdaptableCard className="mb-4" divider>
       <h5>{title}</h5>
-
       {previewImage && (
         <div className="flex flex-col justify-end w-40">
           <img className="my-5 rounded-xl" src={previewImage} alt="Selected" />

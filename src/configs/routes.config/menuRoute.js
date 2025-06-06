@@ -1,13 +1,12 @@
 import React from "react";
 import { APP_PREFIX_PATH } from "constants/route.constant";
 import { ADMIN, USER } from "constants/roles.constant";
-import hasPermisson, { ACCESS, MODULE } from "utils/hasPermission";
 
 const menuRoute = [
   {
     key: "routes.salesDashboard",
     path: `${APP_PREFIX_PATH}/dashboard`,
-    component: React.lazy(() => import("views/salesDashboard")),
+    component: React.lazy(() => import("views/dashboard")),
     authority: [ADMIN, USER],
     show: () => true,
   },
