@@ -99,12 +99,7 @@ const AddCategory = ({ onClose, onSuccess, initialData, handleEdit, edit }) => {
                   <Button type="button" variant="plain" onClick={onClose}>
                     Cancel
                   </Button>
-                  <Button
-                    type="submit"
-                    variant="solid"
-                    disabled={submitting}
-                    icon={<Spinner className={!submitting && "hidden"} />}
-                  >
+                  <Button type="submit" variant="solid" disabled={isSubmitting}>
                     {isSubmitting ? "Submitting..." : "Submit"}
                   </Button>
                 </div>

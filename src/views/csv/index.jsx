@@ -13,11 +13,9 @@ import { getApi, postApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
 import { HiOutlineDownload, HiOutlinePlusCircle } from "react-icons/hi";
 import TableSearchBar from "components/ui/TableSearchBar";
-import { statusOptions } from "views/account/KycForm/constants";
 import Modal from "react-modal";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
-import { uploadToS3 } from "utils/uploadToS3";
 
 const CsvSchema = Yup.object().shape({
   file: Yup.mixed()
@@ -34,7 +32,6 @@ const Csv = () => {
   const [limit, setLimit] = useState(10);
   const [totalCount, setTotalCount] = useState(0);
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState(statusOptions[0].value);
   const [drawer, setDrawer] = useState(false);
 
   useEffect(() => {
@@ -80,6 +77,16 @@ const Csv = () => {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleDownload = () => {
+    const link = document.createElement("a");
+    link.href = "/sampleCsv/sample.csv";
+    link.download = "sample.csv";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    toast.push(<Notification type="success">Sample downloaded!</Notification>);
   };
 
   const columns = [
@@ -134,7 +141,12 @@ const Csv = () => {
 
         <div className="flex gap-3">
           <div className="mt-2 md:mt-0">
-            <Button size="sm" variant="solid" icon={<HiOutlineDownload />}>
+            <Button
+              size="sm"
+              variant="solid"
+              icon={<HiOutlineDownload />}
+              onClick={handleDownload}
+            >
               Download Sample
             </Button>
           </div>
