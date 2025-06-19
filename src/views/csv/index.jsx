@@ -96,7 +96,7 @@ const Csv = () => {
       Cell: ({ row }) => {
         return (
           <div className="flex items-center">
-            <Avatar src={row.original.banner.url} shape="circle" />
+            <Avatar src={row?.original?.banner?.url} shape="circle" />
           </div>
         );
       },

@@ -26,37 +26,30 @@ const Movies = () => {
     fetchSubscriptions();
   }, [page, limit, search, status]);
 
-  const fetchSubscriptions = () => {
-    setLoading(true);
-    const params = { page: !!page ? page - 1 : 0, limit };
+  const fetchSubscriptions = async () => {
+    try {
+      setLoading(true);
+      const params = { page: !!page ? page - 1 : 0, limit };
 
-    if (status) {
-      params.status = status;
-    }
-    if (search) {
-      params.search = search;
-    }
+      if (status) params.status = status;
+      if (search) params.search = search;
 
-    getApi(APIS.UPLOADS, params)
-      .then((res) => {
-        setSubscriptions(res?.data || []);
-        setTotalCount(res?.totalRecords || 0);
-      })
-      .catch((err) => console.error("Fetch error:", err))
-      .finally(() => setLoading(false));
+      const res = await getApi(APIS.UPLOADS, params);
+      setSubscriptions(res?.data || []);
+      setTotalCount(res?.totalRecords || 0);
+    } catch (err) {
+      console.error("Fetch error:", err);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleStatusChange = async (movieId, newStatus) => {
+    const payload = { _id: movieId, status: newStatus };
     try {
-      await toast.promise(
-        putApi(`${APIS.UPLOAD_STATUS}`, { _id: movieId, status: newStatus }),
-        {
-          loading: "Updating status...",
-          success: "Status updated!",
-          error: "Failed to update status",
-        }
-      );
-      fetchSubscriptions();
+      await putApi(`${APIS.UPLOAD_STATUS}`, payload);
+      setIsModalOpen(false);
+      await fetchSubscriptions();
     } catch (error) {
       console.error("Status update error:", error);
     }
@@ -105,7 +98,6 @@ const Movies = () => {
             setNextStatus(statusType);
             setIsModalOpen(true);
           };
-          console.log({ selectedMovie });
           return (
             <div className="flex gap-2">
               {currentStatus !== "approved" && (
@@ -238,7 +230,6 @@ const Movies = () => {
               } text-white`}
               onClick={() => {
                 handleStatusChange(selectedMovie._id, nextStatus);
-                setIsModalOpen(false);
               }}
             >
               Confirm
