@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[3234],{93234:function(e,s,f){e.exports=f.p+"static/media/CustomIcon.fe29efed77df1ec130df.md"}}]);

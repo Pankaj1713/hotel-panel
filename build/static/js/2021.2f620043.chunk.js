@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[2021],{12021:function(e,a,s){e.exports=s.p+"static/media/Textarea.65940eb1fb2689ae27aa.md"}}]);

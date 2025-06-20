@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[6272],{16272:function(t,e,s){t.exports=s.p+"static/media/DropdownItemVariant.0d05b6f910178e7ca460.md"}}]);

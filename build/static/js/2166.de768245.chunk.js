@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[2166],{62166:function(s,t,e){s.exports=e.p+"static/media/MenuWithIcon.40324aa17c131a6fb313.md"}}]);

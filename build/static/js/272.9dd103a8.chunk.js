@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[272],{30272:function(e,s,c){e.exports=c.p+"static/media/SplineArea.9ebfc8e61d394cac6689.md"}}]);

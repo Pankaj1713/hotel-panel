@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[2111],{71293:function(e,s,t){e.exports=t.p+"static/media/HoverFocus.9fb5e781e89483bae9b2.md"}}]);

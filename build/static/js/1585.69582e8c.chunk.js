@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[1585],{11585:function(s,t,i){s.exports=i.p+"static/media/Localization.56fad895d996b0f80472.md"}}]);

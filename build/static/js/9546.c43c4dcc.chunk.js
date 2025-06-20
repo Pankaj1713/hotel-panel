@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[9546],{9546:function(e,s,t){e.exports=t.p+"static/media/Resizable.e269aed99ef6f90c509e.md"}}]);

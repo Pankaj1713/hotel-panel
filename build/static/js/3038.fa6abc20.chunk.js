@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[3038],{3038:function(e,t,s){e.exports=s.p+"static/media/FontWeight.a0aefca642739fde262e.md"}}]);

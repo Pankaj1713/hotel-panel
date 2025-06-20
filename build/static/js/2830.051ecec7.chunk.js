@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[2830],{2830:function(e,s,f){e.exports=f.p+"static/media/Closable.d692de9ff3f661e69b42.md"}}]);

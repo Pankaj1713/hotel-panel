@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[784],{10784:function(s,e,t){s.exports=t.p+"static/media/Color.3ba4728bebd0f1d16a66.md"}}]);

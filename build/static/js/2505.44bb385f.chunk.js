@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[2505],{52505:function(s,t,c){s.exports=c.p+"static/media/BasicAnnotation.c43c168d477ae925b912.md"}}]);

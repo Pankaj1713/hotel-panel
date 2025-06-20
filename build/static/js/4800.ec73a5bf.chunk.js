@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[4800],{74800:function(c,s,a){c.exports=a.p+"static/media/BasicWorldMap.968aeecf0c49c3a7adc1.md"}}]);
