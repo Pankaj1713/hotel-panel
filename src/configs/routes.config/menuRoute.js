@@ -32,6 +32,13 @@ const menuRoute = [
     show: () => true,
   },
   {
+    key: "routes.movies",
+    path: `${APP_PREFIX_PATH}/movies/:id`,
+    component: React.lazy(() => import("views/movies/addEdit")),
+    authority: [ADMIN, USER],
+    show: () => true,
+  },
+  {
     key: "routes.csv",
     path: `${APP_PREFIX_PATH}/csv`,
     component: React.lazy(() => import("views/csv")),

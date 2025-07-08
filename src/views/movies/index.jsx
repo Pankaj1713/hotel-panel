@@ -3,7 +3,7 @@ import { Avatar, Button, Notification, Select, toast } from "components/ui";
 import { AdaptableCard, DataTable } from "components/shared";
 import { getApi, putApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
-import { HiOutlinePlusCircle } from "react-icons/hi";
+import { HiOutlinePencil, HiOutlinePlusCircle } from "react-icons/hi";
 import TableSearchBar from "components/ui/TableSearchBar";
 import { statusOptions } from "views/account/KycForm/constants";
 import Modal from "react-modal";
@@ -57,6 +57,26 @@ const Movies = () => {
 
   const columns = useMemo(() => {
     let data = [
+      {
+        Header: "Edit Movie",
+        accessor: "editMovie",
+        Cell: ({ row }) => {
+          const isBlocked = row.original.isActive;
+          const user = row.original;
+          return (
+            <div className="flex gap-2">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => navigate(`/app/movies/${user._id}`)}
+                icon={<HiOutlinePencil />}
+              >
+                Edit
+              </Button>
+            </div>
+          );
+        },
+      },
       {
         Header: "Movie Banner",
         accessor: "banner.url",

@@ -101,20 +101,6 @@ const Category = () => {
 
   const columns = [
     {
-      Header: "Logo",
-      accessor: "logo",
-      Cell: ({ row }) => (
-        <div className="flex items-center">
-          <Avatar src={row.original.logo} shape="circle" />
-        </div>
-      ),
-    },
-    {
-      Header: "Category Name",
-      accessor: "name",
-      Cell: ({ value }) => `${value}`,
-    },
-    {
       Header: "Edit Category",
       accessor: "category",
       Cell: ({ row }) => {
@@ -133,6 +119,20 @@ const Category = () => {
           </div>
         );
       },
+    },
+    {
+      Header: "Logo",
+      accessor: "logo",
+      Cell: ({ row }) => (
+        <div className="flex items-center">
+          <Avatar src={row.original.logo} shape="circle" />
+        </div>
+      ),
+    },
+    {
+      Header: "Category Name",
+      accessor: "name",
+      Cell: ({ value }) => `${value}`,
     },
   ];
 
