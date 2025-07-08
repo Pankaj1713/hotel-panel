@@ -55,7 +55,7 @@ const AddEditMovie = () => {
                       type="submit"
                       disabled={!values.agreeTerms || isSubmitting}
                     >
-                      Save
+                      {isSubmitting ? "Submitting..." : "Submit"}
                     </Button>
                   </div>
                 </StickyFooter>
