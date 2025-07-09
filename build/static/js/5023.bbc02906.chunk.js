@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[5023],{45023:function(s,t,e){s.exports=e.p+"static/media/ChoroplethMap.27f1a4041b552da7b1d9.md"}}]);

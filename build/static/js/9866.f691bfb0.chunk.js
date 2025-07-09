@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[9866],{61425:function(e,s,t){e.exports=t.p+"static/media/SimpleDonut.b468fdf98e885be36086.md"}}]);

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[5809],{85809:function(s,a,e){s.exports=e.p+"static/media/BasicColumn.03d8a61d02ceddaaa965.md"}}]);

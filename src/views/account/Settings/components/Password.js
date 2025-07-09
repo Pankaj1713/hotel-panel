@@ -46,10 +46,9 @@ const validationSchema = Yup.object().shape({
       /^[A-Za-z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]*$/,
       "Password can include letters, numbers, and special characters"
     ),
-  confirmNewPassword: Yup.string().oneOf(
-    [Yup.ref("newPassword"), null],
-    "Password not match"
-  ),
+  confirmNewPassword: Yup.string()
+    .required("Please confirm your new password")
+    .oneOf([Yup.ref("newPassword"), null], "Passwords do not match"),
 });
 
 const Password = () => {
@@ -154,44 +153,6 @@ const Password = () => {
           );
         }}
       </Formik>
-      {/* <div className="mt-6">
-				<FormDesription 
-					title="Where you're signed in"
-					desc="You're signed in to your account on these devices."
-				/>
-				{data && (
-					<div className="rounded-lg border border-gray-200 dark:border-gray-600 mt-6">
-						{data.map((log, index) => (
-							<div 
-								key={log.deviceName} 
-								className={classNames(
-									'flex items-center px-4 py-6',
-									!isLastChild(data, index) && 'border-b border-gray-200 dark:border-gray-600'
-								)}
-							>
-								<div className="flex items-center">
-									<div className="text-3xl">
-										<LoginHistoryIcon type={log.type}/>
-									</div>
-									<div className="ml-3 rtl:mr-3">
-										<div className="flex items-center">
-											<div className="text-gray-900 dark:text-gray-100 font-semibold">
-												{log.deviceName}
-											</div>
-											{index === 0 && (
-												<Tag className="bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-100 rounded-md border-0 mx-2">
-													<span className="capitalize"> Current </span>
-												</Tag>
-											)}
-										</div>
-										<span>{log.location} • {dayjs.unix(log.time).format('DD-MMM-YYYY, hh:mm A')}</span>
-									</div>
-								</div>
-							</div>
-						))}
-					</div>
-				)}
-			</div> */}
     </>
   );
 };
