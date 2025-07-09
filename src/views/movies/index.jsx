@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Avatar, Button, Notification, Select, toast } from "components/ui";
 import { AdaptableCard, DataTable } from "components/shared";
 import { getApi, putApi } from "services/CommonService";
@@ -20,7 +20,68 @@ const Movies = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [nextStatus, setNextStatus] = useState("");
+  const [videoSrc, setVideoSrc] = useState(null);
+
   const navigate = useNavigate();
+  const videoRef = useRef(null);
+  useEffect(() => {
+    const handleFullScreenChange = () => {
+      const isFullScreen =
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement;
+
+      // If exited fullscreen, clear the video
+      if (!isFullScreen) {
+        setVideoSrc(null);
+      }
+    };
+
+    document.addEventListener("fullscreenchange", handleFullScreenChange);
+    document.addEventListener("webkitfullscreenchange", handleFullScreenChange);
+    document.addEventListener("mozfullscreenchange", handleFullScreenChange);
+    document.addEventListener("MSFullscreenChange", handleFullScreenChange);
+
+    return () => {
+      document.removeEventListener("fullscreenchange", handleFullScreenChange);
+      document.removeEventListener(
+        "webkitfullscreenchange",
+        handleFullScreenChange
+      );
+      document.removeEventListener(
+        "mozfullscreenchange",
+        handleFullScreenChange
+      );
+      document.removeEventListener(
+        "MSFullscreenChange",
+        handleFullScreenChange
+      );
+    };
+  }, []);
+
+  const handlePlayFullScreen = (src) => {
+    setVideoSrc(src);
+
+    setTimeout(() => {
+      if (videoRef.current) {
+        const videoElement = videoRef.current;
+        if (videoElement.requestFullscreen) {
+          videoElement.requestFullscreen();
+        } else if (videoElement.webkitRequestFullscreen) {
+          videoElement.webkitRequestFullscreen();
+        } else if (videoElement.mozRequestFullScreen) {
+          videoElement.mozRequestFullScreen();
+        } else if (videoElement.msRequestFullscreen) {
+          videoElement.msRequestFullscreen();
+        }
+
+        videoElement.play().catch((e) => {
+          console.error("Video play error:", e);
+        });
+      }
+    }, 100);
+  };
 
   useEffect(() => {
     fetchSubscriptions();
@@ -61,7 +122,6 @@ const Movies = () => {
         Header: "Edit Movie",
         accessor: "editMovie",
         Cell: ({ row }) => {
-          const isBlocked = row.original.isActive;
           const user = row.original;
           return (
             <div className="flex gap-2">
@@ -90,6 +150,27 @@ const Movies = () => {
           </div>
         ),
       },
+      {
+        Header: "Play Movie",
+        id: "playMovie",
+        Cell: ({ row }) => {
+          const movieUrl = row.original?.file?.url;
+
+          if (!movieUrl) return "N/A";
+
+          return (
+            <Button
+              size="sm"
+              variant="solid"
+              className="bg-blue-600 hover:bg-blue-700 text-white"
+              onClick={() => handlePlayFullScreen(movieUrl)}
+            >
+              Play Movie
+            </Button>
+          );
+        },
+      },
+
       {
         Header: "Submitter Name",
         accessor: "submitter.firstName",
@@ -211,7 +292,6 @@ const Movies = () => {
           />
         </div>
       </div>
-
       <AdaptableCard className="h-full" bodyClass="h-full">
         <DataTable
           columns={columns}
@@ -224,7 +304,6 @@ const Movies = () => {
           onSelectChange={setLimit}
         />
       </AdaptableCard>
-
       {isModalOpen && selectedMovie && (
         <Modal
           isOpen={isModalOpen}
@@ -259,6 +338,28 @@ const Movies = () => {
             </Button>
           </div>
         </Modal>
+      )}
+      {videoSrc && (
+        <div className="fixed inset-0 z-[9999] bg-black flex items-center justify-center">
+          <video
+            ref={videoRef}
+            src={videoSrc}
+            controls
+            autoPlay
+            className="w-full h-full object-contain"
+          />
+          <button
+            className="absolute top-4 right-4 text-white bg-black bg-opacity-60 rounded-full p-2"
+            onClick={() => {
+              if (document.fullscreenElement) {
+                document.exitFullscreen();
+              }
+              setVideoSrc(null);
+            }}
+          >
+            ✕
+          </button>
+        </div>
       )}
     </>
   );

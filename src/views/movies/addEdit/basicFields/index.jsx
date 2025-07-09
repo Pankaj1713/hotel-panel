@@ -4,6 +4,8 @@ import React from "react";
 import moment from "moment";
 import { MuiTelInput } from "mui-tel-input";
 import BannerImage from "components/custom/banner";
+import { countryOptions } from "../countryOptions";
+import { languageOptions, projectTypeOptions } from "utils/utils";
 
 const BasicFields = ({
   touched,
@@ -11,10 +13,7 @@ const BasicFields = ({
   values,
   setFieldValue,
   genderOptions,
-  projectTypeOptions = [],
-  countryOptions = [],
-  genreOptions = [],
-  languageOptions = [],
+  genreOptions,
 }) => {
   return (
     <div>
@@ -77,8 +76,10 @@ const BasicFields = ({
             placeholder="* Select Gender"
             component={Select}
             options={genderOptions}
-            value={values?.gender}
-            onChange={(event) => setFieldValue("gender", event)}
+            value={genderOptions.find((opt) => opt.value === values.gender)}
+            onChange={(selectedOption) =>
+              setFieldValue("gender", selectedOption?.value)
+            }
           />
         </FormItem>
 
@@ -321,6 +322,7 @@ const BasicFields = ({
               component={Input}
             />
           </FormItem>
+
           <FormItem
             label="Country of Origin"
             invalid={errors?.countryOfOrigin && touched?.countryOfOrigin}
@@ -629,19 +631,6 @@ const BasicFields = ({
         </FormItem>
       </div>
 
-      {/* <FormItem
-        label="First Time Film Maker"
-        invalid={errors?.firstTimeFilmMaker && touched?.firstTimeFilmMaker}
-        errorMessage={errors?.firstTimeFilmMaker}
-      >
-        <Checkbox
-          name="firstTimeFilmMaker"
-          checked={values.firstTimeFilmMaker}
-          onChange={(checked) => setFieldValue("firstTimeFilmMaker", checked)}
-        >
-          Yes
-        </Checkbox>
-      </FormItem> */}
       <FormItem
         label="First Time Film Maker"
         invalid={errors?.studentProject && touched?.studentProject}
@@ -698,30 +687,6 @@ const BasicFields = ({
           placeholder="Submitter Biography"
           component={Input}
         />
-      </FormItem>
-
-      <FormItem
-        label="Agree Terms"
-        invalid={errors?.agreeTerms && touched?.agreeTerms}
-        errorMessage={errors?.agreeTerms}
-      >
-        {/* <Field
-            type="checkbox"
-            name="agreeTerms"
-            checked={values.agreeTerms}
-            onChange={(e) => setFieldValue("agreeTerms", e.target.checked)}
-          /> */}
-        <Checkbox
-          name="agreeTerms"
-          checked={values.agreeTerms}
-          onChange={(checked) => setFieldValue("agreeTerms", checked)}
-          
-        >
-          <span className="ml-2">
-            I agree to the Terms and Conditions, including the guidelines for
-            uploading and sharing films on this platform.
-          </span>
-        </Checkbox>
       </FormItem>
     </div>
   );
