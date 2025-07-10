@@ -9,6 +9,7 @@ import CreditsFields from "./CreditsFields";
 import { useNavigate, useParams } from "react-router-dom";
 import { getApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
+import { countryOptions } from "./countryOptions";
 
 const genderOptions = [
   { value: "male", label: "Male" },
@@ -127,7 +128,11 @@ const AddEditMovie = () => {
             facebook: project.facebook || "",
             instagram: project.instagram || "",
             duration: project.duration || "",
-            countryOfOrigin: project.counrtyOrigin || "",
+            countryOfOrigin:
+              countryOptions.find(
+                (opt) => opt.label === project.counrtyOrigin
+              ) || "",
+
             lyrics: project.lyrics || "",
             language: project.language || "",
             trailerUrl: data.trailer?.url || "",
@@ -200,45 +205,47 @@ const AddEditMovie = () => {
         onSubmit={onSubmit}
         enableReinitialize
       >
-        {({ errors, touched, values, isSubmitting, setFieldValue }) => (
-          <Form className="p-5">
-            <FormContainer>
-              <BasicFields
-                genderOptions={genderOptions}
-                isSubmitting={isSubmitting}
-                genreOptions={genreOptions}
-                {...{ touched, errors, values, setFieldValue }}
-              />
-              <CreditsFields values={values} setFieldValue={setFieldValue} />
-              <StickyFooter
-                className="-mx-8 px-8 flex items-center justify-between py-4"
-                stickyClass="border-t bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700"
-              >
-                <div className="md:flex items-center">
-                  <Button
-                    size="sm"
-                    className="ltr:mr-3 rtl:ml-3"
-                    type="button"
-                    onClick={() => {
-                      navigate("/app/movies");
-                    }}
-                  >
-                    Discard
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="solid"
-                    loading={isSubmitting}
-                    icon={<AiOutlineSave />}
-                    type="submit"
-                  >
-                    {isSubmitting ? "Submitting..." : "Submit"}
-                  </Button>
-                </div>
-              </StickyFooter>
-            </FormContainer>
-          </Form>
-        )}
+        {({ errors, touched, values, isSubmitting, setFieldValue }) => {
+          return (
+            <Form className="p-5">
+              <FormContainer>
+                <BasicFields
+                  genderOptions={genderOptions}
+                  isSubmitting={isSubmitting}
+                  genreOptions={genreOptions}
+                  {...{ touched, errors, values, setFieldValue }}
+                />
+                <CreditsFields values={values} setFieldValue={setFieldValue} />
+                <StickyFooter
+                  className="-mx-8 px-8 flex items-center justify-between py-4"
+                  stickyClass="border-t bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700"
+                >
+                  <div className="md:flex items-center">
+                    <Button
+                      size="sm"
+                      className="ltr:mr-3 rtl:ml-3"
+                      type="button"
+                      onClick={() => {
+                        navigate("/app/movies");
+                      }}
+                    >
+                      Discard
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="solid"
+                      loading={isSubmitting}
+                      icon={<AiOutlineSave />}
+                      type="submit"
+                    >
+                      {isSubmitting ? "Submitting..." : "Submit"}
+                    </Button>
+                  </div>
+                </StickyFooter>
+              </FormContainer>
+            </Form>
+          );
+        }}
       </Formik>
     </AdaptableCard>
   );

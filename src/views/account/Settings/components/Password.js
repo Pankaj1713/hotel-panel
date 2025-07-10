@@ -11,13 +11,11 @@ import {
 import FormDesription from "./FormDesription";
 import FormRow from "./FormRow";
 import { Field, Form, Formik } from "formik";
-import isLastChild from "utils/isLastChild";
 import {
   HiOutlineDesktopComputer,
   HiOutlineDeviceMobile,
   HiOutlineDeviceTablet,
 } from "react-icons/hi";
-import dayjs from "dayjs";
 import * as Yup from "yup";
 import { useSelector } from "react-redux";
 import { putApi } from "services/CommonService";

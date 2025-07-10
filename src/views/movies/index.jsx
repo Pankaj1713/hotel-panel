@@ -109,8 +109,8 @@ const Movies = () => {
     const payload = { _id: movieId, status: newStatus };
     try {
       await putApi(`${APIS.UPLOAD_STATUS}`, payload);
-      setIsModalOpen(false);
       await fetchSubscriptions();
+      setIsModalOpen(false);
     } catch (error) {
       console.error("Status update error:", error);
     }
