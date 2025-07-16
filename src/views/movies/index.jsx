@@ -21,6 +21,7 @@ const Movies = () => {
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [nextStatus, setNextStatus] = useState("");
   const [videoSrc, setVideoSrc] = useState(null);
+  const [modalLoading, setModalLoading] = useState(false);
 
   const navigate = useNavigate();
   const videoRef = useRef(null);
@@ -106,13 +107,16 @@ const Movies = () => {
   };
 
   const handleStatusChange = async (movieId, newStatus) => {
+    setModalLoading(true);
     const payload = { _id: movieId, status: newStatus };
     try {
       await putApi(`${APIS.UPLOAD_STATUS}`, payload);
-      await fetchSubscriptions();
       setIsModalOpen(false);
+      await fetchSubscriptions();
     } catch (error) {
       console.error("Status update error:", error);
+    } finally {
+      setModalLoading(false);
     }
   };
 
@@ -142,11 +146,7 @@ const Movies = () => {
         accessor: "banner.url",
         Cell: ({ row }) => (
           <div className="flex items-center">
-            {row.original.banner?.url ? (
-              <Avatar src={row.original.banner.url} shape="circle" />
-            ) : (
-              <Avatar icon={<HiOutlinePlusCircle />} shape="circle" />
-            )}
+            <Avatar src={row.original.banner.url} shape="circle" />
           </div>
         ),
       },
@@ -331,7 +331,7 @@ const Movies = () => {
                 handleStatusChange(selectedMovie._id, nextStatus);
               }}
             >
-              Confirm
+              {modalLoading ? "Confirming..." : "Confirm"}
             </Button>
             <Button variant="plain" onClick={() => setIsModalOpen(false)}>
               Cancel

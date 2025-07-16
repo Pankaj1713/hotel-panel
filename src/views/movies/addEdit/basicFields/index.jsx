@@ -200,7 +200,7 @@ const BasicFields = ({
             />
           </FormItem>
 
-          <FormItem
+          {/* <FormItem
             label="Movie"
             invalid={errors.movie && touched.movie}
             errorMessage={errors.movie}
@@ -212,9 +212,9 @@ const BasicFields = ({
               setFieldValue={setFieldValue}
               logo={values.movie}
             />
-          </FormItem>
+          </FormItem> */}
 
-          <FormItem
+          {/* <FormItem
             label="Thumbnail"
             invalid={errors.thumbnail && touched.thumbnail}
             errorMessage={errors.thumbnail}
@@ -254,9 +254,9 @@ const BasicFields = ({
               setFieldValue={setFieldValue}
               logo={values.behindTheScene}
             />
-          </FormItem>
+          </FormItem> */}
         </div>
-        <FormItem
+        {/* <FormItem
           label="Movie Gallery Images"
           invalid={errors.thumbnail && touched.thumbnail}
           errorMessage={errors.thumbnail}
@@ -268,7 +268,7 @@ const BasicFields = ({
             setFieldValue={setFieldValue}
             logo={values.thumbnail}
           />
-        </FormItem>
+        </FormItem> */}
       </div>
       <div>
         <div>
