@@ -8,6 +8,7 @@ import TableSearchBar from "components/ui/TableSearchBar";
 import { statusOptions } from "views/account/KycForm/constants";
 import Modal from "react-modal";
 import { useNavigate } from "react-router-dom";
+import Hls from "hls.js";
 
 const Movies = () => {
   const [loading, setLoading] = useState(true);
@@ -25,6 +26,37 @@ const Movies = () => {
 
   const navigate = useNavigate();
   const videoRef = useRef(null);
+
+  useEffect(() => {
+    let hls;
+
+    if (videoSrc && videoRef.current) {
+      const video = videoRef.current;
+
+      if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = videoSrc;
+      } else if (Hls.isSupported()) {
+        hls = new Hls();
+        hls.loadSource(videoSrc);
+        hls.attachMedia(video);
+
+        hls.on(Hls.Events.ERROR, (event, data) => {
+          console.error("HLS.js error:", data);
+        });
+      } else {
+        console.error("HLS not supported in this browser.");
+      }
+
+      video.play().catch((err) => console.error("Video play error:", err));
+    }
+
+    return () => {
+      if (hls) {
+        hls.destroy();
+      }
+    };
+  }, [videoSrc]);
+
   useEffect(() => {
     const handleFullScreenChange = () => {
       const isFullScreen =
@@ -339,11 +371,32 @@ const Movies = () => {
           </div>
         </Modal>
       )}
-      {videoSrc && (
+      {/* {videoSrc && (
         <div className="fixed inset-0 z-[9999] bg-black flex items-center justify-center">
           <video
             ref={videoRef}
             src={videoSrc}
+            controls
+            autoPlay
+            className="w-full h-full object-contain"
+          />
+          <button
+            className="absolute top-4 right-4 text-white bg-black bg-opacity-60 rounded-full p-2"
+            onClick={() => {
+              if (document.fullscreenElement) {
+                document.exitFullscreen();
+              }
+              setVideoSrc(null);
+            }}
+          >
+            ✕
+          </button>
+        </div>
+      )} */}
+      {videoSrc && (
+        <div className="fixed inset-0 z-[9999] bg-black flex items-center justify-center">
+          <video
+            ref={videoRef}
             controls
             autoPlay
             className="w-full h-full object-contain"
