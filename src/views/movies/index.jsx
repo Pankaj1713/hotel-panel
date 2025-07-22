@@ -1,5 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Avatar, Button, Notification, Select, toast } from "components/ui";
+import {
+  Avatar,
+  Button,
+  Checkbox,
+  Notification,
+  Select,
+  toast,
+} from "components/ui";
 import { AdaptableCard, DataTable } from "components/shared";
 import { getApi, putApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
@@ -154,22 +161,61 @@ const Movies = () => {
 
   const columns = useMemo(() => {
     let data = [
+      // {
+      //   Header: "Edit Movie",
+      //   accessor: "editMovie",
+      //   Cell: ({ row }) => {
+      //     const user = row.original;
+      //     return (
+      //       <div className="flex gap-2">
+      //         <Button
+      //           size="sm"
+      //           variant="outline"
+      //           onClick={() => navigate(`/app/movies/${user._id}`)}
+      //           icon={<HiOutlinePencil />}
+      //         >
+      //           Edit
+      //         </Button>
+      //       </div>
+      //     );
+      //   },
+      // },
+
       {
-        Header: "Edit Movie",
-        accessor: "editMovie",
+        Header: "Add to banner",
+        accessor: "isBanner",
         Cell: ({ row }) => {
           const user = row.original;
+
+          const handleCheckboxChange = async (checked) => {
+            try {
+              const res = await putApi(APIS.UPDATE_UPLOADS, {
+                _id: user._id,
+                isBanner: checked,
+              });
+              if (res) {
+                toast.push(
+                  <Notification type="success">
+                    Added successfully!
+                  </Notification>
+                );
+                fetchSubscriptions();
+              }
+            } catch (error) {
+              console.error(error);
+            }
+          };
+
           return (
-            <div className="flex gap-2">
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => navigate(`/app/movies/${user._id}`)}
-                icon={<HiOutlinePencil />}
+            <label>
+              <Checkbox
+                name="isBanner"
+                checked={!!user.isBanner}
+                onChange={handleCheckboxChange}
               >
-                Edit
-              </Button>
-            </div>
+                Banner
+              </Checkbox>
+            </label>
           );
         },
       },
@@ -371,28 +417,6 @@ const Movies = () => {
           </div>
         </Modal>
       )}
-      {/* {videoSrc && (
-        <div className="fixed inset-0 z-[9999] bg-black flex items-center justify-center">
-          <video
-            ref={videoRef}
-            src={videoSrc}
-            controls
-            autoPlay
-            className="w-full h-full object-contain"
-          />
-          <button
-            className="absolute top-4 right-4 text-white bg-black bg-opacity-60 rounded-full p-2"
-            onClick={() => {
-              if (document.fullscreenElement) {
-                document.exitFullscreen();
-              }
-              setVideoSrc(null);
-            }}
-          >
-            ✕
-          </button>
-        </div>
-      )} */}
       {videoSrc && (
         <div className="fixed inset-0 z-[9999] bg-black flex items-center justify-center">
           <video

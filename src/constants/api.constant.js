@@ -36,4 +36,5 @@ export const APIS = {
   UPLOAD_STATUS: "/admin/uploadApproveReject",
   UPLOAD_CSV: "/admin/uploadCsv",
   GET_MOVIE: "/admin/getMovie",
+  UPDATE_UPLOADS: "/admin/updateUpload",
 };
