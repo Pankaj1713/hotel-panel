@@ -161,25 +161,25 @@ const Movies = () => {
 
   const columns = useMemo(() => {
     let data = [
-      // {
-      //   Header: "Edit Movie",
-      //   accessor: "editMovie",
-      //   Cell: ({ row }) => {
-      //     const user = row.original;
-      //     return (
-      //       <div className="flex gap-2">
-      //         <Button
-      //           size="sm"
-      //           variant="outline"
-      //           onClick={() => navigate(`/app/movies/${user._id}`)}
-      //           icon={<HiOutlinePencil />}
-      //         >
-      //           Edit
-      //         </Button>
-      //       </div>
-      //     );
-      //   },
-      // },
+      {
+        Header: "Edit Movie",
+        accessor: "editMovie",
+        Cell: ({ row }) => {
+          const user = row.original;
+          return (
+            <div className="flex gap-2">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => navigate(`/app/movies/${user._id}`)}
+                icon={<HiOutlinePencil />}
+              >
+                Edit
+              </Button>
+            </div>
+          );
+        },
+      },
 
       {
         Header: "Add to banner",
@@ -189,10 +189,15 @@ const Movies = () => {
 
           const handleCheckboxChange = async (checked) => {
             try {
-              const res = await putApi(APIS.UPDATE_UPLOADS, {
-                _id: user._id,
+              const urlWithQuery = `${
+                APIS.UPDATE_UPLOADS
+              }?_id=${encodeURIComponent(user._id)}`;
+
+              // Send only isBanner in the request body
+              const res = await putApi(urlWithQuery, {
                 isBanner: checked,
               });
+
               if (res) {
                 toast.push(
                   <Notification type="success">
@@ -219,12 +224,22 @@ const Movies = () => {
           );
         },
       },
+
       {
         Header: "Movie Banner",
         accessor: "banner.url",
         Cell: ({ row }) => (
           <div className="flex items-center">
             <Avatar src={row.original.banner.url} shape="circle" />
+          </div>
+        ),
+      },
+      {
+        Header: "Movie Poster",
+        accessor: "poster.url",
+        Cell: ({ row }) => (
+          <div className="flex items-center">
+            <Avatar src={row.original.poster.url} shape="circle" />
           </div>
         ),
       },

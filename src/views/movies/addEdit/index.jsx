@@ -106,6 +106,8 @@ const AddEditMovie = () => {
         if (data) {
           const { submitter = {}, project = {} } = data;
 
+          console.log({ project });
+
           const transformedData = {
             firstName: submitter.firstName || "",
             lastName: submitter.lastName || "",
