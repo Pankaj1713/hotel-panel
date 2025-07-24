@@ -255,10 +255,28 @@ const Movies = () => {
             <Button
               size="sm"
               variant="solid"
-              className="bg-blue-600 hover:bg-blue-700 text-white"
               onClick={() => handlePlayFullScreen(movieUrl)}
             >
               Play Movie
+            </Button>
+          );
+        },
+      },
+      {
+        Header: "Play Behind the scene",
+        id: "playbehindTheScene",
+        Cell: ({ row }) => {
+          const movieUrl = row.original?.behindTheScene?.url;
+
+          if (!movieUrl) return "N/A";
+
+          return (
+            <Button
+              size="sm"
+              variant="solid"
+              onClick={() => handlePlayFullScreen(movieUrl)}
+            >
+              Play BTS
             </Button>
           );
         },
@@ -277,11 +295,16 @@ const Movies = () => {
         accessor: "project.title",
         Cell: ({ value }) => `${value || "N/A"}`,
       },
-      {
-        Header: "Project Type",
-        accessor: "project.projectType",
-        Cell: ({ value }) => `${value || "N/A"}`,
-      },
+      // {
+      //   Header: "Project Type",
+      //   accessor: "project.projectType",
+      //   Cell: ({ value }) => `${value || "N/A"}`,
+      // },
+      // {
+      //   Header: "Genre",
+      //   accessor: "project.projectType",
+      //   Cell: ({ value }) => `${value || "N/A"}`,
+      // },
       {
         Header: "Actions",
         id: "statusActions",

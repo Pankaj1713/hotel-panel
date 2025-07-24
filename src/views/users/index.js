@@ -83,6 +83,18 @@ const Restaurant = () => {
       accessor: "name",
     },
     {
+      Header: "User Type",
+      accessor: "userType",
+      Cell: ({ row }) => {
+        return (
+          <div className="flex items-center capitalize">
+            {row.original.userType}
+          </div>
+        );
+      },
+    },
+
+    {
       Header: "Email",
       accessor: "email",
     },
