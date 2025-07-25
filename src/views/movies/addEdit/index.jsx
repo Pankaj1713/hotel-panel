@@ -29,11 +29,13 @@ const initialValues = {
   projectTitleOriginal: "",
   synopsis: "",
   synopsisOriginal: "",
-  // movieFile: null,
-  // thumbnail: null,
-  // trailer: null,
-  // behindScene: null,
-  // galleryImages: [],
+  movieFile: null,
+  thumbnail: null,
+  trailer: null,
+  behindScene: null,
+  poster: null,
+  banner: null,
+  galleryImages: [],
   projectWebsite: "",
   twitter: "",
   facebook: "",
@@ -109,8 +111,7 @@ const AddEditMovie = () => {
 
         if (data) {
           const { submitter = {}, project = {} } = data;
-
-          console.log({ project });
+          console.log({ data });
 
           const transformedData = {
             firstName: submitter.firstName || "",
@@ -124,11 +125,13 @@ const AddEditMovie = () => {
             projectTitleOriginal: project.orgTitle || "",
             synopsis: project.synopsis || "",
             synopsisOriginal: project.synopsisOrg || "",
-            // movieFile: data.file || null,
-            // thumbnail: data.thumbnail || null,
-            // trailer: data.trailer || null,
-            // behindScene: data.behindTheScene || null,
-            // galleryImages: data.images || [],
+            movieFile: data.file?.url || null,
+            thumbnail: data.thumbnail?.url || null,
+            trailer: data.trailer?.url || null,
+            behindScene: data.behindTheScene?.url || null,
+            poster: data.poster?.url || null,
+            banner: data.banner?.url || null,
+            galleryImages: data.images || [],
             projectWebsite: project.website || "",
             twitter: project.twitter || "",
             facebook: project.facebook || "",
@@ -181,6 +184,7 @@ const AddEditMovie = () => {
 
     if (id) fetchMovies();
   }, [id]);
+
 
   useEffect(() => {
     const fetchCategories = () => {

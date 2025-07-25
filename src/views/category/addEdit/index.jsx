@@ -6,13 +6,12 @@ import {
   FormContainer,
   Input,
   Button,
-  Spinner,
   toast,
   Notification,
 } from "components/ui";
 import { postApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
-import BannerImage from "components/custom/banner";
+import BannerImage from "components/custom/bannerImage";
 import { uploadToS3 } from "utils/uploadToS3";
 
 const validationSchema = Yup.object().shape({

@@ -1,14 +1,13 @@
 import React from "react";
 import { Menu, Tooltip } from "components/ui";
 import VerticalMenuIcon from "./VerticalMenuIcon";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
 
 const { MenuItem } = Menu;
 
 const CollapsedItem = ({ title, translateKey, children, direction }) => {
   const { t } = useTranslation();
-
   return (
     <Tooltip
       title={t(translateKey) || title}
@@ -20,10 +19,25 @@ const CollapsedItem = ({ title, translateKey, children, direction }) => {
 };
 
 const DefaultItem = (props) => {
-  const { nav, onLinkClick, sideCollapsed, userAuthority } = props;
+  const { nav, onLinkClick, sideCollapsed } = props;
+  const location = useLocation();
+
+  const isActive =
+    location.pathname === nav.path ||
+    (nav.path !== "/" && location.pathname.startsWith(nav.path + "/"));
+
+  const activeClass = "bg-white text-blue-700 font-semibold";
+  const defaultClass =
+    "hover:bg-gray-100 hover:text-blue-600 transition-colors duration-150";
+
+  console.log("link", location.pathname, nav.path, isActive);
 
   return (
-    <MenuItem key={nav.key} eventKey={nav.key} className="mb-2">
+    <MenuItem
+      key={nav.key}
+      eventKey={nav.key}
+      className={`mb-2 ${isActive ? activeClass : defaultClass}`}
+    >
       <Link
         to={nav.path}
         onClick={() =>

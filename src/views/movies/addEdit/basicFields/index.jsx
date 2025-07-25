@@ -3,9 +3,10 @@ import { Field, FieldArray } from "formik";
 import React from "react";
 import moment from "moment";
 import { MuiTelInput } from "mui-tel-input";
-import BannerImage from "components/custom/banner";
+import BannerImage from "components/custom/bannerImage";
 import { countryOptions } from "../countryOptions";
 import { languageOptions, projectTypeOptions } from "utils/utils";
+import BannerVideo from "components/custom/bannerVideo";
 
 const BasicFields = ({
   touched,
@@ -220,12 +221,12 @@ const BasicFields = ({
             invalid={errors.movie && touched.movie}
             errorMessage={errors.movie}
           >
-            <BannerImage
+            <BannerVideo
               touched={touched}
               errors={errors}
               values={values}
               setFieldValue={setFieldValue}
-              logo={values.movie}
+              video={values.movieFile}
             />
           </FormItem>
 
@@ -248,12 +249,12 @@ const BasicFields = ({
             invalid={errors.trailer && touched.trailer}
             errorMessage={errors.trailer}
           >
-            <BannerImage
+            <BannerVideo
               touched={touched}
               errors={errors}
               values={values}
               setFieldValue={setFieldValue}
-              logo={values.logtrailero}
+              video={values.trailer}
             />
           </FormItem>
 
@@ -262,12 +263,38 @@ const BasicFields = ({
             invalid={errors.behindTheScene && touched.behindTheScene}
             errorMessage={errors.behindTheScene}
           >
+            <BannerVideo
+              touched={touched}
+              errors={errors}
+              values={values}
+              setFieldValue={setFieldValue}
+              video={values.behindTheScene}
+            />
+          </FormItem>
+          <FormItem
+            label="Poster"
+            invalid={errors.poster && touched.poster}
+            errorMessage={errors.poster}
+          >
             <BannerImage
               touched={touched}
               errors={errors}
               values={values}
               setFieldValue={setFieldValue}
-              logo={values.behindTheScene}
+              logo={values.poster}
+            />
+          </FormItem>
+          <FormItem
+            label="Banner"
+            invalid={errors.banner && touched.banner}
+            errorMessage={errors.banner}
+          >
+            <BannerImage
+              touched={touched}
+              errors={errors}
+              values={values}
+              setFieldValue={setFieldValue}
+              logo={values.banner}
             />
           </FormItem>
         </div>

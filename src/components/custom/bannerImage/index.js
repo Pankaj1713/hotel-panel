@@ -11,7 +11,6 @@ const BannerImage = ({
   logo,
 }) => {
   const [previewImage, setPreviewImage] = useState(null);
-
   useEffect(() => {
     if (logo && typeof logo !== "string") {
       const objectUrl = URL.createObjectURL(logo);
@@ -33,11 +32,6 @@ const BannerImage = ({
   return (
     <AdaptableCard className="mb-4" divider>
       <h5>{title}</h5>
-      {previewImage && (
-        <div className="flex flex-col justify-end w-40">
-          <img className="my-5 rounded-xl" src={previewImage} alt="Selected" />
-        </div>
-      )}
 
       <Upload
         draggable
@@ -64,6 +58,15 @@ const BannerImage = ({
           </p>
         </div>
       </Upload>
+      {previewImage && (
+        <div className="my-4 w-80 h-40 mx-auto pt-4 border border-gray-300 rounded-xl overflow-hidden flex items-center justify-center bg-gray-100">
+          <img
+            src={previewImage}
+            alt="Selected"
+            className="object-contain w-full h-full"
+          />
+        </div>
+      )}
     </AdaptableCard>
   );
 };
