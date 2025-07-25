@@ -1,4 +1,7 @@
 import dayjs from "dayjs";
+import { S3Client, ChecksumAlgorithm } from "@aws-sdk/client-s3";
+import { Upload } from "@aws-sdk/lib-storage";
+import { fromCognitoIdentityPool } from "@aws-sdk/credential-provider-cognito-identity";
 export const randomColors = () => {
   const letters = "123456789ABCDEF";
   let color = "#";
@@ -68,3 +71,55 @@ export const projectTypeOptions = [
   { value: "webNewMedia", label: "Web / New Media" },
   { value: "other", label: "Other" },
 ];
+
+const REGION = process.env.REACT_APP_AWS_REGION;
+const BUCKET_NAME = process.env.REACT_APP_AWS_BUCKET_NAME;
+const IDENTITY_POOL_ID = process.env.REACT_APP_AWS_ACCESS_KEY_ID;
+
+const s3Client = new S3Client({
+  region: REGION,
+  credentials: fromCognitoIdentityPool({
+    clientConfig: { region: REGION },
+    identityPoolId: IDENTITY_POOL_ID,
+  }),
+});
+
+export async function uploadFileToS3(file, onProgress, onError) {
+  try {
+    const sanitizedFileName = file.name.replace(/[^\w.\-]/g, "_");
+    const upload = new Upload({
+      client: s3Client,
+      params: {
+        Bucket: BUCKET_NAME,
+        Key: `uploads/${sanitizedFileName}`,
+        Body: file,
+        ContentType: file.type || "application/octet-stream",
+        ACL: "public-read",
+        ChecksumAlgorithm: ChecksumAlgorithm.CRC32,
+      },
+      partSize: 5 * 1024 * 1024,
+      queueSize: 1,
+      leavePartsOnError: true,
+    });
+
+    upload.on("httpUploadProgress", (progress) => {
+      if (typeof onProgress === "function" && progress.total) {
+        const percent = Math.round((progress.loaded / progress.total) * 100);
+        onProgress(percent);
+      }
+    });
+
+    await upload.done();
+    return {
+      success: true,
+      url: `https://${BUCKET_NAME}.s3.${REGION}.amazonaws.com/uploads/${sanitizedFileName}`,
+    };
+  } catch (err) {
+    console.error("Upload failed:", err);
+    if (typeof onError === "function") onError(err);
+    return {
+      success: false,
+      error: err?.message || "Unknown error during upload",
+    };
+  }
+}
