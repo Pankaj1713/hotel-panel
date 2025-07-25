@@ -71,6 +71,8 @@ const initialValues = {
   keyCast: [], // updated
   otherCredits: [], // updated
   rawCredits: [], // updated
+  flag: "",
+  rating: "",
 };
 
 const AddEditMovie = () => {
@@ -89,6 +91,8 @@ const AddEditMovie = () => {
       .required("Gender is required")
       .oneOf(["male", "female", "other"], "Invalid gender"),
     homeAddress: Yup.string().required("Required"),
+    flag: Yup.string().required("Required"),
+    rating: Yup.number().required("Required"),
     projectTitle: Yup.string().required("Required"),
     projectTitleOriginal: Yup.string().required("Required"),
     synopsis: Yup.string().required("Required"),

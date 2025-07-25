@@ -12,7 +12,7 @@ const statusColor = {
   true: "bg-emerald-500",
 };
 
-const Restaurant = () => {
+const Users = () => {
   const [loading, setLoading] = useState(true);
   const [customers, setCustomers] = useState([]);
   const [search, setSearch] = useState("");
@@ -211,4 +211,4 @@ const Restaurant = () => {
   );
 };
 
-export default Restaurant;
+export default Users;

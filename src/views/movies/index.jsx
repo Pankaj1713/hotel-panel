@@ -295,16 +295,15 @@ const Movies = () => {
         accessor: "project.title",
         Cell: ({ value }) => `${value || "N/A"}`,
       },
-      // {
-      //   Header: "Project Type",
-      //   accessor: "project.projectType",
-      //   Cell: ({ value }) => `${value || "N/A"}`,
-      // },
-      // {
-      //   Header: "Genre",
-      //   accessor: "project.projectType",
-      //   Cell: ({ value }) => `${value || "N/A"}`,
-      // },
+      {
+        Header: "Tracking Number",
+        accessor: "project.trackingNumber",
+        Cell: ({ row }) => {
+          const trackingNumber = row.original.trackingNumber || "N/A";
+          console.log({ trackingNumber });
+          return <div>{trackingNumber}</div>;
+        },
+      },
       {
         Header: "Actions",
         id: "statusActions",

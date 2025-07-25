@@ -129,20 +129,35 @@ const BasicFields = ({
         </FormItem>
       </div>
 
-      <FormItem
-        label="Home Address"
-        invalid={errors?.homeAddress && touched?.homeAddress}
-        errorMessage={errors?.homeAddress}
-      >
-        <Field
-          type="text"
-          autoComplete="off"
-          name="homeAddress"
-          placeholder="* Home Address"
-          component={Input}
-          className="w-full"
-        />
-      </FormItem>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4">
+        <FormItem
+          label="Home Address"
+          invalid={errors?.homeAddress && touched?.homeAddress}
+          errorMessage={errors?.homeAddress}
+        >
+          <Field
+            type="text"
+            autoComplete="off"
+            name="homeAddress"
+            placeholder="* Home Address"
+            component={Input}
+          />
+        </FormItem>
+
+        <FormItem
+          label="Flag"
+          invalid={errors?.flag && touched?.flag}
+          errorMessage={errors?.flag}
+        >
+          <Field
+            type="text"
+            autoComplete="off"
+            name="flag"
+            placeholder="* Set Flag"
+            component={Input}
+          />
+        </FormItem>
+      </div>
 
       <div>
         <div className="text-lg font-bold my-4">Project information</div>
@@ -200,7 +215,7 @@ const BasicFields = ({
             />
           </FormItem>
 
-          {/* <FormItem
+          <FormItem
             label="Movie"
             invalid={errors.movie && touched.movie}
             errorMessage={errors.movie}
@@ -212,9 +227,9 @@ const BasicFields = ({
               setFieldValue={setFieldValue}
               logo={values.movie}
             />
-          </FormItem> */}
+          </FormItem>
 
-          {/* <FormItem
+          <FormItem
             label="Thumbnail"
             invalid={errors.thumbnail && touched.thumbnail}
             errorMessage={errors.thumbnail}
@@ -254,24 +269,11 @@ const BasicFields = ({
               setFieldValue={setFieldValue}
               logo={values.behindTheScene}
             />
-          </FormItem> */}
+          </FormItem>
         </div>
-        {/* <FormItem
-          label="Movie Gallery Images"
-          invalid={errors.thumbnail && touched.thumbnail}
-          errorMessage={errors.thumbnail}
-        >
-          <BannerImage
-            touched={touched}
-            errors={errors}
-            values={values}
-            setFieldValue={setFieldValue}
-            logo={values.thumbnail}
-          />
-        </FormItem> */}
       </div>
       <div>
-        <div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4">
           <FormItem
             label="Project Website"
             invalid={errors?.projectWebsite && touched?.projectWebsite}
@@ -281,6 +283,20 @@ const BasicFields = ({
               type="text"
               name="projectWebsite"
               placeholder="Project Website"
+              component={Input}
+            />
+          </FormItem>
+
+          <FormItem
+            label="Rating"
+            invalid={errors?.rating && touched?.rating}
+            errorMessage={errors?.rating}
+          >
+            <Field
+              type="number"
+              autoComplete="off"
+              name="rating"
+              placeholder="* Set Rating"
               component={Input}
             />
           </FormItem>
