@@ -216,19 +216,6 @@ const BasicFields = ({
             />
           </FormItem>
 
-          <FormItem
-            label="Movie"
-            invalid={errors.movie && touched.movie}
-            errorMessage={errors.movie}
-          >
-            <BannerVideo
-              touched={touched}
-              errors={errors}
-              values={values}
-              setFieldValue={setFieldValue}
-              video={values.movieFile}
-            />
-          </FormItem>
 
           <FormItem
             label="Thumbnail"
@@ -244,33 +231,7 @@ const BasicFields = ({
             />
           </FormItem>
 
-          <FormItem
-            label="Movie Trailer"
-            invalid={errors.trailer && touched.trailer}
-            errorMessage={errors.trailer}
-          >
-            <BannerVideo
-              touched={touched}
-              errors={errors}
-              values={values}
-              setFieldValue={setFieldValue}
-              video={values.trailer}
-            />
-          </FormItem>
 
-          <FormItem
-            label="Behind the scene"
-            invalid={errors.behindTheScene && touched.behindTheScene}
-            errorMessage={errors.behindTheScene}
-          >
-            <BannerVideo
-              touched={touched}
-              errors={errors}
-              values={values}
-              setFieldValue={setFieldValue}
-              video={values.behindTheScene}
-            />
-          </FormItem>
           <FormItem
             label="Poster"
             invalid={errors.poster && touched.poster}

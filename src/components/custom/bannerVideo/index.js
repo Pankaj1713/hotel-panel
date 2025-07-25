@@ -19,7 +19,6 @@ const BannerVideo = ({
   const [uploadProgress, setUploadProgress] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
 
-  console.log({ video });
 
   useEffect(() => {
     if (video?.name) {
