@@ -73,7 +73,6 @@ const Csv = () => {
       fetchSubscriptions();
     } catch (error) {
       console.error("Upload Error:", error);
-      toast.error("Upload failed!");
     } finally {
       setSubmitting(false);
     }

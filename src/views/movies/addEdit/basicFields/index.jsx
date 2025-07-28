@@ -1,11 +1,15 @@
 import { Checkbox, DatePicker, FormItem, Input, Select } from "components/ui";
-import { Field, FieldArray } from "formik";
+import { Field } from "formik";
 import React from "react";
 import moment from "moment";
 import { MuiTelInput } from "mui-tel-input";
 import BannerImage from "components/custom/bannerImage";
 import { countryOptions } from "../countryOptions";
-import { languageOptions, projectTypeOptions } from "utils/utils";
+import {
+  FILM_COLOR_OPTIONS,
+  languageOptions,
+  projectTypeOptions,
+} from "utils/utils";
 import BannerVideo from "components/custom/bannerVideo";
 
 const BasicFields = ({
@@ -216,13 +220,13 @@ const BasicFields = ({
             />
           </FormItem>
 
-
           <FormItem
             label="Thumbnail"
             invalid={errors.thumbnail && touched.thumbnail}
             errorMessage={errors.thumbnail}
           >
             <BannerImage
+              fieldName="thumbnail"
               touched={touched}
               errors={errors}
               values={values}
@@ -231,13 +235,13 @@ const BasicFields = ({
             />
           </FormItem>
 
-
           <FormItem
             label="Poster"
             invalid={errors.poster && touched.poster}
             errorMessage={errors.poster}
           >
             <BannerImage
+              fieldName="poster"
               touched={touched}
               errors={errors}
               values={values}
@@ -251,6 +255,7 @@ const BasicFields = ({
             errorMessage={errors.banner}
           >
             <BannerImage
+              fieldName="banner"
               touched={touched}
               errors={errors}
               values={values}
@@ -421,7 +426,7 @@ const BasicFields = ({
             <Field
               name="genres"
               component={Select}
-              isMulti
+              // isMulti
               placeholder="Genres"
               options={genreOptions}
               value={values?.genres}
@@ -484,6 +489,7 @@ const BasicFields = ({
             name="nameOfSchool"
             placeholder="School Name"
             component={Input}
+            disabled={!!values?.studentProject}
           />
         </FormItem>
 
@@ -506,7 +512,7 @@ const BasicFields = ({
           errorMessage={errors?.productionBudget}
         >
           <Field
-            type="text"
+            type="number"
             name="productionBudget"
             placeholder="Production Budget"
             component={Input}
@@ -544,10 +550,16 @@ const BasicFields = ({
           errorMessage={errors?.filmColor}
         >
           <Field
-            type="text"
             name="filmColor"
-            placeholder="Film Color"
-            component={Input}
+            placeholder="* Select Film Color"
+            component={Select}
+            options={FILM_COLOR_OPTIONS}
+            value={FILM_COLOR_OPTIONS.find(
+              (opt) => opt.value === values.filmColor
+            )}
+            onChange={(selectedOption) =>
+              setFieldValue("filmColor", selectedOption?.value)
+            }
           />
         </FormItem>
 
@@ -654,7 +666,7 @@ const BasicFields = ({
         </label>
       </FormItem>
 
-      <FormItem
+      {/* <FormItem
         label="Distributor Information"
         invalid={
           errors?.distributorInformation && touched?.distributorInformation
@@ -667,7 +679,7 @@ const BasicFields = ({
           placeholder="Distributor Information"
           component={Input}
         />
-      </FormItem>
+      </FormItem> */}
       <FormItem
         label="Submitter Statement"
         invalid={errors?.submitterStatement && touched?.submitterStatement}

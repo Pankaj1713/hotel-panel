@@ -1,16 +1,21 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Avatar, Badge, Button, Dialog } from "components/ui";
+import {
+  Avatar,
+  Badge,
+  Button,
+  Checkbox,
+  Dialog,
+  Notification,
+  toast,
+} from "components/ui";
 import { AdaptableCard, DataTable } from "components/shared";
 import TableSearchBar from "components/ui/TableSearchBar";
 import { HiTrash } from "react-icons/hi";
-import { deleteApi, getApi, putApi } from "services/CommonService";
+import { deleteApi, getApi, postApi, putApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
-
-const statusColor = {
-  false: "bg-red-500",
-  true: "bg-emerald-500",
-};
+import { IoIosNotificationsOutline } from "react-icons/io";
+import NotificationModal from "./notificationModal";
 
 const Users = () => {
   const [loading, setLoading] = useState(true);
@@ -23,6 +28,8 @@ const Users = () => {
   const [showBlockModal, setShowBlockModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
+  const [notificationModal, setNotificationModal] = useState(false);
+  const [selectedUsers, setSelectedUsers] = useState([]);
 
   const navigate = useNavigate();
 
@@ -50,13 +57,17 @@ const Users = () => {
   const handleBlockUnblock = async (user, isDelete = false) => {
     try {
       const params = `${APIS.BLOCK}/?_id=${user._id}`;
-      await putApi(params);
-      setShowBlockModal(false);
-      setRefresh((prev) => !prev);
+      const res = await putApi(params);
+      if (res) {
+        toast.push(<Notification type="success">{res?.message}</Notification>);
+        setShowBlockModal(false);
+        setRefresh((prev) => !prev);
+      }
     } catch (error) {
       console.error("Error:", error);
     }
   };
+
   const handleDelete = async (user, isDelete = false) => {
     const params = `${APIS.DELETE_USER}/?_id=${user._id}`;
     try {
@@ -68,7 +79,61 @@ const Users = () => {
     }
   };
 
+  const handleSendNotification = async (data) => {
+    try {
+      const endpoint =
+        data.type === "email"
+          ? APIS.EMAIL_NOTIFICATION
+          : APIS.SEND_NOTIFICATION;
+
+      const { type, ...payload } = data;
+
+      const requestPayload = {
+        ...payload,
+        userIds: selectedUsers, // <-- key part
+      };
+
+      await postApi(endpoint, requestPayload);
+
+      toast.push(
+        <Notification type="success">
+          Notification sent successfully
+        </Notification>
+      );
+
+      setNotificationModal(false);
+      setRefresh((prev) => !prev);
+      setSelectedUsers([]);
+    } catch (error) {
+      console.error("Notification send error:", error);
+    }
+  };
+
+  const handleCheckboxChange = (checked, userId) => {
+    setSelectedUsers((prev) =>
+      checked ? [...prev, userId] : prev.filter((id) => id !== userId)
+    );
+  };
+
   const columns = [
+    {
+      Header: "Send Notification",
+      accessor: "sendNotification",
+      Cell: ({ row }) => {
+        const user = row.original;
+        const isChecked = selectedUsers.includes(user._id);
+
+        return (
+          <label>
+            <Checkbox
+              checked={isChecked}
+              onChange={(val) => handleCheckboxChange(val, user._id)}
+            ></Checkbox>
+          </label>
+        );
+      },
+    },
+
     {
       Header: "Image",
       accessor: "image",
@@ -99,18 +164,6 @@ const Users = () => {
       accessor: "email",
     },
     {
-      Header: "Verified User",
-      accessor: "verify",
-      Cell: ({ row }) => (
-        <div className="flex items-center">
-          <Badge className={statusColor[row.original.verify]} />
-          <span className="ml-2 capitalize">
-            {row.original.verify ? "Yes" : "No"}
-          </span>
-        </div>
-      ),
-    },
-    {
       Header: "Active/Inactive",
       accessor: "isBlocked",
       Cell: ({ row }) => {
@@ -119,7 +172,7 @@ const Users = () => {
         return (
           <Button
             size="sm"
-            className={isBlocked ? "bg-green-500" : "bg-red-500"}
+            className={isBlocked ? "bg-red-500" : "bg-green-500"}
             onClick={() => {
               setSelectedUser(user);
               setShowBlockModal(true);
@@ -162,6 +215,14 @@ const Users = () => {
             setPage(0);
           }}
         />
+        <Button
+          variant="solid"
+          size="sm"
+          onClick={() => setNotificationModal(true)}
+          icon={<IoIosNotificationsOutline />}
+        >
+          Send Notification
+        </Button>
       </div>
 
       <AdaptableCard className="h-full" bodyClass="h-full">
@@ -206,6 +267,14 @@ const Users = () => {
         >
           Are you sure you want to delete this customer?
         </Dialog>
+      )}
+
+      {notificationModal && (
+        <NotificationModal
+          isOpen={notificationModal}
+          onClose={() => setNotificationModal(false)}
+          handleNotification={handleSendNotification}
+        />
       )}
     </>
   );

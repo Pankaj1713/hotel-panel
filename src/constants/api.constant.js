@@ -37,4 +37,9 @@ export const APIS = {
   UPLOAD_CSV: "/admin/uploadCsv",
   GET_MOVIE: "/admin/getMovie",
   UPDATE_UPLOADS: "/admin/updateUpload",
+  BLOCK_MOVIE: "/admin/activeInactiveMovie",
+  SUBSCRIPTIONS: "/admin/subscriptionList",
+  EDIT_SUBSCRIPTION: "/admin/editSubscription",
+  EMAIL_NOTIFICATION: "/admin/notification",
+  SEND_NOTIFICATION: "/admin/sendEmail",
 };

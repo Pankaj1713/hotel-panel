@@ -1,21 +1,20 @@
-import { AdaptableCard, StickyFooter } from "components/shared";
-import { Button, FormContainer } from "components/ui";
-import { Form, Formik } from "formik";
-import React, { useEffect, useState } from "react";
-import BasicFields from "./basicFields";
-import * as Yup from "yup";
-import { AiOutlineSave } from "react-icons/ai";
-import CreditsFields from "./CreditsFields";
+import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { getApi } from "services/CommonService";
+import { Formik, Form } from "formik";
+import * as Yup from "yup";
+import { AdaptableCard, StickyFooter } from "components/shared";
+import { Button, FormContainer, Notification, toast } from "components/ui";
+import { AiOutlineSave } from "react-icons/ai";
+import { getApi, putApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
 import { countryOptions } from "./countryOptions";
-
-const genderOptions = [
-  { value: "male", label: "Male" },
-  { value: "female", label: "Female" },
-  { value: "other", label: "Other" },
-];
+import {
+  FILM_COLOR_OPTIONS,
+  GENDER_OPTIONS,
+  projectTypeOptions,
+} from "utils/utils";
+import BasicFields from "./basicFields";
+// import CreditsFields from "./CreditsFields";
 
 const initialValues = {
   firstName: "",
@@ -67,151 +66,210 @@ const initialValues = {
   distributorInformation: "",
   submitterStatement: "",
   submitterBiography: "",
-  directors: [], // updated: now string[]
-  writers: [], // updated
-  producers: [], // updated
-  keyCast: [], // updated
-  otherCredits: [], // updated
-  rawCredits: [], // updated
   flag: "",
   rating: "",
 };
 
+const validationSchema = Yup.object({
+  firstName: Yup.string().required("Required"),
+  lastName: Yup.string().required("Required"),
+  email: Yup.string().email("Invalid email").required("Required"),
+  phone: Yup.string().required("Required"),
+  birthdate: Yup.string().required("Required"),
+  gender: Yup.string().oneOf(["male", "female", "other"]).required("Required"),
+  homeAddress: Yup.string().required("Required"),
+  flag: Yup.string().required("Required"),
+  rating: Yup.number().required("Required"),
+  projectTitle: Yup.string().required("Required"),
+  projectTitleOriginal: Yup.string().required("Required"),
+  synopsis: Yup.string().required("Required"),
+  synopsisOriginal: Yup.string().required("Required"),
+  countryOfOrigin: Yup.mixed().required("Required"),
+});
+
 const AddEditMovie = () => {
-  const [catepries, setCategories] = useState([]);
-  const [movies, setMovies] = useState(initialValues);
+  const [categories, setCategories] = useState([]);
+  const [movieData, setMovieData] = useState(initialValues);
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const SignupSchema = Yup.object().shape({
-    firstName: Yup.string().required("Required"),
-    lastName: Yup.string().required("Required"),
-    email: Yup.string().email("Invalid").required("Required"),
-    phone: Yup.string().required("Required"),
-    birthdate: Yup.string().required("Required"),
-    gender: Yup.mixed()
-      .required("Gender is required")
-      .oneOf(["male", "female", "other"], "Invalid gender"),
-    homeAddress: Yup.string().required("Required"),
-    flag: Yup.string().required("Required"),
-    rating: Yup.number().required("Required"),
-    projectTitle: Yup.string().required("Required"),
-    projectTitleOriginal: Yup.string().required("Required"),
-    synopsis: Yup.string().required("Required"),
-    synopsisOriginal: Yup.string().required("Required"),
-    countryOfOrigin: Yup.string().required("Required"),
-  });
-
-  useEffect(() => {
-    const fetchMovies = async () => {
-      try {
-        const URL = `${APIS.GET_MOVIE}?_id=${id}`;
-        const res = await getApi(URL);
-        const data = res?.data;
-
-        if (data) {
-          const { submitter = {}, project = {} } = data;
-          console.log({ data });
-
-          const transformedData = {
-            firstName: submitter.firstName || "",
-            lastName: submitter.lastName || "",
-            email: submitter.email || "",
-            phone: submitter.number || "",
-            birthdate: submitter.dob || "",
-            gender: submitter.gender || "",
-            homeAddress: submitter.address || "",
-            projectTitle: project.title || "",
-            projectTitleOriginal: project.orgTitle || "",
-            synopsis: project.synopsis || "",
-            synopsisOriginal: project.synopsisOrg || "",
-            movieFile: data.file?.url || null,
-            thumbnail: data.thumbnail?.url || null,
-            trailer: data.trailer?.url || null,
-            behindScene: data.behindTheScene?.url || null,
-            poster: data.poster?.url || null,
-            banner: data.banner?.url || null,
-            galleryImages: data.images || [],
-            projectWebsite: project.website || "",
-            twitter: project.twitter || "",
-            facebook: project.facebook || "",
-            instagram: project.instagram || "",
-            duration: project.duration || "",
-            countryOfOrigin:
-              countryOptions.find(
-                (opt) => opt.label === project.counrtyOrigin
-              ) || "",
-
-            lyrics: project.lyrics || "",
-            language: project.language || "",
-            trailerUrl: data.trailer?.url || "",
-            countryOfFilming: project.countryOfFilming || "",
-            projectType: project.projectType || "",
-            genres: project.genres?.[0] || "",
-            completionDate: project.completionDate || "",
-            studentProject: project.studentProject || false,
-            nameOfSchool: project.schoolName || "",
-            coverLetter: project.coverLetter || "",
-            productionBudget: project.budget || "",
-            shootingFormat: project.format || "",
-            aspectRatio: project.aspectRation || "",
-            filmColor: project.filmColor || "",
-            camera: project.camera || "",
-            lens: project.lens || "",
-            focalLength: project.focalLength || "",
-            shutterSpeed: project.shutterSpeed || "",
-            aperture: project.aperture || "",
-            isoFilm: project.iso || "",
-            firstTimeFilmMaker: project.firstTimeFilmmaker || false,
-            screeningsAwards: project.screeningsAwards || "",
-            distributorInformation: project.distributorInformation || "",
-            submitterStatement: project.statement || "",
-            submitterBiography: project.biography || "",
-            directors: project.directors || [],
-            writers: project.writers || [],
-            producers: project.producers || [],
-            keyCast: project.cast || [],
-            otherCredits: project.otherCredits || [],
-            rawCredits: project.rawCredits || [],
-          };
-
-          setMovies(transformedData);
-        }
-      } catch (error) {
-        console.error("Fetch error:", error);
-      }
-    };
-
-    if (id) fetchMovies();
-  }, [id]);
-
-  useEffect(() => {
-    const fetchCategories = () => {
-      getApi(APIS.CATEGORY)
-        .then((res) => {
-          setCategories(res?.data || []);
-        })
-        .catch((err) => console.error("Fetch error:", err));
-    };
-
-    fetchCategories();
-  }, []);
-
-  const genreOptions = catepries.map((genre) => ({
-    label: genre.name,
-    value: genre._id,
+  const genreOptions = categories.map(({ _id, name }) => ({
+    value: _id,
+    label: name,
   }));
 
-  const onSubmit = (values) => {
-    console.log("Final Submitted Values: ", values);
+  const fetchCategories = useCallback(async () => {
+    try {
+      const res = await getApi(APIS.CATEGORY);
+      setCategories(res?.data || []);
+    } catch (err) {
+      console.error("Failed to fetch categories:", err);
+    }
+  }, []);
+
+  const fetchMovieDetails = useCallback(async () => {
+    try {
+      const res = await getApi(`${APIS.GET_MOVIE}?_id=${id}`);
+      const data = res?.data;
+      if (!data) return;
+
+      const { submitter = {}, project = {} } = data;
+
+      const parseName = (fullName = "") => {
+        const [firstName = "", lastName = ""] = fullName.split(" ");
+        return { firstName, lastName };
+      };
+
+      console.log({ project });
+
+      setMovieData({
+        firstName: submitter.firstName || "",
+        lastName: submitter.lastName || "",
+        email: submitter.email || "",
+        phone: submitter.number?.startsWith("+")
+          ? submitter.number
+          : `+${submitter.number || ""}`,
+        birthdate: submitter.dob || "",
+        gender: submitter.gender || "",
+        homeAddress: submitter.address || "",
+        projectTitle: project.title || "",
+        projectTitleOriginal: project.orgTitle || "",
+        synopsis: project.synopsis || "",
+        synopsisOriginal: project.synopsisOrg || "",
+        movieFile: data.file?.url || null,
+        thumbnail: data.thumbnail?.url || null,
+        trailer: data.trailer?.url || null,
+        behindScene: data.behindTheScene?.url || null,
+        poster: data.poster?.url || null,
+        banner: data.banner?.url || null,
+        galleryImages: data.images || [],
+        website: project.website || "",
+        twitter: project.twitter || "",
+        facebook: project.facebook || "",
+        instagram: project.instagram || "",
+        duration: project.duration || "",
+        countryOfOrigin:
+          countryOptions.find((opt) => opt.label === project.counrtyOrigin) ||
+          "",
+        lyrics: project.lyrics || "",
+        language: project.language || "",
+        trailerUrl: data.trailer?.url || "",
+        countryOfFilming:
+          countryOptions.find(
+            (opt) => opt.label === project.countryOfFilming
+          ) || "",
+        projectType:
+          projectTypeOptions.find((opt) => opt.label === project.projectType) ||
+          "",
+        genres: project.genres?.[0]?.value || "",
+        completionDate: project.completionDate || "",
+        studentProject: project.studentProject || false,
+        nameOfSchool: project.schoolName || "",
+        coverLetter: project.coverLetter || "",
+        productionBudget: project.budget || "",
+        shootingFormat: project.format || "",
+        aspectRatio: project.aspectRation || "",
+        filmColor: project.filmColor,
+        camera: project.camera || "",
+        lens: project.lens || "",
+        focalLength: project.focalLength || "",
+        shutterSpeed: project.shutterSpeed || "",
+        aperture: project.aperture || "",
+        isoFilm: project.iso || "",
+        firstTimeFilmMaker: project.firstTimeFilmmaker || false,
+        screeningsAwards: project.screeningsAwards || "",
+        distributorInformation: project.distributorInformation || "",
+        submitterStatement: project.statement || "",
+        submitterBiography: project.biography || "",
+        flag: project.flag || "",
+        rating: project.rating?.toString() || "",
+      });
+    } catch (err) {
+      console.error("Failed to fetch movie:", err);
+    }
+  }, [id]);
+
+  const handleSubmit = async (values, { setSubmitting }) => {
+    console.log({ values });
+    try {
+      const payload = {
+        project: {
+          title: values.projectTitle,
+          orgTitle: values.projectTitleOriginal,
+          synopsis: values.synopsis,
+          synopsisOrg: values.synopsisOriginal,
+          lyrics: values.lyrics,
+          website: values.projectWebsite,
+          twitter: values.twitter,
+          facebook: values.facebook,
+          instagram: values.instagram,
+          duration: values.duration,
+          countryOrigin:
+            values.countryOfOrigin?.label || values.countryOfOrigin || "",
+          language: values.language.value,
+          countryOfFilming:
+            values.countryOfFilming?.label || values.countryOfFilming || "",
+          projectType: values.projectType?.label || values.projectType || "",
+          genres: values.genres?.value,
+          completionDate: values.completionDate,
+          studentProject: values.studentProject,
+          schoolName: values.nameOfSchool,
+          coverLetter: values.coverLetter,
+          budget: values.productionBudget,
+          format: values.shootingFormat,
+          aspectRation: values.aspectRatio,
+          filmColor: values.filmColor,
+          camera: values.camera,
+          lens: values.lens,
+          focalLength: values.focalLength,
+          shutterSpeed: values.shutterSpeed,
+          aperture: values.aperture,
+          iso: values.isoFilm,
+          firstTimeFilmmaker: values.firstTimeFilmMaker,
+          screeningsAwards: values.screeningsAwards,
+          distributorInformation: values.distributorInformation,
+          statement: values.submitterStatement,
+          biography: values.submitterBiography,
+          rating: values.rating,
+          flag: values.flag,
+        },
+        // file: values.movieFile,
+        thumbnail: values.thumbnail,
+        // trailer: values.trailer,
+        // behindTheScene: values.behindScene,
+        poster: values.poster,
+        banner: values.banner,
+        images: values.galleryImages || [],
+      };
+      const url = `${APIS.UPDATE_UPLOADS}/?_id=${id}`;
+      const res = await putApi(url, payload);
+      console.log({ res });
+      if (res) {
+        toast.push(
+          <Notification type="success">File updated successfully!</Notification>
+        );
+        navigate("/app/movies");
+      }
+    } catch (err) {
+      console.error("Update error:", err);
+    } finally {
+      setSubmitting(false);
+    }
   };
+
+  useEffect(() => {
+    if (id) {
+      fetchMovieDetails();
+      fetchCategories();
+    }
+  }, [id]);
 
   return (
     <AdaptableCard>
       <Formik
-        initialValues={movies}
-        validationSchema={SignupSchema}
-        onSubmit={onSubmit}
+        initialValues={movieData}
+        validationSchema={validationSchema}
+        onSubmit={handleSubmit}
         enableReinitialize
       >
         {({ errors, touched, values, isSubmitting, setFieldValue }) => {
@@ -220,24 +278,21 @@ const AddEditMovie = () => {
             <Form className="p-5">
               <FormContainer>
                 <BasicFields
-                  genderOptions={genderOptions}
-                  isSubmitting={isSubmitting}
+                  genderOptions={GENDER_OPTIONS}
                   genreOptions={genreOptions}
+                  isSubmitting={isSubmitting}
                   {...{ touched, errors, values, setFieldValue }}
                 />
-                <CreditsFields values={values} setFieldValue={setFieldValue} />
+                {/* <CreditsFields values={values} setFieldValue={setFieldValue} /> */}
                 <StickyFooter
-                  className="-mx-8 px-8 flex items-center justify-between py-4"
+                  className="-mx-8 px-8 py-4 flex justify-between items-center"
                   stickyClass="border-t bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700"
                 >
                   <div className="md:flex items-center">
                     <Button
                       size="sm"
-                      className="ltr:mr-3 rtl:ml-3"
                       type="button"
-                      onClick={() => {
-                        navigate("/app/movies");
-                      }}
+                      onClick={() => navigate("/app/movies")}
                     >
                       Discard
                     </Button>
@@ -247,6 +302,7 @@ const AddEditMovie = () => {
                       loading={isSubmitting}
                       icon={<AiOutlineSave />}
                       type="submit"
+                      className="ml-3"
                     >
                       {isSubmitting ? "Submitting..." : "Submit"}
                     </Button>

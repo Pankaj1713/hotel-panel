@@ -4,6 +4,7 @@ import { Upload } from "components/ui";
 import { uploadFileToS3 } from "utils/utils";
 
 const BannerImage = ({
+  fieldName,
   touched,
   errors,
   title,
@@ -39,9 +40,9 @@ const BannerImage = ({
       (progress) => setUploadProgress(progress),
       (err) => console.error("Upload error:", err)
     );
-    console.log({ result });
+
     if (result.success) {
-      setFieldValue("logo", result.url);
+      setFieldValue(fieldName, result.url);
       setPreviewImage(result.url);
     }
 
@@ -54,7 +55,7 @@ const BannerImage = ({
 
       <Upload
         draggable
-        name="logo"
+        name={fieldName}
         uploadLimit={1}
         accept="image/*"
         showList={false}
@@ -96,7 +97,7 @@ const BannerImage = ({
         <div className="my-4 w-80 h-40 mx-auto pt-4 border border-gray-300 rounded-xl overflow-hidden flex items-center justify-center bg-gray-100">
           <img
             src={previewImage}
-            alt="Selected"
+            alt={`${title} Preview`}
             className="object-contain w-full h-full"
           />
         </div>

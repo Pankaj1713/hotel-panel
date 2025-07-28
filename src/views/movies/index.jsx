@@ -3,6 +3,7 @@ import {
   Avatar,
   Button,
   Checkbox,
+  Dialog,
   Notification,
   Select,
   toast,
@@ -10,12 +11,13 @@ import {
 import { AdaptableCard, DataTable } from "components/shared";
 import { getApi, putApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
-import { HiOutlinePencil, HiOutlinePlusCircle } from "react-icons/hi";
+import { HiOutlinePencil } from "react-icons/hi";
 import TableSearchBar from "components/ui/TableSearchBar";
 import { statusOptions } from "views/account/KycForm/constants";
 import Modal from "react-modal";
 import { useNavigate } from "react-router-dom";
 import Hls from "hls.js";
+import ImageModal from "components/ui/Dialog/ImageModal";
 
 const Movies = () => {
   const [loading, setLoading] = useState(true);
@@ -30,6 +32,11 @@ const Movies = () => {
   const [nextStatus, setNextStatus] = useState("");
   const [videoSrc, setVideoSrc] = useState(null);
   const [modalLoading, setModalLoading] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [showBlockModal, setShowBlockModal] = useState(false);
+  const [refresh, setRefresh] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [currentImage, setCurrentImage] = useState("");
 
   const navigate = useNavigate();
   const videoRef = useRef(null);
@@ -72,7 +79,6 @@ const Movies = () => {
         document.mozFullScreenElement ||
         document.msFullscreenElement;
 
-      // If exited fullscreen, clear the video
       if (!isFullScreen) {
         setVideoSrc(null);
       }
@@ -125,7 +131,7 @@ const Movies = () => {
 
   useEffect(() => {
     fetchSubscriptions();
-  }, [page, limit, search, status]);
+  }, [page, limit, search, status, refresh]);
 
   const fetchSubscriptions = async () => {
     try {
@@ -158,6 +164,32 @@ const Movies = () => {
       setModalLoading(false);
     }
   };
+
+  const handleBlockUnblock = async (user, isDelete = false) => {
+    try {
+      const params = `${APIS.BLOCK_MOVIE}/${user._id}`;
+      const res = await putApi(params);
+      if (res) {
+        toast.push(<Notification type="success">{res?.message}</Notification>);
+        setShowBlockModal(false);
+        setRefresh((prev) => !prev);
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
+
+  const handleImageClick = (imgUrl) => {
+    setCurrentImage(imgUrl);
+    setDialogOpen(true);
+  };
+
+  const handleDialogClose = () => {
+    setDialogOpen(false);
+    setCurrentImage("");
+  };
+
+  
 
   const columns = useMemo(() => {
     let data = [
@@ -224,25 +256,49 @@ const Movies = () => {
           );
         },
       },
+      {
+        Header: "Add to sponsored",
+        accessor: "sponsored",
+        Cell: ({ row }) => {
+          const user = row.original;
+          const handleCheckboxChange = async (checked) => {
+            try {
+              const urlWithQuery = `${
+                APIS.UPDATE_UPLOADS
+              }?_id=${encodeURIComponent(user._id)}`;
 
-      {
-        Header: "Movie Banner",
-        accessor: "banner.url",
-        Cell: ({ row }) => (
-          <div className="flex items-center">
-            <Avatar src={row.original.banner.url} shape="circle" />
-          </div>
-        ),
+              // Send only sponsored in the request body
+              const res = await putApi(urlWithQuery, {
+                sponsored: checked,
+              });
+
+              if (res) {
+                toast.push(
+                  <Notification type="success">
+                    Added successfully!
+                  </Notification>
+                );
+                fetchSubscriptions();
+              }
+            } catch (error) {
+              console.error(error);
+            }
+          };
+
+          return (
+            <label>
+              <Checkbox
+                name="sponsored"
+                checked={!!user.sponsored}
+                onChange={handleCheckboxChange}
+              >
+                Sponsored
+              </Checkbox>
+            </label>
+          );
+        },
       },
-      {
-        Header: "Movie Poster",
-        accessor: "poster.url",
-        Cell: ({ row }) => (
-          <div className="flex items-center">
-            <Avatar src={row.original.poster.url} shape="circle" />
-          </div>
-        ),
-      },
+
       {
         Header: "Play Movie",
         id: "playMovie",
@@ -281,6 +337,36 @@ const Movies = () => {
           );
         },
       },
+      {
+        Header: "Movie Banner",
+        accessor: "banner.url",
+        Cell: ({ row }) => {
+          const imgUrl = row.original.banner?.url;
+          return (
+            <div
+              className="flex items-center cursor-pointer"
+              onClick={() => handleImageClick(imgUrl)}
+            >
+              <Avatar src={imgUrl} shape="circle" />
+            </div>
+          );
+        },
+      },
+      {
+        Header: "Movie Poster",
+        accessor: "poster.url",
+        Cell: ({ row }) => {
+          const imgUrl = row.original.poster?.url;
+          return (
+            <div
+              className="flex items-center cursor-pointer"
+              onClick={() => handleImageClick(imgUrl)}
+            >
+              <Avatar src={imgUrl} shape="circle" />
+            </div>
+          );
+        },
+      },
 
       {
         Header: "Submitter Name",
@@ -300,7 +386,6 @@ const Movies = () => {
         accessor: "project.trackingNumber",
         Cell: ({ row }) => {
           const trackingNumber = row.original.trackingNumber || "N/A";
-          console.log({ trackingNumber });
           return <div>{trackingNumber}</div>;
         },
       },
@@ -364,6 +449,26 @@ const Movies = () => {
             >
               {value || "N/A"}
             </span>
+          );
+        },
+      },
+      {
+        Header: "Active/Inactive",
+        accessor: "isActive",
+        Cell: ({ row }) => {
+          const isActive = row.original.isActive;
+          const user = row.original;
+          return (
+            <Button
+              size="sm"
+              className={isActive ? "bg-red-500" : "bg-green-500"}
+              onClick={() => {
+                setSelectedUser(user);
+                setShowBlockModal(true);
+              }}
+            >
+              {isActive ? "Inactive" : "Active"}
+            </Button>
           );
         },
       },
@@ -475,6 +580,41 @@ const Movies = () => {
           </button>
         </div>
       )}
+
+      {showBlockModal && (
+        <Dialog
+          isOpen={showBlockModal}
+          onClose={() => setShowBlockModal(false)}
+          onConfirm={() => handleBlockUnblock(selectedUser)}
+          title="Delete User"
+          confirmButtonText="Yes"
+          confirmButtonColor="red"
+        >
+          Are you sure you want to{" "}
+          {selectedUser?.isBlocked ? "Active" : "Inactive"} this restaurant?
+        </Dialog>
+      )}
+
+      <Dialog
+        isOpen={dialogOpen}
+        onClose={handleDialogClose}
+        width="400px"
+        height="400px"
+      >
+        <div className="w-full h-full flex items-center justify-center overflow-hidden">
+          <img
+            src={currentImage}
+            alt="Preview"
+            className="object-contain rounded-lg shadow-lg"
+          />
+        </div>
+      </Dialog>
+
+      {/* <ImageModal
+        isOpen={dialogOpen}
+        imageUrl={currentImage}
+        onClose={handleDialogClose}
+      /> */}
     </>
   );
 };

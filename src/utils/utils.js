@@ -72,6 +72,23 @@ export const projectTypeOptions = [
   { value: "other", label: "Other" },
 ];
 
+export const GENDER_OPTIONS = [
+  { value: "male", label: "Male" },
+  { value: "female", label: "Female" },
+  { value: "other", label: "Other" },
+];
+
+export const FILM_COLOR_OPTIONS = [
+  { value: "color", label: "Color" },
+  { value: "blackAndWhiteAndColor", label: "Black & White and Color" },
+  { value: "blackAndWhite", label: "Black & White" },
+];
+
+export const notificationOptions = [
+  { label: "Push Notification", value: "pushNotification" },
+  { label: "Email", value: "email" },
+];
+
 const REGION = process.env.REACT_APP_AWS_REGION;
 const BUCKET_NAME = process.env.REACT_APP_AWS_BUCKET_NAME;
 const IDENTITY_POOL_ID = process.env.REACT_APP_AWS_ACCESS_KEY_ID;

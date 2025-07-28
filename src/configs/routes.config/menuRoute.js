@@ -25,6 +25,13 @@ const menuRoute = [
     show: () => true,
   },
   {
+    key: "routes.subscriptions",
+    path: `${APP_PREFIX_PATH}/subscriptions`,
+    component: React.lazy(() => import("views/subscriptions")),
+    authority: [ADMIN, USER],
+    show: () => true,
+  },
+  {
     key: "routes.movies",
     path: `${APP_PREFIX_PATH}/movies`,
     component: React.lazy(() => import("views/movies")),

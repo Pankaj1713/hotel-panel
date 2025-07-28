@@ -75,7 +75,7 @@ const navigationIcon = {
   catalogues: <MdOutlineBookmarks />,
   categories: <HiOutlineTag />,
   orderManagement: <AiOutlineOrderedList />,
-  restaurant: <HiOutlineUserGroup />,
+  users: <HiOutlineUserGroup />,
   content: <MdOutlineContentCopy />,
   activity: <HiOutlineTrendingUp />,
   subscriptions: <HiOutlineGift />,

@@ -30,8 +30,6 @@ const DefaultItem = (props) => {
   const defaultClass =
     "hover:bg-gray-100 hover:text-blue-600 transition-colors duration-150";
 
-  console.log("link", location.pathname, nav.path, isActive);
-
   return (
     <MenuItem
       key={nav.key}
