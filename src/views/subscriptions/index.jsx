@@ -6,11 +6,6 @@ import { APIS } from "constants/api.constant";
 import SubscriptionModal from "./addEdit/SubscriptionModal";
 import { HiOutlinePencil, HiOutlinePlusCircle } from "react-icons/hi";
 
-const statusColor = {
-  false: "bg-red-500",
-  true: "bg-emerald-500",
-};
-
 const Subscriptions = () => {
   const [loading, setLoading] = useState(true);
   const [subscriptions, setSubscriptions] = useState([]);

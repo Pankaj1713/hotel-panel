@@ -40,6 +40,8 @@ export const APIS = {
   BLOCK_MOVIE: "/admin/activeInactiveMovie",
   SUBSCRIPTIONS: "/admin/subscriptionList",
   EDIT_SUBSCRIPTION: "/admin/editSubscription",
-  EMAIL_NOTIFICATION: "/admin/notification",
-  SEND_NOTIFICATION: "/admin/sendEmail",
+  EMAIL_NOTIFICATION: "/admin/sendEmail",
+  SEND_NOTIFICATION: "/admin/notification",
+  PAYOUT: "/admin/payouts",
+  USERS_BANK_ACCOUNT: "/admin/usersBankAccount",
 };

@@ -120,7 +120,6 @@ const AddEditMovie = () => {
         return { firstName, lastName };
       };
 
-      console.log({ project });
 
       setMovieData({
         firstName: submitter.firstName || "",
@@ -190,7 +189,6 @@ const AddEditMovie = () => {
   }, [id]);
 
   const handleSubmit = async (values, { setSubmitting }) => {
-    console.log({ values });
     try {
       const payload = {
         project: {
@@ -243,7 +241,6 @@ const AddEditMovie = () => {
       };
       const url = `${APIS.UPDATE_UPLOADS}/?_id=${id}`;
       const res = await putApi(url, payload);
-      console.log({ res });
       if (res) {
         toast.push(
           <Notification type="success">File updated successfully!</Notification>
@@ -273,7 +270,6 @@ const AddEditMovie = () => {
         enableReinitialize
       >
         {({ errors, touched, values, isSubmitting, setFieldValue }) => {
-          console.log({ values });
           return (
             <Form className="p-5">
               <FormContainer>

@@ -32,6 +32,20 @@ const menuRoute = [
     show: () => true,
   },
   {
+    key: "routes.payout",
+    path: `${APP_PREFIX_PATH}/payout`,
+    component: React.lazy(() => import("views/payout")),
+    authority: [ADMIN, USER],
+    show: () => true,
+  },
+  {
+    key: "routes.bankDetails",
+    path: `${APP_PREFIX_PATH}/bank-details`,
+    component: React.lazy(() => import("views/bankDetails")),
+    authority: [ADMIN, USER],
+    show: () => true,
+  },
+  {
     key: "routes.movies",
     path: `${APP_PREFIX_PATH}/movies`,
     component: React.lazy(() => import("views/movies")),

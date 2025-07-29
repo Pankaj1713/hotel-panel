@@ -38,6 +38,7 @@ import {
   MdOutlineLocalMovies,
 } from "react-icons/md";
 import { BiCategory } from "react-icons/bi";
+import { FaMoneyCheckAlt } from "react-icons/fa";
 
 const navigationIcon = {
   apps: <HiOutlineViewGridAdd />,
@@ -81,6 +82,7 @@ const navigationIcon = {
   subscriptions: <HiOutlineGift />,
   category: <BiCategory />,
   movies: <MdOutlineLocalMovies />,
+  payout: <FaMoneyCheckAlt />,
 };
 
 export default navigationIcon;

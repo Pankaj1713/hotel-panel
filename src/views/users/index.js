@@ -48,7 +48,7 @@ const Users = () => {
     getApi(APIS.RESTAURANTS_LIST, params)
       .then((res) => {
         setCustomers(res?.data || []);
-        setTotalCount(res?.totalPages || 0);
+        setTotalCount(res?.totalRecords || 0);
       })
       .catch((err) => console.error("Fetch error:", err))
       .finally(() => setLoading(false));
@@ -135,7 +135,7 @@ const Users = () => {
     },
 
     {
-      Header: "Image",
+      Header: "Profile Image",
       accessor: "image",
       Cell: ({ row }) => (
         <div className="flex items-center">
@@ -144,11 +144,15 @@ const Users = () => {
       ),
     },
     {
-      Header: "Name",
+      Header: "Full Name",
       accessor: "name",
     },
     {
-      Header: "User Type",
+      Header: "Email",
+      accessor: "email",
+    },
+    {
+      Header: "Role",
       accessor: "userType",
       Cell: ({ row }) => {
         return (
@@ -157,11 +161,6 @@ const Users = () => {
           </div>
         );
       },
-    },
-
-    {
-      Header: "Email",
-      accessor: "email",
     },
     {
       Header: "Active/Inactive",
