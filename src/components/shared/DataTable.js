@@ -154,7 +154,7 @@ const DataTable = (props) => {
           {headerGroups.map((headerGroup) => (
             <Tr {...headerGroup.getHeaderGroupProps()}>
               {headerGroup.headers.map((column) => (
-                <Th {...column.getHeaderProps()}>
+                <Th {...column.getHeaderProps()} className="whitespace-nowrap">
                   {
                     (column.unhidden === undefined || false) &&
                       column.render("Header")

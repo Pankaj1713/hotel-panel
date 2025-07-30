@@ -120,7 +120,6 @@ const AddEditMovie = () => {
         return { firstName, lastName };
       };
 
-
       setMovieData({
         firstName: submitter.firstName || "",
         lastName: submitter.lastName || "",
@@ -148,7 +147,7 @@ const AddEditMovie = () => {
         instagram: project.instagram || "",
         duration: project.duration || "",
         countryOfOrigin:
-          countryOptions.find((opt) => opt.label === project.counrtyOrigin) ||
+          countryOptions.find((opt) => opt.label === project.countryOrigin) ||
           "",
         lyrics: project.lyrics || "",
         language: project.language || "",

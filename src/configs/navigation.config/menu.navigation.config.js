@@ -29,7 +29,7 @@ const menuNavigationConfig = [
       {
         key: "apps.users",
         path: `${APP_PREFIX_PATH}/users`,
-        title: "Users",
+        title: "User Management",
         icon: "users",
         type: NAV_ITEM_TYPE_COLLAPSE,
         authority: [ADMIN, USER],

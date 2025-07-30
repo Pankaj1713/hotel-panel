@@ -17,7 +17,6 @@ import { statusOptions } from "views/account/KycForm/constants";
 import Modal from "react-modal";
 import { useNavigate } from "react-router-dom";
 import Hls from "hls.js";
-import ImageModal from "components/ui/Dialog/ImageModal";
 
 const Movies = () => {
   const [loading, setLoading] = useState(true);
@@ -189,8 +188,6 @@ const Movies = () => {
     setCurrentImage("");
   };
 
-  
-
   const columns = useMemo(() => {
     let data = [
       {
@@ -216,9 +213,11 @@ const Movies = () => {
       {
         Header: "Add to banner",
         accessor: "isBanner",
+        id: "bannerColumn",
         Cell: ({ row }) => {
           const user = row.original;
 
+          if (user.status !== "approved") return null;
           const handleCheckboxChange = async (checked) => {
             try {
               const urlWithQuery = `${
@@ -259,6 +258,7 @@ const Movies = () => {
       {
         Header: "Add to sponsored",
         accessor: "sponsored",
+        id: "sponsoredColumn",
         Cell: ({ row }) => {
           const user = row.original;
           const handleCheckboxChange = async (checked) => {
@@ -461,18 +461,29 @@ const Movies = () => {
           return (
             <Button
               size="sm"
-              className={isActive ? "bg-red-500" : "bg-green-500"}
+              className={isActive ? "bg-green-500 " : "bg-red-500"}
               onClick={() => {
                 setSelectedUser(user);
                 setShowBlockModal(true);
               }}
+              style={{ color: "white" }}
             >
-              {isActive ? "Inactive" : "Active"}
+              {isActive ? "Active" : "Inactive"}
             </Button>
           );
         },
       },
     ];
+
+    if (status !== "pending") {
+      data = data.filter((item) => item.id !== "statusActions");
+    }
+
+    if (status !== "approved") {
+      data = data.filter(
+        (item) => item.id !== "bannerColumn" && item.id !== "sponsoredColumn"
+      );
+    }
 
     if (status !== "pending") {
       data = data.filter((item) => item.id !== "statusActions");
@@ -524,6 +535,7 @@ const Movies = () => {
           onSelectChange={setLimit}
         />
       </AdaptableCard>
+
       {isModalOpen && selectedMovie && (
         <Modal
           isOpen={isModalOpen}
@@ -559,6 +571,7 @@ const Movies = () => {
           </div>
         </Modal>
       )}
+
       {videoSrc && (
         <div className="fixed inset-0 z-[9999] bg-black flex items-center justify-center">
           <video
@@ -609,12 +622,6 @@ const Movies = () => {
           />
         </div>
       </Dialog>
-
-      {/* <ImageModal
-        isOpen={dialogOpen}
-        imageUrl={currentImage}
-        onClose={handleDialogClose}
-      /> */}
     </>
   );
 };

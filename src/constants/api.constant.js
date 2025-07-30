@@ -44,4 +44,6 @@ export const APIS = {
   SEND_NOTIFICATION: "/admin/notification",
   PAYOUT: "/admin/payouts",
   USERS_BANK_ACCOUNT: "/admin/usersBankAccount",
+  GET_REVENUE: "/admin/revenue",
+  SET_ADVERTISE_AMOUNT: "/admin/setAdAmount",
 };

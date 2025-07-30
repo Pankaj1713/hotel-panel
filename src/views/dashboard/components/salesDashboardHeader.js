@@ -1,7 +1,8 @@
 import React from "react";
 import { Box, Typography, useMediaQuery, useTheme, Card } from "@mui/material";
-import { MdAttachMoney } from "react-icons/md";
-import { FaUserAlt } from "react-icons/fa";
+import { FaEuroSign, FaUserAlt } from "react-icons/fa";
+import { RiAdvertisementFill } from "react-icons/ri";
+import { GiMedal, GiAchievement } from "react-icons/gi";
 import CountUp from "react-countup";
 
 const StatCard = ({ label, value, icon }) => {
@@ -51,9 +52,14 @@ const StatCard = ({ label, value, icon }) => {
   );
 };
 
-const ProjectDashboardHeader = ({ dashboardData }) => {
+const ProjectDashboardHeader = ({ dashboardData, revenueData }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
+  const revenue = revenueData?.[0] || {};
+
+  const totalRevenue =
+    revenue?.advertisement + revenue?.basic + revenue?.premium;
 
   return (
     <Box
@@ -61,7 +67,7 @@ const ProjectDashboardHeader = ({ dashboardData }) => {
       flexWrap="wrap"
       justifyContent={isMobile ? "center" : "flex-start"}
       gap={3}
-      mt={4}
+      mt={2}
     >
       <StatCard
         label="Total Users"
@@ -70,8 +76,25 @@ const ProjectDashboardHeader = ({ dashboardData }) => {
       />
       <StatCard
         label="Total Revenue"
-        value={dashboardData?.revenue}
-        icon={<MdAttachMoney size={32} />}
+        value={totalRevenue}
+        icon={<FaEuroSign size={32} />}
+      />
+
+      {/* Revenue Breakdown */}
+      <StatCard
+        label="Ad Revenue"
+        value={revenue?.advertisement}
+        icon={<RiAdvertisementFill size={32} />}
+      />
+      <StatCard
+        label="Basic Plan Revenue"
+        value={revenue?.basic}
+        icon={<GiMedal size={32} />}
+      />
+      <StatCard
+        label="Premium Plan Revenue"
+        value={revenue?.premium}
+        icon={<GiAchievement size={32} />}
       />
     </Box>
   );
