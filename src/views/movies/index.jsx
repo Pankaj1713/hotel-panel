@@ -137,7 +137,12 @@ const Movies = () => {
       setLoading(true);
       const params = { page: !!page ? page - 1 : 0, limit };
 
-      if (status) params.status = status;
+      if (status && status !== "all") {
+        params.status = status;
+      } else {
+        params.status = "";
+      }
+
       if (search) params.search = search;
 
       const res = await getApi(APIS.UPLOADS, params);

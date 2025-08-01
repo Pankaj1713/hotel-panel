@@ -39,7 +39,7 @@ const menuNavigationConfig = [
       {
         key: "apps.category",
         path: `${APP_PREFIX_PATH}/category`,
-        title: "Category",
+        title: "Genre",
         icon: "category",
         type: NAV_ITEM_TYPE_COLLAPSE,
         authority: [ADMIN, USER],

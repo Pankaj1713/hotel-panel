@@ -77,13 +77,12 @@ const Category = () => {
       const url = `${APIS.EDIT_CATEGORY}?_id=${editCategory._id}`;
       await putApi(url, params);
 
-      toast.push(<Notification type="success">Category updated!</Notification>);
+      toast.push(<Notification type="success">Genre updated!</Notification>);
       setRefresh((prev) => !prev);
       closeDrawer();
       resetForm();
     } catch (err) {
       console.error("Update failed", err);
-      toast.error("Failed to update category!");
     } finally {
       setSubmitting(false);
     }
@@ -100,8 +99,8 @@ const Category = () => {
 
   const columns = [
     {
-      Header: "Edit Category",
-      accessor: "category",
+      Header: "Edit Genre",
+      accessor: "genre",
       Cell: ({ row }) => {
         const isBlocked = row.original.isActive;
         const user = row.original;
@@ -129,7 +128,7 @@ const Category = () => {
       ),
     },
     {
-      Header: "Category Name",
+      Header: "Genre Name",
       accessor: "name",
       Cell: ({ value }) => `${value}`,
     },
@@ -150,7 +149,7 @@ const Category = () => {
           onClick={() => setDrawer(true)}
           icon={<HiOutlinePlusCircle />}
         >
-          Add Category
+          Add Genre
         </Button>
       </div>
       <AdaptableCard className="h-full" bodyClass="h-full">
@@ -169,7 +168,7 @@ const Category = () => {
       <Drawer
         isOpen={drawer}
         onClose={closeDrawer}
-        title="Add Category"
+        title="Add Genre"
         width={drawerWidth}
         placement="right"
       >
@@ -182,7 +181,7 @@ const Category = () => {
       <Drawer
         isOpen={editCategoryDrawer}
         onClose={closeDrawer}
-        title="Edit Category"
+        title="Edit Genre"
         width={drawerWidth}
         placement="right"
       >

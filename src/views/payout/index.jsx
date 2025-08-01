@@ -65,7 +65,7 @@ const Payout = () => {
       accessor: "rawWatchTime",
     },
     {
-      Header: "Net Payout (€)",
+      Header: "Net Payout (£)",
       accessor: "netPayout",
       Cell: ({ value }) => `€ ${value}`,
     },
