@@ -1,11 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  Avatar,
-  Button,
-  Drawer,
-  Notification,
-  toast,
-} from "components/ui";
+import { Avatar, Button, Drawer, Notification, toast } from "components/ui";
 import { AdaptableCard, DataTable } from "components/shared";
 import { getApi, putApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
@@ -99,6 +93,20 @@ const Category = () => {
 
   const columns = [
     {
+      Header: "Logo",
+      accessor: "logo",
+      Cell: ({ row }) => (
+        <div className="flex items-center">
+          <Avatar src={row.original.logo} shape="circle" />
+        </div>
+      ),
+    },
+    {
+      Header: "Genre Name",
+      accessor: "name",
+      Cell: ({ value }) => `${value}`,
+    },
+    {
       Header: "Edit Genre",
       accessor: "genre",
       Cell: ({ row }) => {
@@ -117,20 +125,6 @@ const Category = () => {
           </div>
         );
       },
-    },
-    {
-      Header: "Logo",
-      accessor: "logo",
-      Cell: ({ row }) => (
-        <div className="flex items-center">
-          <Avatar src={row.original.logo} shape="circle" />
-        </div>
-      ),
-    },
-    {
-      Header: "Genre Name",
-      accessor: "name",
-      Cell: ({ value }) => `${value}`,
     },
   ];
 

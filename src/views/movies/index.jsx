@@ -25,7 +25,7 @@ const Movies = () => {
   const [limit, setLimit] = useState(10);
   const [totalCount, setTotalCount] = useState(0);
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState(statusOptions[0].value);
+  const [status, setStatus] = useState(statusOptions[1].value);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [nextStatus, setNextStatus] = useState("");
@@ -196,6 +196,180 @@ const Movies = () => {
   const columns = useMemo(() => {
     let data = [
       {
+        Header: "Film Name",
+        accessor: "project.title",
+        Cell: ({ value }) => `${value || "N/A"}`,
+      },
+      {
+        Header: "Movie Banner",
+        accessor: "banner.url",
+        Cell: ({ row }) => {
+          const imgUrl = row.original.banner?.url;
+          return (
+            <div
+              className="flex items-center cursor-pointer"
+              onClick={() => handleImageClick(imgUrl)}
+            >
+              <Avatar src={imgUrl} shape="circle" />
+            </div>
+          );
+        },
+      },
+      {
+        Header: "Movie Poster",
+        accessor: "poster.url",
+        Cell: ({ row }) => {
+          const imgUrl = row.original.poster?.url;
+          return (
+            <div
+              className="flex items-center cursor-pointer"
+              onClick={() => handleImageClick(imgUrl)}
+            >
+              <Avatar src={imgUrl} shape="circle" />
+            </div>
+          );
+        },
+      },
+
+      {
+        Header: "Play Movie",
+        id: "playMovie",
+        Cell: ({ row }) => {
+          const movieUrl = row.original?.file?.url;
+
+          if (!movieUrl) return "N/A";
+
+          return (
+            <Button
+              size="sm"
+              variant="solid"
+              onClick={() => handlePlayFullScreen(movieUrl)}
+            >
+              Play Movie
+            </Button>
+          );
+        },
+      },
+      {
+        Header: "Play Behind the scene",
+        id: "playbehindTheScene",
+        Cell: ({ row }) => {
+          const movieUrl = row.original?.behindTheScene?.url;
+
+          if (!movieUrl) return "N/A";
+
+          return (
+            <Button
+              size="sm"
+              variant="solid"
+              onClick={() => handlePlayFullScreen(movieUrl)}
+            >
+              Play BTS
+            </Button>
+          );
+        },
+      },
+      {
+        Header: "Submitter Name",
+        accessor: "submitter.firstName",
+        Cell: ({ row }) =>
+          `${row.original.submitter?.firstName || ""} ${
+            row.original.submitter?.lastName || ""
+          }`,
+      },
+      {
+        Header: "Tracking Number",
+        accessor: "project.trackingNumber",
+        Cell: ({ row }) => {
+          const trackingNumber = row.original.trackingNumber || "N/A";
+          return <div>{trackingNumber}</div>;
+        },
+      },
+      {
+        Header: "Actions",
+        id: "statusActions",
+        Cell: ({ row }) => {
+          const currentStatus = row.original.status;
+          const openModal = (statusType) => {
+            setSelectedMovie(row.original);
+            setNextStatus(statusType);
+            setIsModalOpen(true);
+          };
+          return (
+            <div className="flex gap-2">
+              {currentStatus !== "approved" && (
+                <Button
+                  size="sm"
+                  variant="solid"
+                  className="bg-green-600 hover:bg-green-700 text-white"
+                  onClick={() => openModal("approved")}
+                >
+                  Approve
+                </Button>
+              )}
+              {currentStatus !== "rejected" && (
+                <Button
+                  size="sm"
+                  variant="solid"
+                  className="bg-red-600 hover:bg-red-700 text-white"
+                  onClick={() => openModal("rejected")}
+                >
+                  Reject
+                </Button>
+              )}
+            </div>
+          );
+        },
+      },
+      {
+        Header: "Status",
+        accessor: "status",
+        Cell: ({ value }) => {
+          const getStatusClass = (status) => {
+            switch (status?.toLowerCase()) {
+              case "approved":
+                return "bg-green-100 text-green-800";
+              case "pending":
+                return "bg-yellow-100 text-yellow-800";
+              case "rejected":
+                return "bg-red-100 text-red-800";
+              default:
+                return "bg-gray-100 text-gray-800";
+            }
+          };
+          return (
+            <span
+              className={`capitalize px-3 py-2 rounded-full text-sm font-medium ${getStatusClass(
+                value
+              )}`}
+            >
+              {value || "N/A"}
+            </span>
+          );
+        },
+      },
+      {
+        Header: "Active/Inactive",
+        accessor: "isActive",
+        Cell: ({ row }) => {
+          const isActive = row.original.isActive;
+          const user = row.original;
+          return (
+            <Button
+              size="sm"
+              className={isActive ? "bg-green-500 " : "bg-red-500"}
+              onClick={() => {
+                setSelectedUser(user);
+                setShowBlockModal(true);
+              }}
+              style={{ color: "white" }}
+            >
+              {isActive ? "Active" : "Inactive"}
+            </Button>
+          );
+        },
+      },
+      {
         Header: "Edit Movie",
         accessor: "editMovie",
         Cell: ({ row }) => {
@@ -300,181 +474,6 @@ const Movies = () => {
                 Sponsored
               </Checkbox>
             </label>
-          );
-        },
-      },
-
-      {
-        Header: "Play Movie",
-        id: "playMovie",
-        Cell: ({ row }) => {
-          const movieUrl = row.original?.file?.url;
-
-          if (!movieUrl) return "N/A";
-
-          return (
-            <Button
-              size="sm"
-              variant="solid"
-              onClick={() => handlePlayFullScreen(movieUrl)}
-            >
-              Play Movie
-            </Button>
-          );
-        },
-      },
-      {
-        Header: "Play Behind the scene",
-        id: "playbehindTheScene",
-        Cell: ({ row }) => {
-          const movieUrl = row.original?.behindTheScene?.url;
-
-          if (!movieUrl) return "N/A";
-
-          return (
-            <Button
-              size="sm"
-              variant="solid"
-              onClick={() => handlePlayFullScreen(movieUrl)}
-            >
-              Play BTS
-            </Button>
-          );
-        },
-      },
-      {
-        Header: "Movie Banner",
-        accessor: "banner.url",
-        Cell: ({ row }) => {
-          const imgUrl = row.original.banner?.url;
-          return (
-            <div
-              className="flex items-center cursor-pointer"
-              onClick={() => handleImageClick(imgUrl)}
-            >
-              <Avatar src={imgUrl} shape="circle" />
-            </div>
-          );
-        },
-      },
-      {
-        Header: "Movie Poster",
-        accessor: "poster.url",
-        Cell: ({ row }) => {
-          const imgUrl = row.original.poster?.url;
-          return (
-            <div
-              className="flex items-center cursor-pointer"
-              onClick={() => handleImageClick(imgUrl)}
-            >
-              <Avatar src={imgUrl} shape="circle" />
-            </div>
-          );
-        },
-      },
-
-      {
-        Header: "Submitter Name",
-        accessor: "submitter.firstName",
-        Cell: ({ row }) =>
-          `${row.original.submitter?.firstName || ""} ${
-            row.original.submitter?.lastName || ""
-          }`,
-      },
-      {
-        Header: "Project Title",
-        accessor: "project.title",
-        Cell: ({ value }) => `${value || "N/A"}`,
-      },
-      {
-        Header: "Tracking Number",
-        accessor: "project.trackingNumber",
-        Cell: ({ row }) => {
-          const trackingNumber = row.original.trackingNumber || "N/A";
-          return <div>{trackingNumber}</div>;
-        },
-      },
-      {
-        Header: "Actions",
-        id: "statusActions",
-        Cell: ({ row }) => {
-          const currentStatus = row.original.status;
-          const openModal = (statusType) => {
-            setSelectedMovie(row.original);
-            setNextStatus(statusType);
-            setIsModalOpen(true);
-          };
-          return (
-            <div className="flex gap-2">
-              {currentStatus !== "approved" && (
-                <Button
-                  size="sm"
-                  variant="solid"
-                  className="bg-green-600 hover:bg-green-700 text-white"
-                  onClick={() => openModal("approved")}
-                >
-                  Approve
-                </Button>
-              )}
-              {currentStatus !== "rejected" && (
-                <Button
-                  size="sm"
-                  variant="solid"
-                  className="bg-red-600 hover:bg-red-700 text-white"
-                  onClick={() => openModal("rejected")}
-                >
-                  Reject
-                </Button>
-              )}
-            </div>
-          );
-        },
-      },
-      {
-        Header: "Status",
-        accessor: "status",
-        Cell: ({ value }) => {
-          const getStatusClass = (status) => {
-            switch (status?.toLowerCase()) {
-              case "approved":
-                return "bg-green-100 text-green-800";
-              case "pending":
-                return "bg-yellow-100 text-yellow-800";
-              case "rejected":
-                return "bg-red-100 text-red-800";
-              default:
-                return "bg-gray-100 text-gray-800";
-            }
-          };
-          return (
-            <span
-              className={`capitalize px-3 py-2 rounded-full text-sm font-medium ${getStatusClass(
-                value
-              )}`}
-            >
-              {value || "N/A"}
-            </span>
-          );
-        },
-      },
-      {
-        Header: "Active/Inactive",
-        accessor: "isActive",
-        Cell: ({ row }) => {
-          const isActive = row.original.isActive;
-          const user = row.original;
-          return (
-            <Button
-              size="sm"
-              className={isActive ? "bg-green-500 " : "bg-red-500"}
-              onClick={() => {
-                setSelectedUser(user);
-                setShowBlockModal(true);
-              }}
-              style={{ color: "white" }}
-            >
-              {isActive ? "Active" : "Inactive"}
-            </Button>
           );
         },
       },

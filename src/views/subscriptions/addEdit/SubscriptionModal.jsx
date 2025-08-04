@@ -25,7 +25,9 @@ const resolutionOptions = [
 ];
 
 const SubscriptionSchema = Yup.object().shape({
-  amount: Yup.number().required("Amount is required"),
+  amount: Yup.number()
+    .required("Amount is required")
+    .min(1, "Amount cannot be less than 1"),
   description: Yup.string().required("Description is required"),
   addsIncluded: Yup.boolean().required("Required"),
   resolution: Yup.array().min(1, "At least one resolution is required"),
@@ -130,25 +132,6 @@ const SubscriptionModal = ({
                   </Checkbox>
                 </FormItem>
 
-                {/* <FormItem
-                  label="Resolution"
-                  invalid={errors.resolution && touched.resolution}
-                  errorMessage={errors.resolution}
-                >
-                  <Select
-                    isMulti
-                    options={resolutionOptions}
-                    value={resolutionOptions.filter((opt) =>
-                      values.resolution.includes(opt.value)
-                    )}
-                    onChange={(selected) =>
-                      setFieldValue(
-                        "resolution",
-                        selected.map((opt) => opt.value)
-                      )
-                    }
-                  />
-                </FormItem> */}
                 <FormItem
                   label="Resolution"
                   invalid={errors.resolution && touched.resolution}

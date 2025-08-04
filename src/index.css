@@ -35,7 +35,7 @@
   border-radius: 0;
 }
 .avatar-circle {
-  border-radius: 9999px;
+  border-radius: 5px;
 }
 .avatar-img {
   display: block;
@@ -157,7 +157,7 @@
   border-radius: 9999px;
 }
 .gradient-red-yellow {
-  background: linear-gradient(to right, #EA4C41, #EBBD2A);
+  background: linear-gradient(to right, #ea4c41, #ebbd2a);
 }
 .button.radius-none {
   border-radius: 0;

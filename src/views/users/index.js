@@ -117,35 +117,75 @@ const Users = () => {
 
   const columns = [
     {
-      Header: "Send Notification",
+      Header: () => {
+        const allChecked =
+          customers.length > 0 &&
+          customers.every((user) => selectedUsers.includes(user._id));
+        const partiallyChecked =
+          customers.some((user) => selectedUsers.includes(user._id)) &&
+          !allChecked;
+
+        return (
+          <div className="flex items-center gap-2">
+            <Checkbox
+              checked={allChecked}
+              indeterminate={partiallyChecked}
+              onChange={(val) => {
+                if (val) {
+                  const allIds = customers.map((user) => user._id);
+                  setSelectedUsers(allIds);
+                } else {
+                  setSelectedUsers([]);
+                }
+              }}
+            />
+            <span className="text-sm font-medium">Send Notification</span>
+          </div>
+        );
+      },
       accessor: "sendNotification",
       Cell: ({ row }) => {
         const user = row.original;
         const isChecked = selectedUsers.includes(user._id);
 
         return (
-          <label>
-            <Checkbox
-              checked={isChecked}
-              onChange={(val) => handleCheckboxChange(val, user._id)}
-            ></Checkbox>
-          </label>
+          <Checkbox
+            checked={isChecked}
+            onChange={(val) => handleCheckboxChange(val, user._id)}
+          />
         );
       },
     },
-
     {
       Header: "Profile Image",
       accessor: "image",
-      Cell: ({ row }) => (
-        <div className="flex items-center">
-          <Avatar src={row.original.image} shape="circle" />
-        </div>
-      ),
+      Cell: ({ row }) => {
+        const { image, name } = row.original;
+        return (
+          <Avatar
+            src={image}
+            shape="circle"
+            size={40}
+            className="border border-gray-200"
+          >
+            {name
+              ?.split(" ")
+              .map((n) => n[0])
+              .join("")
+              .slice(0, 2)
+              .toUpperCase()}
+          </Avatar>
+        );
+      },
     },
     {
       Header: "Full Name",
       accessor: "name",
+      Cell: ({ row }) => (
+        <div className="flex items-center capitalize">
+          <span>{row.original.name}</span>
+        </div>
+      ),
     },
     {
       Header: "Email",
@@ -154,13 +194,11 @@ const Users = () => {
     {
       Header: "Role",
       accessor: "userType",
-      Cell: ({ row }) => {
-        return (
-          <div className="flex items-center capitalize">
-            {row.original.userType}
-          </div>
-        );
-      },
+      Cell: ({ row }) => (
+        <div className="flex items-center capitalize">
+          {row.original.userType}
+        </div>
+      ),
     },
     {
       Header: "Active/Inactive",
@@ -171,13 +209,14 @@ const Users = () => {
         return (
           <Button
             size="sm"
-            className={isBlocked ? "bg-red-500" : "bg-green-500"}
+            className={isBlocked ? "bg-green-500 " : "bg-red-500"}
             onClick={() => {
               setSelectedUser(user);
               setShowBlockModal(true);
             }}
+            style={{ color: "white" }}
           >
-            {isBlocked ? "Inactive" : "Active"}
+            {isBlocked ? "Active" : "Inactive"}
           </Button>
         );
       },
