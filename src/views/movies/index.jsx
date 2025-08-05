@@ -201,7 +201,7 @@ const Movies = () => {
         Cell: ({ value }) => `${value || "N/A"}`,
       },
       {
-        Header: "Movie Banner",
+        Header: "Banner",
         accessor: "banner.url",
         Cell: ({ row }) => {
           const imgUrl = row.original.banner?.url;
@@ -216,7 +216,7 @@ const Movies = () => {
         },
       },
       {
-        Header: "Movie Poster",
+        Header: "Poster",
         accessor: "poster.url",
         Cell: ({ row }) => {
           const imgUrl = row.original.poster?.url;
@@ -283,6 +283,37 @@ const Movies = () => {
         Cell: ({ row }) => {
           const trackingNumber = row.original.trackingNumber || "N/A";
           return <div>{trackingNumber}</div>;
+        },
+      },
+      {
+        Header: "Rating",
+        accessor: "rating",
+        Cell: ({ row }) => {
+          const rating = row.original.project.rating ?? "N/A";
+          return <div>{rating}</div>;
+        },
+      },
+      {
+        Header: "Genres",
+        accessor: "genres",
+        Cell: ({ row }) => {
+          const genres = row.original?.project?.genres;
+
+          return (
+            <div className="capitalize">
+              {Array.isArray(genres) && genres.length > 0
+                ? genres.map((genre) => genre.name).join(", ")
+                : "N/A"}
+            </div>
+          );
+        },
+      },
+      {
+        Header: "Flags",
+        accessor: "flags",
+        Cell: ({ row }) => {
+          const flag = row.original.project.flag ?? "N/A";
+          return <div>{flag}</div>;
         },
       },
       {

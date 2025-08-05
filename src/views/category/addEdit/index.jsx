@@ -35,7 +35,7 @@ const AddCategory = ({ onClose, onSuccess, initialData, handleEdit, edit }) => {
     try {
       setSubmitting(true);
 
-      let logoUrl = "";
+      let logoUrl = values.logo;
       if (values.logo && typeof values.logo !== "string") {
         const data = await uploadToS3(values.logo);
         logoUrl = data.fileUrl;
@@ -85,6 +85,7 @@ const AddCategory = ({ onClose, onSuccess, initialData, handleEdit, edit }) => {
                 errorMessage={errors.logo}
               >
                 <BannerImage
+                  fieldName="logo"
                   touched={touched}
                   errors={errors}
                   values={values}

@@ -4,8 +4,10 @@ import { FaEuroSign, FaUserAlt } from "react-icons/fa";
 import { RiAdvertisementFill } from "react-icons/ri";
 import { GiMedal, GiAchievement } from "react-icons/gi";
 import CountUp from "react-countup";
+import { use } from "react";
+import { useNavigate } from "react-router-dom";
 
-const StatCard = ({ label, value, icon }) => {
+const StatCard = ({ label, value, icon, onClick }) => {
   return (
     <Card
       sx={{
@@ -18,7 +20,9 @@ const StatCard = ({ label, value, icon }) => {
         display: "flex",
         alignItems: "center",
         backgroundColor: "#fff",
+        cursor: "pointer",
       }}
+      onClick={onClick}
     >
       {/* Icon Section */}
       <Box
@@ -55,7 +59,7 @@ const StatCard = ({ label, value, icon }) => {
 const ProjectDashboardHeader = ({ dashboardData, revenueData }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-
+  const navigate = useNavigate();
   const revenue = revenueData?.[0] || {};
 
   const totalRevenue =
@@ -73,11 +77,13 @@ const ProjectDashboardHeader = ({ dashboardData, revenueData }) => {
         label="Total Users"
         value={dashboardData?.totalUsers}
         icon={<FaUserAlt size={32} />}
+        onClick={() => navigate("/app/users")}
       />
       <StatCard
         label="Total Revenue"
         value={totalRevenue}
         icon={<FaEuroSign size={32} />}
+        onClick={() => navigate("/app/payout")}
       />
 
       {/* Revenue Breakdown */}
@@ -85,16 +91,19 @@ const ProjectDashboardHeader = ({ dashboardData, revenueData }) => {
         label="Ad Revenue"
         value={revenue?.advertisement}
         icon={<RiAdvertisementFill size={32} />}
+        onClick={() => navigate("/app/payout")}
       />
       <StatCard
         label="Basic Plan Revenue"
         value={revenue?.basic}
         icon={<GiMedal size={32} />}
+        onClick={() => navigate("/app/payout")}
       />
       <StatCard
         label="Premium Plan Revenue"
         value={revenue?.premium}
         icon={<GiAchievement size={32} />}
+        onClick={() => navigate("/app/payout")}
       />
     </Box>
   );
