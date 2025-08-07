@@ -379,23 +379,56 @@ const Movies = () => {
           );
         },
       },
+      // {
+      //   Header: "Judging status",
+      //   accessor: "isActive",
+      //   Cell: ({ row }) => {
+      //     const isActive = row.original.isActive;
+      //     const user = row.original;
+      //     return (
+      //       <Button
+      //         size="sm"
+      //         className={isActive ? "bg-green-500 " : "bg-red-500"}
+      //         onClick={() => {
+      //           setSelectedUser(user);
+      //           setShowBlockModal(true);
+      //         }}
+      //         style={{ color: "white" }}
+      //       >
+      //         {isActive ? "Active" : "Inactive"}
+      //       </Button>
+      //     );
+      //   },
+      // },
       {
-        Header: "Active/Inactive",
-        accessor: "isActive",
+        Header: "Judging Status",
+        accessor: "status",
         Cell: ({ row }) => {
-          const isActive = row.original.isActive;
           const user = row.original;
+          const status = user.status;
+
+          let label = status;
+          let colorClass = "bg-gray-500";
+
+          if (status === "approved") {
+            label = "Selected";
+            colorClass = "bg-green-500";
+          } else if (status === "rejected") {
+            label = "Not Selected";
+            colorClass = "bg-red-500";
+          }
+
           return (
             <Button
               size="sm"
-              className={isActive ? "bg-green-500 " : "bg-red-500"}
+              className={colorClass}
               onClick={() => {
                 setSelectedUser(user);
                 setShowBlockModal(true);
               }}
               style={{ color: "white" }}
             >
-              {isActive ? "Active" : "Inactive"}
+              {label}
             </Button>
           );
         },
