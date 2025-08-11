@@ -114,7 +114,7 @@ export async function uploadFileToS3(file, onProgress, onError) {
         ContentType: file.type || "application/octet-stream",
         ChecksumAlgorithm: ChecksumAlgorithm.CRC32,
       },
-      partSize: 1 * 1024 * 1024,
+      partSize: 500 * 1024,
       queueSize: 1,
       leavePartsOnError: true,
     });
