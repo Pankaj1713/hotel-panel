@@ -129,7 +129,7 @@ export async function uploadFileToS3(file, onProgress, onError) {
     await upload.done();
     return {
       success: true,
-      url: `${CDN_URL}/${sanitizedFileName}`,
+      url: `${CDN_URL}/uploads/${sanitizedFileName}`,
     };
   } catch (err) {
     console.error("Upload failed:", err);
