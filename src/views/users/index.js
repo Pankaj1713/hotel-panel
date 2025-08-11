@@ -209,14 +209,14 @@ const Users = () => {
         return (
           <Button
             size="sm"
-            className={isBlocked ? "bg-green-500 " : "bg-red-500"}
+            className={isBlocked ? "bg-red-500 " : "bg-green-500"}
             onClick={() => {
               setSelectedUser(user);
               setShowBlockModal(true);
             }}
             style={{ color: "white" }}
           >
-            {isBlocked ? "Active" : "Inactive"}
+            {isBlocked ? "Inactive" : "Active"}
           </Button>
         );
       },
