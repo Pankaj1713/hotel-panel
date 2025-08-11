@@ -57,7 +57,6 @@ const AddCategory = ({ onClose, onSuccess, initialData, handleEdit, edit }) => {
       onSubmit={edit ? handleEdit : handleSubmit}
     >
       {({ values, setFieldValue, errors, touched, isSubmitting }) => {
-        console.log({ values });
         return (
           <Form>
             <FormContainer>
