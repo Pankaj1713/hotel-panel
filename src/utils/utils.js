@@ -91,7 +91,8 @@ export const notificationOptions = [
 
 const REGION = process.env.REACT_APP_AWS_REGION;
 const BUCKET_NAME = process.env.REACT_APP_AWS_BUCKET_NAME;
-const IDENTITY_POOL_ID = process.env.REACT_APP_AWS_ACCESS_KEY_ID;
+const IDENTITY_POOL_ID = process.env.REACT_APP_AWS_IDENTITY_POOL_ID;
+const CDN_URL = process.env.REACT_APP_AWS_CDN_URL;
 
 const s3Client = new S3Client({
   region: REGION,
@@ -111,7 +112,6 @@ export async function uploadFileToS3(file, onProgress, onError) {
         Key: `uploads/${sanitizedFileName}`,
         Body: file,
         ContentType: file.type || "application/octet-stream",
-        ACL: "public-read",
         ChecksumAlgorithm: ChecksumAlgorithm.CRC32,
       },
       partSize: 5 * 1024 * 1024,
@@ -129,7 +129,7 @@ export async function uploadFileToS3(file, onProgress, onError) {
     await upload.done();
     return {
       success: true,
-      url: `https://${BUCKET_NAME}.s3.${REGION}.amazonaws.com/uploads/${sanitizedFileName}`,
+      url: `${CDN_URL}/${sanitizedFileName}`,
     };
   } catch (err) {
     console.error("Upload failed:", err);

@@ -5,7 +5,6 @@ import { getApi, putApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
 import { HiOutlinePencil, HiOutlinePlusCircle } from "react-icons/hi";
 import AddCategory from "./addEdit";
-import { uploadToS3 } from "utils/uploadToS3";
 import TableSearchBar from "components/ui/TableSearchBar";
 
 const Category = () => {
@@ -27,7 +26,7 @@ const Category = () => {
       setDrawerWidth(isDesktop ? 500 : drawerWidth);
     };
 
-    updateWidth(); // initial check
+    updateWidth();
     window.addEventListener("resize", updateWidth);
 
     return () => window.removeEventListener("resize", updateWidth);
@@ -54,18 +53,9 @@ const Category = () => {
     try {
       setSubmitting(true);
 
-      let logoUrl = "";
-
-      if (values.logo && typeof values.logo !== "string") {
-        const data = await uploadToS3(values.logo);
-        logoUrl = data.fileUrl;
-      } else {
-        logoUrl = values.logo;
-      }
-
       const params = {
         name: values.name,
-        logo: logoUrl,
+        logo: values.logo || "",
       };
 
       const url = `${APIS.EDIT_CATEGORY}?_id=${editCategory._id}`;

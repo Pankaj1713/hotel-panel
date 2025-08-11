@@ -12,7 +12,6 @@ import {
 import { postApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
 import BannerImage from "components/custom/bannerImage";
-import { uploadToS3 } from "utils/uploadToS3";
 
 const validationSchema = Yup.object().shape({
   name: Yup.string().required("Name is required"),
@@ -35,15 +34,9 @@ const AddCategory = ({ onClose, onSuccess, initialData, handleEdit, edit }) => {
     try {
       setSubmitting(true);
 
-      let logoUrl = values.logo;
-      if (values.logo && typeof values.logo !== "string") {
-        const data = await uploadToS3(values.logo);
-        logoUrl = data.fileUrl;
-      }
-
       const payload = {
         name: values.name,
-        logo: logoUrl || "",
+        logo: values.logo || "",
       };
       await postApi(APIS.UPLOAD_CATEGORY, payload);
       toast.push(<Notification type="success">Category added!</Notification>);
@@ -64,6 +57,7 @@ const AddCategory = ({ onClose, onSuccess, initialData, handleEdit, edit }) => {
       onSubmit={edit ? handleEdit : handleSubmit}
     >
       {({ values, setFieldValue, errors, touched, isSubmitting }) => {
+        console.log({ values });
         return (
           <Form>
             <FormContainer>
