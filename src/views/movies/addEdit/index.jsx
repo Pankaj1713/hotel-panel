@@ -14,7 +14,7 @@ import {
   projectTypeOptions,
 } from "utils/utils";
 import BasicFields from "./basicFields";
-// import CreditsFields from "./CreditsFields";
+import CreditsFields from "./CreditsFields";
 
 const initialValues = {
   firstName: "",
@@ -115,9 +115,28 @@ const AddEditMovie = () => {
 
       const { submitter = {}, project = {} } = data;
 
-      const parseName = (fullName = "") => {
-        const [firstName = "", lastName = ""] = fullName.split(" ");
-        return { firstName, lastName };
+
+      function parseName(fullName = "") {
+        if (typeof fullName !== "string")
+          return { firstName: "", lastName: "" };
+        if (fullName.includes(" ")) {
+          const [firstName, ...rest] = fullName.trim().split(" ");
+          return { firstName, lastName: rest.join(" ") };
+        }
+        const match = fullName.match(/^([A-Z][a-z]+)([A-Z].*)$/);
+        if (match) {
+          return { firstName: match[1], lastName: match[2] };
+        }
+        return { firstName: fullName, lastName: "" };
+      }
+
+      const normalizeCredits = (arr) => {
+        return (arr || []).map((item) => {
+          if (typeof item === "object" && item.name) {
+            return parseName(item.name);
+          }
+          return parseName(item);
+        });
       };
 
       setMovieData({
@@ -181,6 +200,12 @@ const AddEditMovie = () => {
         submitterBiography: project.biography || "",
         flag: project.flag || "",
         rating: project.rating?.toString() || "",
+        directors: normalizeCredits(project.directors),
+        writers: normalizeCredits(project.writers),
+        producers: normalizeCredits(project.producers),
+        keyCast: normalizeCredits(project.cast),
+        otherCredits: normalizeCredits(project.otherCredits),
+        rawCredits: normalizeCredits(project.rawCredits),
       });
     } catch (err) {
       console.error("Failed to fetch movie:", err);
@@ -188,6 +213,36 @@ const AddEditMovie = () => {
   }, [id]);
 
   const handleSubmit = async (values, { setSubmitting }) => {
+    function convertToFullNameArray(arr) {
+      return (arr || []).map((person) => ({
+        name: [person.firstName, person.lastName]
+          .filter(Boolean)
+          .join(" ")
+          .trim(),
+        bio: person.bio || "",
+        image: person.image || "",
+      }));
+    }
+
+    function convertAwards(screenings) {
+      return (screenings || []).map((a) => ({
+        name: a.eventName || "",
+        premiere: a.premiere || "",
+        city: a.cityName || "",
+        country: a.country || "",
+        date: a.screeningDate ? new Date(a.screeningDate).toISOString() : "",
+        selection: a.selection === "Yes",
+      }));
+    }
+
+    function convertDistributors(arr) {
+      return (arr || []).map((d) => ({
+        type: d.type || "",
+        country: d.country || "",
+        mediaRights: d.mediaRights || "",
+      }));
+    }
+
     try {
       const payload = {
         project: {
@@ -229,6 +284,24 @@ const AddEditMovie = () => {
           biography: values.submitterBiography,
           rating: values.rating,
           flag: values.flag,
+          directors: convertToFullNameArray(values.directors),
+          writers: values?.writers?.map(
+            (person) => person.firstName + person.lastName
+          ),
+          producers: values?.producers?.map(
+            (person) => person.firstName + person.lastName
+          ),
+          cast: values?.keyCast?.map(
+            (person) => person.firstName + person.lastName
+          ),
+          otherCredits: values?.otherCredits?.map(
+            (person) => person.firstName + person.lastName
+          ),
+          rawCredits: values?.rawCredits?.map(
+            (person) => person.firstName + person.lastName
+          ),
+          awards: convertAwards(values.screenings),
+          distributors: convertDistributors(values.distributors),
         },
         // file: values.movieFile,
         thumbnail: values.thumbnail,
@@ -278,7 +351,7 @@ const AddEditMovie = () => {
                   isSubmitting={isSubmitting}
                   {...{ touched, errors, values, setFieldValue }}
                 />
-                {/* <CreditsFields values={values} setFieldValue={setFieldValue} /> */}
+                <CreditsFields values={values} setFieldValue={setFieldValue} />
                 <StickyFooter
                   className="-mx-8 px-8 py-4 flex justify-between items-center"
                   stickyClass="border-t bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700"

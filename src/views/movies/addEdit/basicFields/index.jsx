@@ -281,7 +281,7 @@ const BasicFields = ({
           </FormItem>
 
           <FormItem
-            label="Rating"
+            label="Rating out of 10"
             invalid={errors?.rating && touched?.rating}
             errorMessage={errors?.rating}
           >

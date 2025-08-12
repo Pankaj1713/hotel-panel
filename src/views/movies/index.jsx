@@ -318,7 +318,7 @@ const Movies = () => {
       },
       {
         Header: "Actions",
-        id: "statusActions",
+        id: "actions",
         Cell: ({ row }) => {
           const currentStatus = row.original.status;
           const openModal = (statusType) => {
@@ -353,56 +353,9 @@ const Movies = () => {
         },
       },
       {
-        Header: "Status",
-        accessor: "status",
-        Cell: ({ value }) => {
-          const getStatusClass = (status) => {
-            switch (status?.toLowerCase()) {
-              case "approved":
-                return "bg-green-100 text-green-800";
-              case "pending":
-                return "bg-yellow-100 text-yellow-800";
-              case "rejected":
-                return "bg-red-100 text-red-800";
-              default:
-                return "bg-gray-100 text-gray-800";
-            }
-          };
-          return (
-            <span
-              className={`capitalize px-3 py-2 rounded-full text-sm font-medium ${getStatusClass(
-                value
-              )}`}
-            >
-              {value || "N/A"}
-            </span>
-          );
-        },
-      },
-      // {
-      //   Header: "Judging status",
-      //   accessor: "isActive",
-      //   Cell: ({ row }) => {
-      //     const isActive = row.original.isActive;
-      //     const user = row.original;
-      //     return (
-      //       <Button
-      //         size="sm"
-      //         className={isActive ? "bg-green-500 " : "bg-red-500"}
-      //         onClick={() => {
-      //           setSelectedUser(user);
-      //           setShowBlockModal(true);
-      //         }}
-      //         style={{ color: "white" }}
-      //       >
-      //         {isActive ? "Active" : "Inactive"}
-      //       </Button>
-      //     );
-      //   },
-      // },
-      {
         Header: "Judging Status",
         accessor: "status",
+        id: "judgingStatusColumn",
         Cell: ({ row }) => {
           const user = row.original;
           const status = user.status;
@@ -430,25 +383,6 @@ const Movies = () => {
             >
               {label}
             </Button>
-          );
-        },
-      },
-      {
-        Header: "Edit Movie",
-        accessor: "editMovie",
-        Cell: ({ row }) => {
-          const user = row.original;
-          return (
-            <div className="flex gap-2">
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => navigate(`/app/movies/${user._id}`)}
-                icon={<HiOutlinePencil />}
-              >
-                Edit
-              </Button>
-            </div>
           );
         },
       },
@@ -538,6 +472,26 @@ const Movies = () => {
                 Sponsored
               </Checkbox>
             </label>
+          );
+        },
+      },
+
+      {
+        Header: "Edit Movie",
+        accessor: "editMovie",
+        Cell: ({ row }) => {
+          const user = row.original;
+          return (
+            <div className="flex gap-2">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => navigate(`/app/movies/${user._id}`)}
+                icon={<HiOutlinePencil />}
+              >
+                Edit
+              </Button>
+            </div>
           );
         },
       },
