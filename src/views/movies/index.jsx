@@ -316,76 +316,6 @@ const Movies = () => {
           return <div>{flag}</div>;
         },
       },
-      {
-        Header: "Actions",
-        id: "actions",
-        Cell: ({ row }) => {
-          const currentStatus = row.original.status;
-          const openModal = (statusType) => {
-            setSelectedMovie(row.original);
-            setNextStatus(statusType);
-            setIsModalOpen(true);
-          };
-          return (
-            <div className="flex gap-2">
-              {currentStatus !== "approved" && (
-                <Button
-                  size="sm"
-                  variant="solid"
-                  className="bg-green-600 hover:bg-green-700 text-white"
-                  onClick={() => openModal("approved")}
-                >
-                  Approve
-                </Button>
-              )}
-              {currentStatus !== "rejected" && (
-                <Button
-                  size="sm"
-                  variant="solid"
-                  className="bg-red-600 hover:bg-red-700 text-white"
-                  onClick={() => openModal("rejected")}
-                >
-                  Reject
-                </Button>
-              )}
-            </div>
-          );
-        },
-      },
-      {
-        Header: "Judging Status",
-        accessor: "status",
-        id: "judgingStatusColumn",
-        Cell: ({ row }) => {
-          const user = row.original;
-          const status = user.status;
-
-          let label = status;
-          let colorClass = "bg-gray-500";
-
-          if (status === "approved") {
-            label = "Selected";
-            colorClass = "bg-green-500";
-          } else if (status === "rejected") {
-            label = "Not Selected";
-            colorClass = "bg-red-500";
-          }
-
-          return (
-            <Button
-              size="sm"
-              className={colorClass}
-              onClick={() => {
-                setSelectedUser(user);
-                setShowBlockModal(true);
-              }}
-              style={{ color: "white" }}
-            >
-              {label}
-            </Button>
-          );
-        },
-      },
 
       {
         Header: "Add to banner",
@@ -472,6 +402,97 @@ const Movies = () => {
                 Sponsored
               </Checkbox>
             </label>
+          );
+        },
+      },
+      {
+        Header: "Active/Inactive",
+        accessor: "isActive",
+        Cell: ({ row }) => {
+          const isActive = row.original.isActive;
+          const user = row.original;
+          return (
+            <Button
+              size="sm"
+              className={isActive ? "bg-green-500 " : "bg-red-500"}
+              onClick={() => {
+                setSelectedUser(user);
+                setShowBlockModal(true);
+              }}
+              style={{ color: "white" }}
+            >
+              {isActive ? "Active" : "Inactive"}
+            </Button>
+          );
+        },
+      },
+      {
+        Header: "Actions",
+        id: "actions",
+        Cell: ({ row }) => {
+          const currentStatus = row.original.status;
+          const openModal = (statusType) => {
+            setSelectedMovie(row.original);
+            setNextStatus(statusType);
+            setIsModalOpen(true);
+          };
+          return (
+            <div className="flex gap-2">
+              {currentStatus !== "approved" && (
+                <Button
+                  size="sm"
+                  variant="solid"
+                  className="bg-green-600 hover:bg-green-700 text-white"
+                  onClick={() => openModal("approved")}
+                >
+                  Approve
+                </Button>
+              )}
+              {currentStatus !== "rejected" && (
+                <Button
+                  size="sm"
+                  variant="solid"
+                  className="bg-red-600 hover:bg-red-700 text-white"
+                  onClick={() => openModal("rejected")}
+                >
+                  Reject
+                </Button>
+              )}
+            </div>
+          );
+        },
+      },
+      {
+        Header: "Judging Status",
+        accessor: "status",
+        id: "judgingStatusColumn",
+        Cell: ({ row }) => {
+          const user = row.original;
+          const status = user.status;
+
+          let label = status;
+          let colorClass = "bg-gray-500";
+
+          if (status === "approved") {
+            label = "Selected";
+            colorClass = "bg-green-500";
+          } else if (status === "rejected") {
+            label = "Not Selected";
+            colorClass = "bg-red-500";
+          }
+
+          return (
+            <Button
+              size="sm"
+              className={colorClass}
+              onClick={() => {
+                setSelectedUser(user);
+                setShowBlockModal(true);
+              }}
+              style={{ color: "white" }}
+            >
+              {label}
+            </Button>
           );
         },
       },
