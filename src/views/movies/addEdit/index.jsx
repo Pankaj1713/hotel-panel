@@ -100,7 +100,7 @@ const AddEditMovie = () => {
 
   const fetchCategories = useCallback(async () => {
     try {
-      const res = await getApi(APIS.CATEGORY);
+      const res = await getApi(`${APIS.CATEGORY}?limit=25`);
       setCategories(res?.data || []);
     } catch (err) {
       console.error("Failed to fetch categories:", err);
@@ -114,7 +114,6 @@ const AddEditMovie = () => {
       if (!data) return;
 
       const { submitter = {}, project = {} } = data;
-
 
       function parseName(fullName = "") {
         if (typeof fullName !== "string")

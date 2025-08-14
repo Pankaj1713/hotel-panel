@@ -1,5 +1,7 @@
 export const TOKEN_TYPE = "Bearer ";
 export const REQUEST_HEADER_AUTH_KEY = "token";
+export const REFERAL = "Referer";
+
 
 export const GET_CATEGORIES_TYPE = {
   AMENITIES: 1,
