@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, Typography, useMediaQuery, useTheme, Card } from "@mui/material";
-import { FaEuroSign, FaUserAlt } from "react-icons/fa";
+import { FaPoundSign, FaUserAlt } from "react-icons/fa";
 import { RiAdvertisementFill } from "react-icons/ri";
 import { GiMedal, GiAchievement } from "react-icons/gi";
 import CountUp from "react-countup";
@@ -82,7 +82,7 @@ const ProjectDashboardHeader = ({ dashboardData, revenueData }) => {
       <StatCard
         label="Total Revenue"
         value={totalRevenue}
-        icon={<FaEuroSign size={32} />}
+        icon={<FaPoundSign size={32} />}
         onClick={() => navigate("/app/payout")}
       />
 
