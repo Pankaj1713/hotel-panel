@@ -482,15 +482,7 @@ const Movies = () => {
           }
 
           return (
-            <Button
-              size="sm"
-              className={colorClass}
-              onClick={() => {
-                setSelectedUser(user);
-                setShowBlockModal(true);
-              }}
-              style={{ color: "white" }}
-            >
+            <Button size="sm" className={colorClass} style={{ color: "white" }}>
               {label}
             </Button>
           );
@@ -530,6 +522,11 @@ const Movies = () => {
 
     if (status !== "pending") {
       data = data.filter((item) => item.id !== "statusActions");
+    }
+    let filteredData = data;
+
+    if (status === "pending") {
+      filteredData = data.filter((item) => item.id !== "Actions");
     }
     return data;
   }, [status]);
@@ -647,7 +644,7 @@ const Movies = () => {
           confirmButtonColor="red"
         >
           Are you sure you want to{" "}
-          {selectedUser?.isBlocked ? "Active" : "Inactive"} this restaurant?
+          {selectedUser?.isBlocked ? "Active" : "Inactive"} this movie?
         </Dialog>
       )}
 

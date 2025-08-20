@@ -139,6 +139,7 @@ const AddEditMovie = () => {
       };
 
       setMovieData({
+        ...data,
         firstName: submitter.firstName || "",
         lastName: submitter.lastName || "",
         email: submitter.email || "",
@@ -341,6 +342,7 @@ const AddEditMovie = () => {
         enableReinitialize
       >
         {({ errors, touched, values, isSubmitting, setFieldValue }) => {
+          console.log({ values });
           return (
             <Form className="p-5">
               <FormContainer>
