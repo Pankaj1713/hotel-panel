@@ -78,6 +78,21 @@ export const GENDER_OPTIONS = [
   { value: "other", label: "Other" },
 ];
 
+export const FLAG_OPTIONS = [
+  { value: "drugUse", label: "Drug Use" },
+  { value: "sexualContent", label: "Sexual Content" },
+  { value: "violence", label: "Violence" },
+  { value: "language", label: "Language (Mild/Strong)" },
+  { value: "sexualViolence", label: "Sexual Violence" },
+  { value: "selfHarm", label: "Self-Harm" },
+  { value: "triggerWarning", label: "Trigger Warning" },
+  { value: "flashingImages", label: "Flashing Images" },
+  { value: "smoking", label: "Smoking" },
+  { value: "alcoholUse", label: "Alcohol Use" },
+  { value: "mildNudity", label: "Mild Nudity" },
+  { value: "distressingScenes", label: "Distressing Scenes" },
+];
+
 export const FILM_COLOR_OPTIONS = [
   { value: "color", label: "Color" },
   { value: "blackAndWhiteAndColor", label: "Black & White and Color" },

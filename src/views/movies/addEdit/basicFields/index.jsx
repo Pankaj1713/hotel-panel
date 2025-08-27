@@ -18,6 +18,7 @@ const BasicFields = ({
   values,
   setFieldValue,
   genderOptions,
+  flagOptions,
   genreOptions,
 }) => {
   return (
@@ -154,12 +155,22 @@ const BasicFields = ({
           invalid={errors?.flag && touched?.flag}
           errorMessage={errors?.flag}
         >
-          <Field
+          {/* <Field
             type="text"
             autoComplete="off"
             name="flag"
             placeholder="* Set Flag"
             component={Input}
+          /> */}
+          <Field
+            name="flag"
+            placeholder="* Set Flag"
+            component={Select}
+            options={flagOptions}
+            value={flagOptions.find((opt) => opt.value === values.flag)}
+            onChange={(selectedOption) =>
+              setFieldValue("flag", selectedOption?.label)
+            }
           />
         </FormItem>
       </div>

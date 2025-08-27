@@ -10,6 +10,7 @@ import { APIS } from "constants/api.constant";
 import { countryOptions } from "./countryOptions";
 import {
   FILM_COLOR_OPTIONS,
+  FLAG_OPTIONS,
   GENDER_OPTIONS,
   projectTypeOptions,
 } from "utils/utils";
@@ -154,7 +155,7 @@ const AddEditMovie = () => {
         synopsis: project.synopsis || "",
         synopsisOriginal: project.synopsisOrg || "",
         movieFile: data.file?.url || null,
-        thumbnail: data.thumbnail?.url || null,
+        thumbnail: data.trailerUrl || null,
         trailer: data.trailer?.url || null,
         behindScene: data.behindTheScene?.url || null,
         poster: data.poster?.url || null,
@@ -245,6 +246,7 @@ const AddEditMovie = () => {
 
     try {
       const payload = {
+        ...movieData,
         project: {
           title: values.projectTitle,
           orgTitle: values.projectTitleOriginal,
@@ -284,29 +286,26 @@ const AddEditMovie = () => {
           biography: values.submitterBiography,
           rating: values.rating,
           flag: values.flag,
-          directors: convertToFullNameArray(values.directors),
-          writers: values?.writers?.map(
-            (person) => person.firstName + person.lastName
-          ),
-          producers: values?.producers?.map(
-            (person) => person.firstName + person.lastName
-          ),
-          cast: values?.keyCast?.map(
-            (person) => person.firstName + person.lastName
-          ),
-          otherCredits: values?.otherCredits?.map(
-            (person) => person.firstName + person.lastName
-          ),
-          rawCredits: values?.rawCredits?.map(
-            (person) => person.firstName + person.lastName
-          ),
-          awards: convertAwards(values.screenings),
-          distributors: convertDistributors(values.distributors),
         },
-        // file: values.movieFile,
+        directors: convertToFullNameArray(values.directors),
+        writers: values?.writers?.map(
+          (person) => person.firstName + person.lastName
+        ),
+        producers: values?.producers?.map(
+          (person) => person.firstName + person.lastName
+        ),
+        cast: values?.keyCast?.map(
+          (person) => person.firstName + person.lastName
+        ),
+        otherCredits: values?.otherCredits?.map(
+          (person) => person.firstName + person.lastName
+        ),
+        rawCredits: values?.rawCredits?.map(
+          (person) => person.firstName + person.lastName
+        ),
+        awards: convertAwards(values.screenings),
+        distributors: convertDistributors(values.distributors),
         thumbnail: values.thumbnail,
-        // trailer: values.trailer,
-        // behindTheScene: values.behindScene,
         poster: values.poster,
         banner: values.banner,
         images: values.galleryImages || [],
@@ -342,12 +341,12 @@ const AddEditMovie = () => {
         enableReinitialize
       >
         {({ errors, touched, values, isSubmitting, setFieldValue }) => {
-          console.log({ values });
           return (
             <Form className="p-5">
               <FormContainer>
                 <BasicFields
                   genderOptions={GENDER_OPTIONS}
+                  flagOptions={FLAG_OPTIONS}
                   genreOptions={genreOptions}
                   isSubmitting={isSubmitting}
                   {...{ touched, errors, values, setFieldValue }}
@@ -363,7 +362,7 @@ const AddEditMovie = () => {
                       type="button"
                       onClick={() => navigate("/app/movies")}
                     >
-                      Discard
+                      Cancel
                     </Button>
                     <Button
                       size="sm"
@@ -373,7 +372,7 @@ const AddEditMovie = () => {
                       type="submit"
                       className="ml-3"
                     >
-                      {isSubmitting ? "Submitting..." : "Submit"}
+                      {isSubmitting ? "Saving..." : "Save"}
                     </Button>
                   </div>
                 </StickyFooter>

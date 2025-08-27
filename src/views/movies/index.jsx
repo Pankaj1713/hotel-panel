@@ -236,7 +236,7 @@ const Movies = () => {
         id: "playMovie",
         Cell: ({ row }) => {
           const movieUrl = row.original?.file?.url;
-
+          console.log({ movieUrl });
           if (!movieUrl) return "N/A";
 
           return (
