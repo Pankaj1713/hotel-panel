@@ -155,22 +155,16 @@ const BasicFields = ({
           invalid={errors?.flag && touched?.flag}
           errorMessage={errors?.flag}
         >
-          {/* <Field
-            type="text"
-            autoComplete="off"
-            name="flag"
-            placeholder="* Set Flag"
-            component={Input}
-          /> */}
           <Field
             name="flag"
             placeholder="* Set Flag"
             component={Select}
             options={flagOptions}
-            value={flagOptions.find((opt) => opt.value === values.flag)}
-            onChange={(selectedOption) =>
-              setFieldValue("flag", selectedOption?.label)
-            }
+            value={values.flag}
+            // onChange={(selectedOption) =>
+            //   setFieldValue("flag", selectedOption ? selectedOption.value : "")
+            // }
+            onChange={(val) => setFieldValue("flag", val)}
           />
         </FormItem>
       </div>
@@ -437,7 +431,7 @@ const BasicFields = ({
             <Field
               name="genres"
               component={Select}
-              // isMulti
+              isMulti
               placeholder="Genres"
               options={genreOptions}
               value={values?.genres}

@@ -12,10 +12,12 @@ import {
   FILM_COLOR_OPTIONS,
   FLAG_OPTIONS,
   GENDER_OPTIONS,
+  languageOptions,
   projectTypeOptions,
 } from "utils/utils";
 import BasicFields from "./basicFields";
 import CreditsFields from "./CreditsFields";
+import language from "react-syntax-highlighter/dist/esm/languages/hljs/1c";
 
 const initialValues = {
   firstName: "",
@@ -79,7 +81,7 @@ const validationSchema = Yup.object({
   birthdate: Yup.string().required("Required"),
   gender: Yup.string().oneOf(["male", "female", "other"]).required("Required"),
   homeAddress: Yup.string().required("Required"),
-  flag: Yup.string().required("Required"),
+  flag: Yup.mixed().required("Required"),
   rating: Yup.number().required("Required"),
   projectTitle: Yup.string().required("Required"),
   projectTitleOriginal: Yup.string().required("Required"),
@@ -139,6 +141,15 @@ const AddEditMovie = () => {
         });
       };
 
+
+      const updateGenres = data.project.genres.map((genre) => {
+        return {
+          value: genre._id,
+          label: genre.name,
+        };
+      });
+      console.log({ updateGenres });
+
       setMovieData({
         ...data,
         firstName: submitter.firstName || "",
@@ -150,7 +161,7 @@ const AddEditMovie = () => {
         birthdate: submitter.dob || "",
         gender: submitter.gender || "",
         homeAddress: submitter.address || "",
-        projectTitle: project.title || "",
+        projectTitle: project.title || "",  
         projectTitleOriginal: project.orgTitle || "",
         synopsis: project.synopsis || "",
         synopsisOriginal: project.synopsisOrg || "",
@@ -170,7 +181,8 @@ const AddEditMovie = () => {
           countryOptions.find((opt) => opt.label === project.countryOrigin) ||
           "",
         lyrics: project.lyrics || "",
-        language: project.language || "",
+        language:
+          languageOptions.find((opt) => opt.label === project.language) || "",
         trailerUrl: data.trailer?.url || "",
         countryOfFilming:
           countryOptions.find(
@@ -179,7 +191,7 @@ const AddEditMovie = () => {
         projectType:
           projectTypeOptions.find((opt) => opt.label === project.projectType) ||
           "",
-        genres: project.genres?.[0]?.value || "",
+        genres: updateGenres,
         completionDate: project.completionDate || "",
         studentProject: project.studentProject || false,
         nameOfSchool: project.schoolName || "",
@@ -248,6 +260,7 @@ const AddEditMovie = () => {
       const payload = {
         ...movieData,
         project: {
+          ...movieData.project,
           title: values.projectTitle,
           orgTitle: values.projectTitleOriginal,
           synopsis: values.synopsis,
@@ -286,25 +299,22 @@ const AddEditMovie = () => {
           biography: values.submitterBiography,
           rating: values.rating,
           flag: values.flag,
+          directors: values?.project.directors,
+          producers: values?.producers?.map(
+            (person) => person.firstName + person.lastName
+          ),
+          cast: values?.keyCast?.map(
+            (person) => person.firstName + person.lastName
+          ),
+          otherCredits: values?.otherCredits?.map(
+            (person) => person.firstName + person.lastName
+          ),
+          rawCredits: values?.rawCredits?.map(
+            (person) => person.firstName + person.lastName
+          ),
+          awards: convertAwards(values.screenings),
+          distributors: convertDistributors(values.distributors),
         },
-        directors: convertToFullNameArray(values.directors),
-        writers: values?.writers?.map(
-          (person) => person.firstName + person.lastName
-        ),
-        producers: values?.producers?.map(
-          (person) => person.firstName + person.lastName
-        ),
-        cast: values?.keyCast?.map(
-          (person) => person.firstName + person.lastName
-        ),
-        otherCredits: values?.otherCredits?.map(
-          (person) => person.firstName + person.lastName
-        ),
-        rawCredits: values?.rawCredits?.map(
-          (person) => person.firstName + person.lastName
-        ),
-        awards: convertAwards(values.screenings),
-        distributors: convertDistributors(values.distributors),
         thumbnail: values.thumbnail,
         poster: values.poster,
         banner: values.banner,
@@ -326,7 +336,7 @@ const AddEditMovie = () => {
   };
 
   useEffect(() => {
-    if (id) {
+    if (id && categories.length === 0) {
       fetchMovieDetails();
       fetchCategories();
     }
@@ -351,7 +361,11 @@ const AddEditMovie = () => {
                   isSubmitting={isSubmitting}
                   {...{ touched, errors, values, setFieldValue }}
                 />
-                <CreditsFields values={values} setFieldValue={setFieldValue} />
+                <CreditsFields
+                  values={values}
+                  setFieldValue={setFieldValue}
+                  {...{ touched, errors, values, setFieldValue }}
+                />
                 <StickyFooter
                   className="-mx-8 px-8 py-4 flex justify-between items-center"
                   stickyClass="border-t bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700"

@@ -36,7 +36,7 @@ const AdaptableCard = (props) => {
           divider &&
           `${
             !isLastChild ? "border-0" : ""
-          } py-5 md:border-gray-200 md:dark:border-gray-600 rounded-br-none rounded-none `,
+          } md:border-gray-200 md:dark:border-gray-600 rounded-br-none rounded-none `,
         type !== LAYOUT_TYPE_MODERN &&
           shadow &&
           "rounded-none shadow-none border-0",

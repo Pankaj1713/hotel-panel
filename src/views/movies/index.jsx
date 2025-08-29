@@ -236,7 +236,6 @@ const Movies = () => {
         id: "playMovie",
         Cell: ({ row }) => {
           const movieUrl = row.original?.file?.url;
-          console.log({ movieUrl });
           if (!movieUrl) return "N/A";
 
           return (
@@ -254,8 +253,14 @@ const Movies = () => {
         Header: "Play Behind the scene",
         id: "playbehindTheScene",
         Cell: ({ row }) => {
-          const movieUrl = row.original?.behindTheScene?.url;
+          const behindTheScene = row.original?.behindTheScene;
 
+          // Check if it's an array with at least one item
+          if (!Array.isArray(behindTheScene) || behindTheScene.length === 0) {
+            return "N/A";
+          }
+
+          const movieUrl = behindTheScene[0]?.url;
           if (!movieUrl) return "N/A";
 
           return (
@@ -312,7 +317,7 @@ const Movies = () => {
         Header: "Flags",
         accessor: "flags",
         Cell: ({ row }) => {
-          const flag = row.original.project.flag ?? "N/A";
+          const flag = row.original.project.flag.label ?? "N/A";
           return <div>{flag}</div>;
         },
       },
@@ -526,10 +531,12 @@ const Movies = () => {
     let filteredData = data;
 
     if (status === "pending") {
-      filteredData = data.filter((item) => item.id !== "Actions");
+      data = data.filter((item) => item.id !== "actions"); // ✅ lowercase
     }
+
     return data;
   }, [status]);
+
 
   return (
     <>
