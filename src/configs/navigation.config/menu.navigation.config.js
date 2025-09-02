@@ -78,7 +78,7 @@ const menuNavigationConfig = [
       },
       {
         key: "apps.movies",
-        path: `${APP_PREFIX_PATH}/movies`,
+        path: `${APP_PREFIX_PATH}/film`,
         title: "Movies",
         icon: "movies",
         type: NAV_ITEM_TYPE_COLLAPSE,

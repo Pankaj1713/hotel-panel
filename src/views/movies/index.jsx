@@ -317,7 +317,7 @@ const Movies = () => {
         Header: "Flags",
         accessor: "flags",
         Cell: ({ row }) => {
-          const flag = row.original.project.flag.label ?? "N/A";
+          const flag = row?.original?.project?.flag?.label ?? "N/A";
           return <div>{flag}</div>;
         },
       },
@@ -347,6 +347,7 @@ const Movies = () => {
                     Added successfully!
                   </Notification>
                 );
+
                 fetchSubscriptions();
               }
             } catch (error) {
@@ -433,7 +434,7 @@ const Movies = () => {
       },
       {
         Header: "Actions",
-        id: "actions",
+        id: "statusActions",
         Cell: ({ row }) => {
           const currentStatus = row.original.status;
           const openModal = (statusType) => {
@@ -443,26 +444,22 @@ const Movies = () => {
           };
           return (
             <div className="flex gap-2">
-              {currentStatus !== "approved" && (
-                <Button
-                  size="sm"
-                  variant="solid"
-                  className="bg-green-600 hover:bg-green-700 text-white"
-                  onClick={() => openModal("approved")}
-                >
-                  Approve
-                </Button>
-              )}
-              {currentStatus !== "rejected" && (
-                <Button
-                  size="sm"
-                  variant="solid"
-                  className="bg-red-600 hover:bg-red-700 text-white"
-                  onClick={() => openModal("rejected")}
-                >
-                  Reject
-                </Button>
-              )}
+              <Button
+                size="sm"
+                variant="solid"
+                className="bg-green-600 hover:bg-green-700 text-white"
+                onClick={() => openModal("approved")}
+              >
+                Approve
+              </Button>
+              <Button
+                size="sm"
+                variant="solid"
+                className="bg-red-600 hover:bg-red-700 text-white"
+                onClick={() => openModal("rejected")}
+              >
+                Reject
+              </Button>
             </div>
           );
         },
@@ -504,7 +501,7 @@ const Movies = () => {
               <Button
                 size="sm"
                 variant="outline"
-                onClick={() => navigate(`/app/movies/${user._id}`)}
+                onClick={() => navigate(`/app/film/${user._id}`)}
                 icon={<HiOutlinePencil />}
               >
                 Edit
@@ -525,18 +522,8 @@ const Movies = () => {
       );
     }
 
-    if (status !== "pending") {
-      data = data.filter((item) => item.id !== "statusActions");
-    }
-    let filteredData = data;
-
-    if (status === "pending") {
-      data = data.filter((item) => item.id !== "actions"); // ✅ lowercase
-    }
-
     return data;
   }, [status]);
-
 
   return (
     <>

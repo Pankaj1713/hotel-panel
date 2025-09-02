@@ -47,14 +47,14 @@ const menuRoute = [
   },
   {
     key: "routes.movies",
-    path: `${APP_PREFIX_PATH}/movies`,
+    path: `${APP_PREFIX_PATH}/film`,
     component: React.lazy(() => import("views/movies")),
     authority: [ADMIN, USER],
     show: () => true,
   },
   {
     key: "routes.movies",
-    path: `${APP_PREFIX_PATH}/movies/:id`,
+    path: `${APP_PREFIX_PATH}/film/:id`,
     component: React.lazy(() => import("views/movies/addEdit")),
     authority: [ADMIN, USER],
     show: () => true,

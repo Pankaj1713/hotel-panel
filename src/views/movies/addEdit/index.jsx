@@ -141,14 +141,14 @@ const AddEditMovie = () => {
         });
       };
 
-
       const updateGenres = data.project.genres.map((genre) => {
         return {
           value: genre._id,
           label: genre.name,
         };
       });
-      console.log({ updateGenres });
+
+      console.log({ submitter });
 
       setMovieData({
         ...data,
@@ -161,7 +161,7 @@ const AddEditMovie = () => {
         birthdate: submitter.dob || "",
         gender: submitter.gender || "",
         homeAddress: submitter.address || "",
-        projectTitle: project.title || "",  
+        projectTitle: project.title || "",
         projectTitleOriginal: project.orgTitle || "",
         synopsis: project.synopsis || "",
         synopsisOriginal: project.synopsisOrg || "",
@@ -211,7 +211,8 @@ const AddEditMovie = () => {
         distributorInformation: project.distributorInformation || "",
         submitterStatement: project.statement || "",
         submitterBiography: project.biography || "",
-        flag: project.flag || "",
+        flag: FLAG_OPTIONS.find((opt) => opt.label === project.flag) || "",
+        // flag: project.flag || "",
         rating: project.rating?.toString() || "",
         directors: normalizeCredits(project.directors),
         writers: normalizeCredits(project.writers),
