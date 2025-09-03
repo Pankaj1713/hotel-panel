@@ -118,6 +118,7 @@ const AddEditMovie = () => {
 
       const { submitter = {}, project = {} } = data;
 
+
       function parseName(fullName = "") {
         if (typeof fullName !== "string")
           return { firstName: "", lastName: "" };
@@ -209,8 +210,7 @@ const AddEditMovie = () => {
         distributorInformation: project.distributorInformation || "",
         submitterStatement: project.statement || "",
         submitterBiography: project.biography || "",
-        flag:
-          FLAG_OPTIONS.find((opt) => opt.label === project.flag.label) || "",
+        flag: FLAG_OPTIONS.find((opt) => opt.label === project.flag) || "",
         // flag: project.flag || "",
         rating: project.rating?.toString() || "",
         directors: normalizeCredits(project.directors),
