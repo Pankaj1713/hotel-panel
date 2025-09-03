@@ -290,7 +290,7 @@ const Users = () => {
           confirmButtonColor="red"
         >
           Are you sure you want to{" "}
-          {selectedUser?.isBlocked ? "Active" : "Inactive"} this restaurant?
+          {selectedUser?.isBlocked ? "Active" : "Inactive"} this user?
         </Dialog>
       )}
 
@@ -303,7 +303,7 @@ const Users = () => {
           confirmButtonText="Yes"
           confirmButtonColor="red"
         >
-          Are you sure you want to delete this customer?
+          Are you sure you want to delete this user?
         </Dialog>
       )}
 

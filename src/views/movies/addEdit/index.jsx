@@ -148,8 +148,6 @@ const AddEditMovie = () => {
         };
       });
 
-      console.log({ submitter });
-
       setMovieData({
         ...data,
         firstName: submitter.firstName || "",
@@ -211,7 +209,8 @@ const AddEditMovie = () => {
         distributorInformation: project.distributorInformation || "",
         submitterStatement: project.statement || "",
         submitterBiography: project.biography || "",
-        flag: FLAG_OPTIONS.find((opt) => opt.label === project.flag) || "",
+        flag:
+          FLAG_OPTIONS.find((opt) => opt.label === project.flag.label) || "",
         // flag: project.flag || "",
         rating: project.rating?.toString() || "",
         directors: normalizeCredits(project.directors),
@@ -227,17 +226,6 @@ const AddEditMovie = () => {
   }, [id]);
 
   const handleSubmit = async (values, { setSubmitting }) => {
-    function convertToFullNameArray(arr) {
-      return (arr || []).map((person) => ({
-        name: [person.firstName, person.lastName]
-          .filter(Boolean)
-          .join(" ")
-          .trim(),
-        bio: person.bio || "",
-        image: person.image || "",
-      }));
-    }
-
     function convertAwards(screenings) {
       return (screenings || []).map((a) => ({
         name: a.eventName || "",
