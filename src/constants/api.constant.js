@@ -2,7 +2,6 @@ export const TOKEN_TYPE = "Bearer ";
 export const REQUEST_HEADER_AUTH_KEY = "token";
 export const REFERAL = "Referer";
 
-
 export const GET_CATEGORIES_TYPE = {
   AMENITIES: 1,
   ADD_ONS: 2,
@@ -39,6 +38,7 @@ export const APIS = {
   UPLOAD_CSV: "/admin/uploadCsv",
   GET_MOVIE: "/admin/getMovie",
   UPDATE_UPLOADS: "/admin/updateUpload",
+  SET_RATING: "/admin/setRating",
   BLOCK_MOVIE: "/admin/activeInactiveMovie",
   SUBSCRIPTIONS: "/admin/subscriptionList",
   EDIT_SUBSCRIPTION: "/admin/editSubscription",

@@ -10,7 +10,6 @@ import {
   languageOptions,
   projectTypeOptions,
 } from "utils/utils";
-import BannerVideo from "components/custom/bannerVideo";
 
 const BasicFields = ({
   touched,
@@ -155,16 +154,24 @@ const BasicFields = ({
           invalid={errors?.flag && touched?.flag}
           errorMessage={errors?.flag}
         >
-          <Field
+          {/* <Field
             name="flag"
             placeholder="* Set Flag"
             component={Select}
             options={flagOptions}
             value={values.flag}
-            // onChange={(selectedOption) =>
-            //   setFieldValue("flag", selectedOption ? selectedOption.value : "")
-            // }
             onChange={(val) => setFieldValue("flag", val)}
+          /> */}
+          <Field
+            name="flag"
+            placeholder="* Set Flag(s)"
+            component={Select}
+            options={flagOptions}
+            isMulti
+            value={values.flag}
+            onChange={(selected) =>
+              setFieldValue("flag", selected ? selected.map((s) => s) : [])
+            }
           />
         </FormItem>
       </div>
@@ -271,7 +278,7 @@ const BasicFields = ({
         </div>
       </div>
       <div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4">
+        <div className="w-full md:grid-cols-2 gap-x-4 gap-y-4">
           <FormItem
             label="Project Website"
             invalid={errors?.projectWebsite && touched?.projectWebsite}
@@ -285,7 +292,7 @@ const BasicFields = ({
             />
           </FormItem>
 
-          <FormItem
+          {/* <FormItem
             label="Rating out of 10"
             invalid={errors?.rating && touched?.rating}
             errorMessage={errors?.rating}
@@ -297,7 +304,7 @@ const BasicFields = ({
               placeholder="* Set Rating"
               component={Input}
             />
-          </FormItem>
+          </FormItem> */}
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4">
           <FormItem label="Twitter">
@@ -671,20 +678,6 @@ const BasicFields = ({
         </label>
       </FormItem>
 
-      {/* <FormItem
-        label="Distributor Information"
-        invalid={
-          errors?.distributorInformation && touched?.distributorInformation
-        }
-        errorMessage={errors?.distributorInformation}
-      >
-        <Field
-          as="textarea"
-          name="distributorInformation"
-          placeholder="Distributor Information"
-          component={Input}
-        />
-      </FormItem> */}
       <FormItem
         label="Submitter Statement"
         invalid={errors?.submitterStatement && touched?.submitterStatement}
@@ -694,18 +687,6 @@ const BasicFields = ({
           as="textarea"
           name="submitterStatement"
           placeholder="Submitter Statement"
-          component={Input}
-        />
-      </FormItem>
-      <FormItem
-        label="Submitter Biography"
-        invalid={errors?.submitterBiography && touched?.submitterBiography}
-        errorMessage={errors?.submitterBiography}
-      >
-        <Field
-          as="textarea"
-          name="submitterBiography"
-          placeholder="Submitter Biography"
           component={Input}
         />
       </FormItem>

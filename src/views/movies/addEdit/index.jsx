@@ -68,9 +68,9 @@ const initialValues = {
   screeningsAwards: "",
   distributorInformation: "",
   submitterStatement: "",
-  submitterBiography: "",
+  // submitterBiography: "",
   flag: "",
-  rating: "",
+  // rating: "",
 };
 
 const validationSchema = Yup.object({
@@ -81,8 +81,11 @@ const validationSchema = Yup.object({
   birthdate: Yup.string().required("Required"),
   gender: Yup.string().oneOf(["male", "female", "other"]).required("Required"),
   homeAddress: Yup.string().required("Required"),
-  flag: Yup.mixed().required("Required"),
-  rating: Yup.number().required("Required"),
+  flag: Yup.array()
+    .min(1, "At least one flag is required")
+    .required("Required"),
+
+  // rating: Yup.number().required("Required"),
   projectTitle: Yup.string().required("Required"),
   projectTitleOriginal: Yup.string().required("Required"),
   synopsis: Yup.string().required("Required"),
@@ -118,7 +121,6 @@ const AddEditMovie = () => {
 
       const { submitter = {}, project = {} } = data;
 
-
       function parseName(fullName = "") {
         if (typeof fullName !== "string")
           return { firstName: "", lastName: "" };
@@ -148,6 +150,12 @@ const AddEditMovie = () => {
           label: genre.name,
         };
       });
+
+      const updateFlags = Array.isArray(project.flag)
+        ? FLAG_OPTIONS.filter((opt) => project.flag.includes(opt.value))
+        : [];
+
+      console.log({ project, submitter, updateFlags });
 
       setMovieData({
         ...data,
@@ -209,10 +217,7 @@ const AddEditMovie = () => {
         screeningsAwards: project.screeningsAwards || "",
         distributorInformation: project.distributorInformation || "",
         submitterStatement: project.statement || "",
-        submitterBiography: project.biography || "",
-        flag: FLAG_OPTIONS.find((opt) => opt.label === project.flag) || "",
-        // flag: project.flag || "",
-        rating: project.rating?.toString() || "",
+        flag: updateFlags || "",
         directors: normalizeCredits(project.directors),
         writers: normalizeCredits(project.writers),
         producers: normalizeCredits(project.producers),
@@ -285,8 +290,8 @@ const AddEditMovie = () => {
           screeningsAwards: values.screeningsAwards,
           distributorInformation: values.distributorInformation,
           statement: values.submitterStatement,
-          biography: values.submitterBiography,
-          rating: values.rating,
+          // biography: values.submitterBiography,
+          // rating: values.rating,
           flag: values.flag,
           directors: values?.project.directors,
           producers: values?.producers?.map(
@@ -315,7 +320,7 @@ const AddEditMovie = () => {
         toast.push(
           <Notification type="success">File updated successfully!</Notification>
         );
-        navigate("/app/movies");
+        navigate("/app/film");
       }
     } catch (err) {
       console.error("Update error:", err);
@@ -324,6 +329,7 @@ const AddEditMovie = () => {
     }
   };
 
+  console.log({ movieData });
   useEffect(() => {
     if (id && categories.length === 0) {
       fetchMovieDetails();
@@ -340,6 +346,7 @@ const AddEditMovie = () => {
         enableReinitialize
       >
         {({ errors, touched, values, isSubmitting, setFieldValue }) => {
+          console.log({ values });
           return (
             <Form className="p-5">
               <FormContainer>

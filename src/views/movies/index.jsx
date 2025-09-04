@@ -4,6 +4,9 @@ import {
   Button,
   Checkbox,
   Dialog,
+  FormContainer,
+  FormItem,
+  Input,
   Notification,
   Select,
   toast,
@@ -17,6 +20,15 @@ import { statusOptions } from "views/account/KycForm/constants";
 import Modal from "react-modal";
 import { useNavigate } from "react-router-dom";
 import Hls from "hls.js";
+import { Field, Form, Formik } from "formik";
+import * as Yup from "yup";
+
+const RatingSchema = Yup.object().shape({
+  rating: Yup.number()
+    .required("Rating is required")
+    .min(1, "Min rating is 1")
+    .max(10, "Max rating is 10"),
+});
 
 const Movies = () => {
   const [loading, setLoading] = useState(true);
@@ -36,6 +48,8 @@ const Movies = () => {
   const [refresh, setRefresh] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [currentImage, setCurrentImage] = useState("");
+  const [ratingDialogOpen, setRatingDialogOpen] = useState(false);
+  const [ratingMovie, setRatingMovie] = useState(null);
 
   const navigate = useNavigate();
   const videoRef = useRef(null);
@@ -191,6 +205,25 @@ const Movies = () => {
   const handleDialogClose = () => {
     setDialogOpen(false);
     setCurrentImage("");
+  };
+
+  const handleAddRating = async (values, { setSubmitting }) => {
+    try {
+      const payload = {
+        uploadId: ratingMovie._id,
+        rating: values.rating.toString(),
+      };
+      await putApi(APIS.SET_RATING, payload);
+      toast.push(
+        <Notification type="success">Rating added successfully!</Notification>
+      );
+      setRatingDialogOpen(false);
+      setRefresh((prev) => !prev);
+    } catch (error) {
+      console.error("Rating update error:", error);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const columns = useMemo(() => {
@@ -492,6 +525,25 @@ const Movies = () => {
       },
 
       {
+        Header: "Add Rating",
+        id: "addRating",
+        Cell: ({ row }) => {
+          return (
+            <Button
+              size="sm"
+              variant="solid"
+              onClick={() => {
+                setRatingMovie(row.original);
+                setRatingDialogOpen(true);
+              }}
+            >
+              Add Rating
+            </Button>
+          );
+        },
+      },
+
+      {
         Header: "Edit Movie",
         accessor: "editMovie",
         Cell: ({ row }) => {
@@ -576,7 +628,7 @@ const Movies = () => {
           onRequestClose={() => setIsModalOpen(false)}
           contentLabel="Confirm Status Change"
           className="bg-white p-6 rounded-lg shadow-lg max-w-md mx-auto mt-40 outline-none"
-          overlayClassName="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center"
+          overlayClassName="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50"
         >
           <h2 className="text-xl font-semibold mb-4">
             Confirm {nextStatus === "approved" ? "Approval" : "Rejection"}
@@ -655,6 +707,51 @@ const Movies = () => {
             className="object-contain rounded-lg shadow-lg"
           />
         </div>
+      </Dialog>
+
+      <Dialog
+        isOpen={ratingDialogOpen}
+        onClose={() => setRatingDialogOpen(false)}
+        title={`Add Rating for ${ratingMovie?.project?.title || "Movie"}`}
+      >
+        <Formik
+          initialValues={{
+            rating: ratingMovie?.project?.rating || "",
+          }}
+          validationSchema={RatingSchema}
+          onSubmit={handleAddRating}
+          enableReinitialize
+        >
+          {({ errors, touched, isSubmitting }) => (
+            <Form>
+              <FormContainer>
+                <FormItem
+                  label="Rating out of 10"
+                  invalid={errors.rating && touched.rating}
+                  errorMessage={errors.rating}
+                >
+                  <Field
+                    type="number"
+                    name="rating"
+                    placeholder="Enter rating (1-10)"
+                    component={Input}
+                  />
+                </FormItem>
+              </FormContainer>
+              <div className="flex justify-end gap-2 mt-6">
+                <Button
+                  variant="default"
+                  onClick={() => setRatingDialogOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button variant="solid" type="submit" disabled={isSubmitting}>
+                  {isSubmitting ? "Saving..." : "Save"}
+                </Button>
+              </div>
+            </Form>
+          )}
+        </Formik>
       </Dialog>
     </>
   );
