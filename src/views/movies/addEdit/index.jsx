@@ -17,7 +17,6 @@ import {
 } from "utils/utils";
 import BasicFields from "./basicFields";
 import CreditsFields from "./CreditsFields";
-import language from "react-syntax-highlighter/dist/esm/languages/hljs/1c";
 
 const initialValues = {
   firstName: "",
@@ -28,9 +27,7 @@ const initialValues = {
   gender: "",
   homeAddress: "",
   projectTitle: "",
-  projectTitleOriginal: "",
   synopsis: "",
-  synopsisOriginal: "",
   movieFile: null,
   thumbnail: null,
   trailer: null,
@@ -87,9 +84,7 @@ const validationSchema = Yup.object({
 
   // rating: Yup.number().required("Required"),
   projectTitle: Yup.string().required("Required"),
-  projectTitleOriginal: Yup.string().required("Required"),
   synopsis: Yup.string().required("Required"),
-  synopsisOriginal: Yup.string().required("Required"),
   countryOfOrigin: Yup.mixed().required("Required"),
 });
 
@@ -155,8 +150,6 @@ const AddEditMovie = () => {
         ? FLAG_OPTIONS.filter((opt) => project.flag.includes(opt.value))
         : [];
 
-      console.log({ project, submitter, updateFlags });
-
       setMovieData({
         ...data,
         firstName: submitter.firstName || "",
@@ -171,9 +164,8 @@ const AddEditMovie = () => {
         projectTitle: project.title || "",
         projectTitleOriginal: project.orgTitle || "",
         synopsis: project.synopsis || "",
-        synopsisOriginal: project.synopsisOrg || "",
         movieFile: data.file?.url || null,
-        thumbnail: data.trailerUrl || null,
+        thumbnail: data.thumbnail.url || null,
         trailer: data.trailer?.url || null,
         behindScene: data.behindTheScene?.url || null,
         poster: data.poster?.url || null,
@@ -249,16 +241,22 @@ const AddEditMovie = () => {
         mediaRights: d.mediaRights || "",
       }));
     }
-
     try {
       const payload = {
         ...movieData,
+        submitter: {
+          firstName: values.firstName,
+          lastName: values.lastName,
+          gender: values.gender,
+          dob: values.birthdate,
+          email: values.email,
+          number: values.phone,
+          address: values.homeAddress,
+        },
         project: {
           ...movieData.project,
           title: values.projectTitle,
-          orgTitle: values.projectTitleOriginal,
           synopsis: values.synopsis,
-          synopsisOrg: values.synopsisOriginal,
           lyrics: values.lyrics,
           website: values.projectWebsite,
           twitter: values.twitter,
@@ -290,9 +288,7 @@ const AddEditMovie = () => {
           screeningsAwards: values.screeningsAwards,
           distributorInformation: values.distributorInformation,
           statement: values.submitterStatement,
-          // biography: values.submitterBiography,
-          // rating: values.rating,
-          flag: values.flag,
+          flag: values.flag.map((f) => f.value),
           directors: values?.project.directors,
           producers: values?.producers?.map(
             (person) => person.firstName + person.lastName
@@ -308,12 +304,15 @@ const AddEditMovie = () => {
           ),
           awards: convertAwards(values.screenings),
           distributors: convertDistributors(values.distributors),
+          thumbnail: values.thumbnail,
+          poster: values.poster,
+          banner: values.banner,
+          images: values.galleryImages || [],
+          file: values.file,
+          trailer: values.trailer,
         },
-        thumbnail: values.thumbnail,
-        poster: values.poster,
-        banner: values.banner,
-        images: values.galleryImages || [],
       };
+
       const url = `${APIS.UPDATE_UPLOADS}/?_id=${id}`;
       const res = await putApi(url, payload);
       if (res) {
@@ -329,7 +328,6 @@ const AddEditMovie = () => {
     }
   };
 
-  console.log({ movieData });
   useEffect(() => {
     if (id && categories.length === 0) {
       fetchMovieDetails();
@@ -346,7 +344,6 @@ const AddEditMovie = () => {
         enableReinitialize
       >
         {({ errors, touched, values, isSubmitting, setFieldValue }) => {
-          console.log({ values });
           return (
             <Form className="p-5">
               <FormContainer>
@@ -370,7 +367,7 @@ const AddEditMovie = () => {
                     <Button
                       size="sm"
                       type="button"
-                      onClick={() => navigate("/app/movies")}
+                      onClick={() => navigate("/app/film")}
                     >
                       Cancel
                     </Button>

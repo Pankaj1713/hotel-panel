@@ -265,6 +265,15 @@ const Movies = () => {
       },
 
       {
+        Header: "Film Color",
+        accessor: "filmColor",
+        Cell: ({ row }) => {
+          const filmColor = row?.original?.project?.filmColor ?? "N/A";
+          return <div>{filmColor}</div>;
+        },
+      },
+
+      {
         Header: "Play Movie",
         id: "playMovie",
         Cell: ({ row }) => {

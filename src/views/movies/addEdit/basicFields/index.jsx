@@ -193,22 +193,7 @@ const BasicFields = ({
           </FormItem>
 
           <FormItem
-            label="Project Title (Original)"
-            invalid={
-              errors?.projectTitleOriginal && touched?.projectTitleOriginal
-            }
-            errorMessage={errors?.projectTitleOriginal}
-          >
-            <Field
-              type="text"
-              name="projectTitleOriginal"
-              placeholder="* Project Title Original"
-              component={Input}
-            />
-          </FormItem>
-
-          <FormItem
-            label="Synopsis"
+            label="Short Description"
             invalid={errors?.synopsis && touched?.synopsis}
             errorMessage={errors?.synopsis}
           >
@@ -216,18 +201,6 @@ const BasicFields = ({
               as="textarea"
               name="synopsis"
               placeholder="* Synopsis"
-              component={Input}
-            />
-          </FormItem>
-          <FormItem
-            label="Synopsis (Original)"
-            invalid={errors?.synopsisOriginal && touched?.synopsisOriginal}
-            errorMessage={errors?.synopsisOriginal}
-          >
-            <Field
-              as="textarea"
-              name="synopsisOriginal"
-              placeholder="* Synopsis Original"
               component={Input}
             />
           </FormItem>
