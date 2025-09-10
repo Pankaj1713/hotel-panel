@@ -76,7 +76,6 @@ const validationSchema = Yup.object({
   email: Yup.string().email("Invalid email").required("Required"),
   phone: Yup.string().required("Required"),
   birthdate: Yup.string().required("Required"),
-  gender: Yup.string().oneOf(["male", "female", "other"]).required("Required"),
   homeAddress: Yup.string().required("Required"),
   flag: Yup.array()
     .min(1, "At least one flag is required")

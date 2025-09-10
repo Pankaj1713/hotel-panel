@@ -72,7 +72,7 @@ const BasicFields = ({
         </FormItem>
 
         <FormItem
-          label="Gender"
+          label="Gender (Optional)"
           invalid={errors?.gender && touched?.gender}
           errorMessage={errors?.gender}
         >

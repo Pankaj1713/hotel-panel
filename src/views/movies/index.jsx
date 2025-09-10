@@ -359,11 +359,10 @@ const Movies = () => {
         Header: "Flags",
         accessor: "flags",
         Cell: ({ row }) => {
-          const flag = row?.original?.project?.flag?.label ?? "N/A";
-          return <div>{flag}</div>;
+          const flags = row?.original?.project?.flag ?? [];
+          return <div>{flags.length > 0 ? flags.join(", ") : "N/A"}</div>;
         },
       },
-
       {
         Header: "Add to banner",
         accessor: "isBanner",
