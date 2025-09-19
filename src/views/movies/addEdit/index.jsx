@@ -149,6 +149,7 @@ const AddEditMovie = () => {
         ? FLAG_OPTIONS.filter((opt) => project.flag.includes(opt.value))
         : [];
 
+
       setMovieData({
         ...data,
         firstName: submitter.firstName || "",
@@ -242,7 +243,7 @@ const AddEditMovie = () => {
     }
     try {
       const payload = {
-        ...movieData,
+        _id: movieData._id,
         submitter: {
           firstName: values.firstName,
           lastName: values.lastName,
@@ -268,7 +269,7 @@ const AddEditMovie = () => {
           countryOfFilming:
             values.countryOfFilming?.label || values.countryOfFilming || "",
           projectType: values.projectType?.label || values.projectType || "",
-          genres: values.genres?.value,
+          genres: values.genres.map((g) => g.value),
           completionDate: values.completionDate,
           studentProject: values.studentProject,
           schoolName: values.nameOfSchool,
@@ -288,18 +289,16 @@ const AddEditMovie = () => {
           distributorInformation: values.distributorInformation,
           statement: values.submitterStatement,
           flag: values.flag.map((f) => f.value),
-          directors: values?.project.directors,
-          producers: values?.producers?.map(
-            (person) => person.firstName + person.lastName
+          directors: values.directors,
+          producers: values.producers?.map(
+            (p) => p.firstName + " " + p.lastName
           ),
-          cast: values?.keyCast?.map(
-            (person) => person.firstName + person.lastName
+          cast: values.keyCast?.map((p) => p.firstName + " " + p.lastName),
+          otherCredits: values.otherCredits?.map(
+            (p) => p.firstName + " " + p.lastName
           ),
-          otherCredits: values?.otherCredits?.map(
-            (person) => person.firstName + person.lastName
-          ),
-          rawCredits: values?.rawCredits?.map(
-            (person) => person.firstName + person.lastName
+          rawCredits: values.rawCredits?.map(
+            (p) => p.firstName + " " + p.lastName
           ),
           awards: convertAwards(values.screenings),
           distributors: convertDistributors(values.distributors),

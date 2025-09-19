@@ -4,7 +4,6 @@ import { FaPoundSign, FaUserAlt } from "react-icons/fa";
 import { RiAdvertisementFill } from "react-icons/ri";
 import { GiMedal, GiAchievement } from "react-icons/gi";
 import CountUp from "react-countup";
-import { use } from "react";
 import { useNavigate } from "react-router-dom";
 
 const StatCard = ({ label, value, icon, onClick }) => {

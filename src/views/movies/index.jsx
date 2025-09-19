@@ -698,7 +698,7 @@ const Movies = () => {
           confirmButtonColor="red"
         >
           Are you sure you want to{" "}
-          {selectedUser?.isBlocked ? "Active" : "Inactive"} this movie?
+          {selectedUser?.isActive ? "Inactive" : "Active"} this movie?
         </Dialog>
       )}
 
@@ -750,6 +750,7 @@ const Movies = () => {
                 <Button
                   variant="default"
                   onClick={() => setRatingDialogOpen(false)}
+                  type="button"
                 >
                   Cancel
                 </Button>
