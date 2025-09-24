@@ -1,5 +1,12 @@
-import { Checkbox, DatePicker, FormItem, Input, Select } from "components/ui";
-import { Field } from "formik";
+import {
+  Button,
+  Checkbox,
+  DatePicker,
+  FormItem,
+  Input,
+  Select,
+} from "components/ui";
+import { Field, FieldArray } from "formik";
 import React from "react";
 import moment from "moment";
 import { MuiTelInput } from "mui-tel-input";
@@ -9,6 +16,7 @@ import {
   FILM_COLOR_OPTIONS,
   languageOptions,
   projectTypeOptions,
+  uploadFileToS3,
 } from "utils/utils";
 
 const BasicFields = ({
@@ -133,7 +141,6 @@ const BasicFields = ({
           />
         </FormItem>
       </div>
-
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4">
         <FormItem
           label="Home Address"
@@ -175,7 +182,6 @@ const BasicFields = ({
           />
         </FormItem>
       </div>
-
       <div>
         <div className="text-lg font-bold my-4">Project information</div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4">
@@ -443,7 +449,6 @@ const BasicFields = ({
           </FormItem>
         </div>
       </div>
-
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4">
         <FormItem
           label="Student Project"
@@ -631,7 +636,6 @@ const BasicFields = ({
           />
         </FormItem>
       </div>
-
       <FormItem
         label="First Time Film Maker"
         invalid={errors?.studentProject && touched?.studentProject}
@@ -650,7 +654,6 @@ const BasicFields = ({
           </Checkbox>
         </label>
       </FormItem>
-
       <FormItem
         label="Submitter Statement"
         invalid={errors?.submitterStatement && touched?.submitterStatement}
@@ -662,7 +665,111 @@ const BasicFields = ({
           placeholder="Submitter Statement"
           component={Input}
         />
-      </FormItem>
+      </FormItem>{" "}
+      <div className="col-span-2 w-full mt-4">
+        <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 w-full">
+          <div className="flex items-center justify-center relative mb-6">
+            <p className="text-xl font-semibold text-center">
+              Subtitle Files (optional)
+            </p>
+          </div>
+
+          <FieldArray
+            name="subtitles"
+            render={(arrayHelpers) => (
+              <div className="space-y-4">
+                {values.subtitles && values.subtitles.length > 0
+                  ? values.subtitles.map((sub, index) => {
+                      return (
+                        <div
+                          key={index}
+                          className="flex flex-col md:grid md:grid-cols-12 gap-3 items-center border border-gray-700 rounded-lg p-4"
+                        >
+                          {/* File Upload */}
+                          <div className="w-full md:col-span-4">
+                            <input
+                              type="file"
+                              accept=".vtt,.srt"
+                              id={`subtitle-${index}`}
+                              className="hidden"
+                              onChange={async (e) => {
+                                const file = e.currentTarget.files?.[0];
+                                if (!file) return;
+
+                                try {
+                                  const result = await uploadFileToS3(file);
+
+                                  if (result.success) {
+                                    arrayHelpers.replace(index, {
+                                      language: sub.language,
+                                      url: result.url,
+                                    });
+                                  }
+                                } catch (err) {
+                                  console.error("Subtitle upload error:", err);
+                                }
+                              }}
+                            />
+                            <label
+                              htmlFor={`subtitle-${index}`}
+                              className="block cursor-pointer bg-yellow-500 text-sm px-4 py-2 rounded-md text-center font-medium hover:bg-yellow-600 transition w-full"
+                            >
+                              {sub.file ? "Change File" : "Upload .VTT / .SRT"}
+                            </label>
+
+                            {sub.url && (
+                              <p className="text-sm text-gray-300 truncate text-center text-green-500">
+                                {typeof sub.url === "string"
+                                  ? sub.url.split("/").pop()
+                                  : sub.language}
+                              </p>
+                            )}
+                          </div>
+
+                          {/* Language Input */}
+                          <div className="w-full md:col-span-6">
+                            <Field
+                              name={`subtitles.${index}.language`}
+                              placeholder="Language"
+                              className="w-full px-3 py-2 border border-gray-600 rounded-md focus:outline-none focus:ring-1 focus:ring-primary"
+                            />
+                          </div>
+
+                          {/* Remove Button */}
+                          <div className="w-full md:col-span-2 flex justify-end mt-2 md:mt-0">
+                            <button
+                              type="button"
+                              onClick={() => arrayHelpers.remove(index)}
+                              className="w-full md:w-auto text-red-400 hover:text-red-600 text-sm font-medium"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })
+                  : null}
+
+                {/* Add Subtitle */}
+                <Button
+                  type="button"
+                  variant="solid"
+                  className="w-full"
+                  onClick={() =>
+                    arrayHelpers.push({ file: null, language: "" })
+                  }
+                >
+                  + Add More
+                </Button>
+              </div>
+            )}
+          />
+
+          <p className="text-sm text-gray-400 mt-4 text-center">
+            Supported formats: .vtt, .srt
+          </p>
+        </div>
+      </div>
     </div>
   );
 };

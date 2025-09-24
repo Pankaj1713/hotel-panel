@@ -66,6 +66,7 @@ const initialValues = {
   distributorInformation: "",
   submitterStatement: "",
   // submitterBiography: "",
+  subtitles: "",
   flag: "",
   // rating: "",
 };
@@ -149,7 +150,6 @@ const AddEditMovie = () => {
         ? FLAG_OPTIONS.filter((opt) => project.flag.includes(opt.value))
         : [];
 
-
       setMovieData({
         ...data,
         firstName: submitter.firstName || "",
@@ -216,6 +216,7 @@ const AddEditMovie = () => {
         keyCast: normalizeCredits(project.cast),
         otherCredits: normalizeCredits(project.otherCredits),
         rawCredits: normalizeCredits(project.rawCredits),
+        subtitles: data.subtitlesFiles,
       });
     } catch (err) {
       console.error("Failed to fetch movie:", err);
@@ -308,6 +309,7 @@ const AddEditMovie = () => {
           images: values.galleryImages || [],
           file: values.file,
           trailer: values.trailer,
+          subtitlesFiles: values.subtitles,
         },
       };
 
