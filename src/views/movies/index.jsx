@@ -37,7 +37,7 @@ const Movies = () => {
   const [limit, setLimit] = useState(10);
   const [totalCount, setTotalCount] = useState(0);
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState(statusOptions[1].value);
+  const [status, setStatus] = useState(statusOptions[0].value);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [nextStatus, setNextStatus] = useState("");
