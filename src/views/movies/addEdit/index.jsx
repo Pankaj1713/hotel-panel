@@ -307,28 +307,28 @@ const AddEditMovie = () => {
           ),
           awards: convertAwards(values.screenings),
           distributors: convertDistributors(values.distributors),
-          // thumbnail: values.thumbnail,
-          thumbnail: {
-            name: getFileNameFromUrl(values.thumbnail),
-            url: values.thumbnail,
-            type: "image",
-          },
-          // poster: values.poster,
-          // banner: values.banner,
-          banner: {
-            name: getFileNameFromUrl(values.banner),
-            url: values.banner,
-            type: "image",
-          },
-          poster: {
-            name: getFileNameFromUrl(values.poster),
-            url: values.poster,
-            type: "image",
-          },
           images: values.galleryImages || [],
           file: values.file,
           trailer: values.trailer,
           subtitlesFiles: values.subtitles,
+        },
+        // thumbnail: values.thumbnail,
+        thumbnail: {
+          name: getFileNameFromUrl(values.thumbnail),
+          url: values.thumbnail,
+          type: "image",
+        },
+        // poster: values.poster,
+        // banner: values.banner,
+        banner: {
+          name: getFileNameFromUrl(values.banner),
+          url: values.banner,
+          type: "image",
+        },
+        poster: {
+          name: getFileNameFromUrl(values.poster),
+          url: values.poster,
+          type: "image",
         },
       };
 
