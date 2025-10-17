@@ -366,7 +366,7 @@ const BasicFields = ({
             />
           </FormItem>
 
-          <FormItem
+          {/* <FormItem
             label="Trailer URL"
             invalid={errors?.trailerUrl && touched?.trailerUrl}
             errorMessage={errors?.trailerUrl}
@@ -377,7 +377,7 @@ const BasicFields = ({
               placeholder="Trailer URL"
               component={Input}
             />
-          </FormItem>
+          </FormItem> */}
 
           <FormItem
             label="Country of Filming"

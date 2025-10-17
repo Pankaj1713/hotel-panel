@@ -43,7 +43,7 @@ const initialValues = {
   countryOfOrigin: "",
   lyrics: "",
   language: "",
-  trailerUrl: "",
+  // trailerUrl: "",
   countryOfFilming: "",
   projectType: "",
   genres: "",
@@ -182,7 +182,7 @@ const AddEditMovie = () => {
         lyrics: project.lyrics || "",
         language:
           languageOptions.find((opt) => opt.label === project.language) || "",
-        trailerUrl: data.trailer?.url || "",
+        // trailerUrl: data.trailer?.url || "",
         countryOfFilming:
           countryOptions.find(
             (opt) => opt.label === project.countryOfFilming
