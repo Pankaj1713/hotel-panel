@@ -71,6 +71,10 @@ const initialValues = {
   // rating: "",
 };
 
+const getFileNameFromUrl = (url) => {
+  return url?.split("/").pop() || "";
+};
+
 const validationSchema = Yup.object({
   firstName: Yup.string().required("Required"),
   lastName: Yup.string().required("Required"),
@@ -303,9 +307,24 @@ const AddEditMovie = () => {
           ),
           awards: convertAwards(values.screenings),
           distributors: convertDistributors(values.distributors),
-          thumbnail: values.thumbnail,
-          poster: values.poster,
-          banner: values.banner,
+          // thumbnail: values.thumbnail,
+          thumbnail: {
+            name: getFileNameFromUrl(values.thumbnail),
+            url: values.thumbnail,
+            type: "image",
+          },
+          // poster: values.poster,
+          // banner: values.banner,
+          banner: {
+            name: getFileNameFromUrl(values.banner),
+            url: values.banner,
+            type: "image",
+          },
+          poster: {
+            name: getFileNameFromUrl(values.poster),
+            url: values.poster,
+            type: "image",
+          },
           images: values.galleryImages || [],
           file: values.file,
           trailer: values.trailer,
@@ -344,6 +363,7 @@ const AddEditMovie = () => {
         enableReinitialize
       >
         {({ errors, touched, values, isSubmitting, setFieldValue }) => {
+          console.log({ values });
           return (
             <Form className="p-5">
               <FormContainer>
