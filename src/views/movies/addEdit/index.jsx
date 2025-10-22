@@ -75,6 +75,13 @@ const getFileNameFromUrl = (url) => {
   return url?.split("/").pop() || "";
 };
 
+const creditArrayValidation = Yup.array().of(
+  Yup.object().shape({
+    firstName: Yup.string().trim().required("First name is required"),
+    lastName: Yup.string().trim().required("Last name is required"),
+  })
+);
+
 const validationSchema = Yup.object({
   firstName: Yup.string().required("Required"),
   lastName: Yup.string().required("Required"),
@@ -90,6 +97,15 @@ const validationSchema = Yup.object({
   projectTitle: Yup.string().required("Required"),
   synopsis: Yup.string().required("Required"),
   countryOfOrigin: Yup.mixed().required("Required"),
+  directors: creditArrayValidation.min(1, "At least one director is required"),
+  writers: creditArrayValidation.min(1, "At least one writer is required"),
+  producers: creditArrayValidation.min(1, "At least one producer is required"),
+  keyCast: creditArrayValidation.min(
+    1,
+    "At least one key cast member is required"
+  ),
+  otherCredits: creditArrayValidation,
+  rawCredits: creditArrayValidation,
 });
 
 const AddEditMovie = () => {
@@ -186,7 +202,6 @@ const AddEditMovie = () => {
         lyrics: project.lyrics || "",
         language:
           languageOptions.find((opt) => opt.label === project.language) || "",
-        // trailerUrl: data.trailer?.url || "",
         countryOfFilming:
           countryOptions.find(
             (opt) => opt.label === project.countryOfFilming
@@ -294,7 +309,10 @@ const AddEditMovie = () => {
           distributorInformation: values.distributorInformation,
           statement: values.submitterStatement,
           flag: values.flag.map((f) => f.value),
-          directors: values.directors,
+          directors: values.directors?.map(
+            (p) => p.firstName + " " + p.lastName
+          ),
+          writers: values.writers?.map((p) => p.firstName + " " + p.lastName),
           producers: values.producers?.map(
             (p) => p.firstName + " " + p.lastName
           ),
@@ -338,7 +356,7 @@ const AddEditMovie = () => {
         toast.push(
           <Notification type="success">File updated successfully!</Notification>
         );
-        navigate("/app/film");
+        // navigate("/app/film");
       }
     } catch (err) {
       console.error("Update error:", err);
@@ -363,7 +381,6 @@ const AddEditMovie = () => {
         enableReinitialize
       >
         {({ errors, touched, values, isSubmitting, setFieldValue }) => {
-          console.log({ values });
           return (
             <Form className="p-5">
               <FormContainer>
