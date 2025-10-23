@@ -107,7 +107,7 @@ export const notificationOptions = [
 const REGION = process.env.REACT_APP_AWS_REGION;
 const BUCKET_NAME = process.env.REACT_APP_AWS_BUCKET_NAME;
 const IDENTITY_POOL_ID = process.env.REACT_APP_AWS_IDENTITY_POOL_ID;
-const CDN_URL = process.env.REACT_APP_AWS_CDN_URL;
+const CDN_URL = process.env.REACT_APP_AWS_CDN_URL?.replace(/\/$/, "");
 
 const s3Client = new S3Client({
   region: REGION,
@@ -117,16 +117,39 @@ const s3Client = new S3Client({
   }),
 });
 
+// Utility: sanitize file name for S3 keys
+function sanitize(str) {
+  return str.replace(/[^\w.\-]/g, "_");
+}
+
+// Convert .srt to .vtt
+async function convertSrtToVtt(file) {
+  const text = await file.text();
+  const vttContent =
+    "WEBVTT\n\n" + text.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, "$1.$2");
+  return new File([vttContent], file.name.replace(/\.srt$/i, ".vtt"), {
+    type: "text/vtt",
+  });
+}
+
 export async function uploadFileToS3(file, onProgress, onError) {
   try {
-    const sanitizedFileName = file.name.replace(/[^\w.\-]/g, "_");
+    let uploadFile = file;
+    let s3Key = `uploads/${sanitize(file.name)}`;
+
+    // Handle .srt conversion to .vtt
+    if (file.name.toLowerCase().endsWith(".srt")) {
+      uploadFile = await convertSrtToVtt(file);
+      s3Key = `uploads/${sanitize(uploadFile.name)}`;
+    }
+
     const upload = new Upload({
       client: s3Client,
       params: {
         Bucket: BUCKET_NAME,
-        Key: `uploads/${sanitizedFileName}`,
-        Body: file,
-        ContentType: file.type || "application/octet-stream",
+        Key: s3Key,
+        Body: uploadFile,
+        ContentType: uploadFile.type || "application/octet-stream",
         ChecksumAlgorithm: ChecksumAlgorithm.CRC32,
       },
       partSize: 5 * 1024 * 1024,
@@ -142,9 +165,11 @@ export async function uploadFileToS3(file, onProgress, onError) {
     });
 
     await upload.done();
+
     return {
       success: true,
-      url: `${CDN_URL}/uploads/${sanitizedFileName}`,
+      url: `${CDN_URL}/${s3Key}`,
+      key: s3Key,
     };
   } catch (err) {
     console.error("Upload failed:", err);

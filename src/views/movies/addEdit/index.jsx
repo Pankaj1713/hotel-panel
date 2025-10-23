@@ -356,7 +356,7 @@ const AddEditMovie = () => {
         toast.push(
           <Notification type="success">File updated successfully!</Notification>
         );
-        // navigate("/app/film");
+        navigate("/app/film");
       }
     } catch (err) {
       console.error("Update error:", err);
