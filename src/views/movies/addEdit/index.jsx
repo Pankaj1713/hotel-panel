@@ -328,7 +328,6 @@ const AddEditMovie = () => {
           images: values.galleryImages || [],
           file: values.file,
           trailer: values.trailer,
-          subtitlesFiles: values.subtitles,
         },
         // thumbnail: values.thumbnail,
         thumbnail: {
@@ -348,6 +347,7 @@ const AddEditMovie = () => {
           url: values.poster,
           type: "image",
         },
+        subtitlesFiles: values.subtitles,
       };
 
       const url = `${APIS.UPDATE_UPLOADS}/?_id=${id}`;
