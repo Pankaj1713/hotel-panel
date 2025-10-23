@@ -66,7 +66,7 @@ const initialValues = {
   distributorInformation: "",
   submitterStatement: "",
   // submitterBiography: "",
-  subtitles: "",
+  subtitles: [],
   flag: "",
   // rating: "",
 };
@@ -381,6 +381,7 @@ const AddEditMovie = () => {
         enableReinitialize
       >
         {({ errors, touched, values, isSubmitting, setFieldValue }) => {
+          console.log({ values });
           return (
             <Form className="p-5">
               <FormContainer>
