@@ -41,8 +41,12 @@ const CreditGroup = ({
       )}
 
       <FieldArray name={name}>
-        {() =>
-          values[name]?.map((_, index) => (
+        {() => {
+          const items = values[name]?.length
+            ? values[name]
+            : [{ firstName: "", lastName: "" }]; // 👈 fallback to one blank entry
+
+          return items.map((_, index) => (
             <div key={index} className="border rounded-md p-4 mt-4">
               {index > 0 && (
                 <div className="flex justify-end">
@@ -91,8 +95,8 @@ const CreditGroup = ({
                 </div>
               </div>
             </div>
-          ))
-        }
+          ));
+        }}
       </FieldArray>
     </div>
   );
