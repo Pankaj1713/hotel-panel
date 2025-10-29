@@ -34,8 +34,10 @@ export const APIS = {
   BLOCK: "/admin/enableDisableUser",
   DELETE_USER: "/admin/deleteUser",
   UPLOADS: "/admin/uploads",
+  GET_USER_CSV_LIST: "/admin/usersCsvList",
   UPLOAD_STATUS: "/admin/uploadApproveReject",
   UPLOAD_CSV: "/admin/uploadCsv",
+  UPLOAD_USER_CSV: "/admin/uploadUsersCsv",
   GET_MOVIE: "/admin/getMovie",
   UPDATE_UPLOADS: "/admin/updateUpload",
   SET_RATING: "/admin/setRating",
@@ -48,4 +50,5 @@ export const APIS = {
   USERS_BANK_ACCOUNT: "/admin/usersBankAccount",
   GET_REVENUE: "/admin/revenue",
   SET_ADVERTISE_AMOUNT: "/admin/setAdAmount",
+  ACCEPT_USER_CSV: "/admin/approvedUsers",
 };

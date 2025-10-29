@@ -59,6 +59,13 @@ const menuRoute = [
     authority: [ADMIN, USER],
     show: () => true,
   },
+  {
+    key: "routes.csv",
+    path: `${APP_PREFIX_PATH}/upload-users`,
+    component: React.lazy(() => import("views/uploadUsers")),
+    authority: [ADMIN, USER],
+    show: () => true,
+  },
 ];
 
 export default menuRoute;

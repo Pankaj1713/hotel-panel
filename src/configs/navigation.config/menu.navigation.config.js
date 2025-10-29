@@ -96,6 +96,16 @@ const menuNavigationConfig = [
         isVisible: () => true,
         subMenu: [],
       },
+      {
+        key: "apps.csv",
+        path: `${APP_PREFIX_PATH}/upload-users`,
+        title: "Upload Users",
+        icon: "account",
+        type: NAV_ITEM_TYPE_COLLAPSE,
+        authority: [ADMIN, USER],
+        isVisible: () => true,
+        subMenu: [],
+      },
     ],
   },
 ];

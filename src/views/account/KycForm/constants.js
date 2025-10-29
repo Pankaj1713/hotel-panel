@@ -5,6 +5,11 @@ export const statusOptions = [
   { label: "Rejected", value: "rejected" },
 ];
 
+export const statusOrderOptions = [
+  { label: "Low to High", value: "asc" },
+  { label: "High to low", value: "desc" },
+];
+
 export const occupationOptions = [
   { label: "Accounting/Finance", value: "accountFinance" },
   { label: "Consulting", value: "consulting" },

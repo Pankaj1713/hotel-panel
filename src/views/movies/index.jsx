@@ -16,7 +16,10 @@ import { getApi, putApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
 import { HiOutlinePencil } from "react-icons/hi";
 import TableSearchBar from "components/ui/TableSearchBar";
-import { statusOptions } from "views/account/KycForm/constants";
+import {
+  statusOptions,
+  statusOrderOptions,
+} from "views/account/KycForm/constants";
 import Modal from "react-modal";
 import { useNavigate } from "react-router-dom";
 import Hls from "hls.js";
@@ -38,6 +41,7 @@ const Movies = () => {
   const [totalCount, setTotalCount] = useState(0);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState(statusOptions[0].value);
+  const [orderOptions, setOrderOptions] = useState(statusOrderOptions[0].value);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [nextStatus, setNextStatus] = useState("");
@@ -144,7 +148,7 @@ const Movies = () => {
 
   useEffect(() => {
     fetchSubscriptions();
-  }, [page, limit, search, status, refresh]);
+  }, [page, limit, search, status, refresh, orderOptions]);
 
   const fetchSubscriptions = async () => {
     try {
@@ -158,6 +162,7 @@ const Movies = () => {
       }
 
       if (search) params.search = search;
+      if (orderOptions) params.sort = orderOptions;
 
       const res = await getApi(APIS.UPLOADS, params);
       setSubscriptions(res?.data || []);
@@ -595,26 +600,53 @@ const Movies = () => {
           }}
         />
 
-        <div className="mt-2 md:mt-0">
-          <Select
-            options={statusOptions}
-            placeholder="Select Status"
-            value={
-              status ? statusOptions.find((opt) => opt.value === status) : null
-            }
-            onChange={(option) => {
-              setStatus(option ? option.value : "");
-              setPage(0);
-            }}
-            style={{
-              control: (base) => ({
-                ...base,
-                width: "150px",
-                height: "36px !important",
-                minHeight: "36px !important",
-              }),
-            }}
-          />
+        <div className="flex gap-2">
+          <div className="mt-2 md:mt-0">
+            <Select
+              options={statusOrderOptions}
+              placeholder="Select Order"
+              value={
+                statusOrderOptions
+                  ? statusOrderOptions.find((opt) => opt.value === orderOptions)
+                  : null
+              }
+              onChange={(option) => {
+                setOrderOptions(option ? option.value : "");
+                setPage(0);
+              }}
+              style={{
+                control: (base) => ({
+                  ...base,
+                  width: "150px",
+                  height: "36px !important",
+                  minHeight: "36px !important",
+                }),
+              }}
+            />
+          </div>
+          <div className="mt-2 md:mt-0">
+            <Select
+              options={statusOptions}
+              placeholder="Select Status"
+              value={
+                status
+                  ? statusOptions.find((opt) => opt.value === status)
+                  : null
+              }
+              onChange={(option) => {
+                setStatus(option ? option.value : "");
+                setPage(0);
+              }}
+              style={{
+                control: (base) => ({
+                  ...base,
+                  width: "150px",
+                  height: "36px !important",
+                  minHeight: "36px !important",
+                }),
+              }}
+            />
+          </div>
         </div>
       </div>
       <AdaptableCard className="h-full" bodyClass="h-full">
