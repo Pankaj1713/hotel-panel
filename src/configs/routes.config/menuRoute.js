@@ -52,13 +52,13 @@ const menuRoute = [
     authority: [ADMIN, USER],
     show: () => true,
   },
-  {
-    key: "routes.csv",
-    path: `${APP_PREFIX_PATH}/csv`,
-    component: React.lazy(() => import("views/csv")),
-    authority: [ADMIN, USER],
-    show: () => true,
-  },
+  // {
+  //   key: "routes.csv",
+  //   path: `${APP_PREFIX_PATH}/csv`,
+  //   component: React.lazy(() => import("views/csv")),
+  //   authority: [ADMIN, USER],
+  //   show: () => true,
+  // },
   {
     key: "routes.csv",
     path: `${APP_PREFIX_PATH}/upload-users`,
