@@ -19,7 +19,7 @@ import NotificationModal from "./notificationModal";
 
 const Users = () => {
   const [loading, setLoading] = useState(true);
-  const [customers, setCustomers] = useState([]);
+  const [users, setUsers] = useState([]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
@@ -31,13 +31,11 @@ const Users = () => {
   const [notificationModal, setNotificationModal] = useState(false);
   const [selectedUsers, setSelectedUsers] = useState([]);
 
-  const navigate = useNavigate();
-
   useEffect(() => {
-    fetchCustomers();
+    fetchUsers();
   }, [search, page, limit, refresh]);
 
-  const fetchCustomers = () => {
+  const fetchUsers = () => {
     setLoading(true);
     const params = { page: !!page ? page - 1 : 0, limit };
 
@@ -45,14 +43,16 @@ const Users = () => {
       params.search = search;
     }
 
-    getApi(APIS.RESTAURANTS_LIST, params)
+    getApi(APIS.USERS_LIST, params)
       .then((res) => {
-        setCustomers(res?.data || []);
+        setUsers(res?.data || []);
         setTotalCount(res?.totalRecords || 0);
       })
       .catch((err) => console.error("Fetch error:", err))
       .finally(() => setLoading(false));
   };
+
+  console.log({ users });
 
   const handleBlockUnblock = async (user, isDelete = false) => {
     try {
@@ -119,11 +119,10 @@ const Users = () => {
     {
       Header: () => {
         const allChecked =
-          customers.length > 0 &&
-          customers.every((user) => selectedUsers.includes(user._id));
+          users.length > 0 &&
+          users.every((user) => selectedUsers.includes(user._id));
         const partiallyChecked =
-          customers.some((user) => selectedUsers.includes(user._id)) &&
-          !allChecked;
+          users.some((user) => selectedUsers.includes(user._id)) && !allChecked;
 
         return (
           <div className="flex items-center gap-2">
@@ -132,7 +131,7 @@ const Users = () => {
               indeterminate={partiallyChecked}
               onChange={(val) => {
                 if (val) {
-                  const allIds = customers.map((user) => user._id);
+                  const allIds = users.map((user) => user._id);
                   setSelectedUsers(allIds);
                 } else {
                   setSelectedUsers([]);
@@ -201,6 +200,40 @@ const Users = () => {
       ),
     },
     {
+      Header: "Last Login",
+      accessor: "lastLogin",
+      Cell: ({ row }) => {
+        const devices = row.original.devices || [];
+
+        if (!devices.length) return "No Login";
+
+        return (
+          <div className="flex flex-col gap-2">
+            {devices.map((device) => {
+              const formattedDate = new Date(
+                device.lastActive
+              ).toLocaleString();
+
+              return (
+                <div key={device._id} className="whitespace-nowrap">
+                  <div>
+                    <span className="font-medium">Last Active:</span>{" "}
+                    {formattedDate}
+                  </div>
+
+                  <div className="text-gray-600">
+                    <span>{device.deviceType}</span> •{" "}
+                    <span>{device.browser}</span> • <span>{device.os}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        );
+      },
+    },
+
+    {
       Header: "Active/Inactive",
       accessor: "isBlocked",
       Cell: ({ row }) => {
@@ -266,7 +299,7 @@ const Users = () => {
       <AdaptableCard className="h-full" bodyClass="h-full">
         <DataTable
           columns={columns}
-          data={customers}
+          data={users}
           loading={loading}
           skeletonAvatarColumns={[1]}
           skeletonAvatarProps={{ width: 28, height: 28 }}

@@ -27,7 +27,7 @@ export const APIS = {
   GET_DASHBOARD_DETAILS: "/admin/dashboard",
   USERS: "/admin/emails",
   CHANGE_PASSWORD: "/admin/chnagePassword",
-  RESTAURANTS_LIST: "/admin/users",
+  USERS_LIST: "/admin/users",
   UPLOAD_CATEGORY: "/admin/category",
   EDIT_CATEGORY: "/admin/editCategory",
   CATEGORY: "/admin/categoryList",

@@ -171,7 +171,7 @@ const BasicFields = ({
           /> */}
           <Field
             name="flag"
-            placeholder="* Set Flag(s)"
+            placeholder="Flag(s) (optional)"
             component={Select}
             options={flagOptions}
             isMulti

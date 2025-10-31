@@ -89,9 +89,9 @@ const validationSchema = Yup.object({
   phone: Yup.string().required("Required"),
   birthdate: Yup.string().required("Required"),
   homeAddress: Yup.string().required("Required"),
-  flag: Yup.array()
-    .min(1, "At least one flag is required")
-    .required("Required"),
+  // flag: Yup.array()
+  //   .min(1, "At least one flag is required")
+  //   .required("Required"),
 
   // rating: Yup.number().required("Required"),
   projectTitle: Yup.string().required("Required"),
