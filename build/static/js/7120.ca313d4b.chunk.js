@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[7120],{87120:function(e,s,t){e.exports=t.p+"static/media/CollapsableMenuItem.7ce0247b2cff49ecf94d.md"}}]);

@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[6252],{96252:function(s,e,t){s.exports=t.p+"static/media/Loading.1bf2feda7c1c3d383d02.md"}}]);

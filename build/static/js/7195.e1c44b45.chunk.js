@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[7195],{37195:function(a,s,t){a.exports=t.p+"static/media/AvatarImage.fb4722d4a69f058fabcc.md"}}]);

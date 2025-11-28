@@ -270,20 +270,6 @@ const BasicFields = ({
               component={Input}
             />
           </FormItem>
-
-          {/* <FormItem
-            label="Rating out of 10"
-            invalid={errors?.rating && touched?.rating}
-            errorMessage={errors?.rating}
-          >
-            <Field
-              type="number"
-              autoComplete="off"
-              name="rating"
-              placeholder="* Set Rating"
-              component={Input}
-            />
-          </FormItem> */}
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4">
           <FormItem label="Twitter">
@@ -365,19 +351,6 @@ const BasicFields = ({
               onChange={(val) => setFieldValue("language", val)}
             />
           </FormItem>
-
-          {/* <FormItem
-            label="Trailer URL"
-            invalid={errors?.trailerUrl && touched?.trailerUrl}
-            errorMessage={errors?.trailerUrl}
-          >
-            <Field
-              type="text"
-              name="trailerUrl"
-              placeholder="Trailer URL"
-              component={Input}
-            />
-          </FormItem> */}
 
           <FormItem
             label="Country of Filming"

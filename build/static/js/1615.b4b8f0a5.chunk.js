@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[1615],{11615:function(s,t,c){s.exports=c.p+"static/media/GridAutoflow.c066c6d534e0c0a6a0d8.md"}}]);

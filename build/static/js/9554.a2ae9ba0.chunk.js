@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[9554],{49554:function(s,e,t){s.exports=t.p+"static/media/Border.3f502a13ac8ca02f4376.md"}}]);
