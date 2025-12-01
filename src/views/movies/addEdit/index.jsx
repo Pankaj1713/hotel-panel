@@ -34,6 +34,7 @@ const initialValues = {
   behindScene: null,
   poster: null,
   banner: null,
+  behindTheScene: null,
   galleryImages: [],
   projectWebsite: "",
   twitter: "",
@@ -75,13 +76,6 @@ const getFileNameFromUrl = (url) => {
   return url?.split("/").pop() || "";
 };
 
-const creditArrayValidation = Yup.array().of(
-  Yup.object().shape({
-    firstName: Yup.string().trim().required("First name is required"),
-    lastName: Yup.string().trim().required("Last name is required"),
-  })
-);
-
 const validationSchema = Yup.object({
   firstName: Yup.string().required("Required"),
   lastName: Yup.string().required("Required"),
@@ -89,23 +83,9 @@ const validationSchema = Yup.object({
   phone: Yup.string().required("Required"),
   birthdate: Yup.string().required("Required"),
   homeAddress: Yup.string().required("Required"),
-  // flag: Yup.array()
-  //   .min(1, "At least one flag is required")
-  //   .required("Required"),
-
-  // rating: Yup.number().required("Required"),
   projectTitle: Yup.string().required("Required"),
   synopsis: Yup.string().required("Required"),
   countryOfOrigin: Yup.mixed().required("Required"),
-  directors: creditArrayValidation.min(1, "At least one director is required"),
-  writers: creditArrayValidation.min(1, "At least one writer is required"),
-  producers: creditArrayValidation.min(1, "At least one producer is required"),
-  keyCast: creditArrayValidation.min(
-    1,
-    "At least one key cast member is required"
-  ),
-  otherCredits: creditArrayValidation,
-  rawCredits: creditArrayValidation,
 });
 
 const AddEditMovie = () => {
@@ -169,7 +149,7 @@ const AddEditMovie = () => {
       const updateFlags = Array.isArray(project.flag)
         ? FLAG_OPTIONS.filter((opt) => project.flag.includes(opt.value))
         : [];
-
+      console.log({ data });
       setMovieData({
         ...data,
         firstName: submitter.firstName || "",
@@ -190,6 +170,7 @@ const AddEditMovie = () => {
         behindScene: data.behindTheScene?.url || null,
         poster: data.poster?.url || null,
         banner: data.banner?.url || null,
+        behindTheScene: data.behindTheScene.map((i) => i.url),
         galleryImages: data.images || [],
         website: project.website || "",
         twitter: project.twitter || "",
@@ -243,6 +224,7 @@ const AddEditMovie = () => {
   }, [id]);
 
   const handleSubmit = async (values, { setSubmitting }) => {
+    console.log({ values });
     function convertAwards(screenings) {
       return (screenings || []).map((a) => ({
         name: a.eventName || "",
@@ -342,6 +324,12 @@ const AddEditMovie = () => {
           url: values.banner,
           type: "image",
         },
+        behindTheScene: values.behindTheScene.map((url) => ({
+          name: getFileNameFromUrl(url),
+          url,
+          type: "image",
+        })),
+
         poster: {
           name: getFileNameFromUrl(values.poster),
           url: values.poster,

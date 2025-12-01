@@ -254,6 +254,20 @@ const BasicFields = ({
               logo={values.banner}
             />
           </FormItem>
+          <FormItem
+            label="Behind the scenes"
+            invalid={errors.behindTheScene && touched.behindTheScene}
+            errorMessage={errors.behindTheScene}
+          >
+            <BannerImage
+              fieldName="behindTheScene"
+              touched={touched}
+              errors={errors}
+              values={values}
+              setFieldValue={setFieldValue}
+              logo={values.behindTheScene}
+            />
+          </FormItem>
         </div>
       </div>
       <div>

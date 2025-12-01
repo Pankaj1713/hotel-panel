@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[5204],{95204:function(e,s,i){e.exports=i.p+"static/media/BreakpointsMediaQueries.8af1e4d295b3f460f5b2.md"}}]);

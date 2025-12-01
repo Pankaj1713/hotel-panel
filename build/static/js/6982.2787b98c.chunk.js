@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[6982],{26982:function(c,e,s){c.exports=s.p+"static/media/Submenu.6c8fcccb76c641c321e3.md"}}]);

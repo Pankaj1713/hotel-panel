@@ -10,26 +10,26 @@ const BannerImage = ({
   title,
   values,
   setFieldValue,
-  logo,
+  logo, // now supports array
 }) => {
-  const [previewImage, setPreviewImage] = useState(null);
+  const [previewImages, setPreviewImages] = useState([]);
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
 
+  // Load initial images (string, array of strings, or array of objects)
   useEffect(() => {
-    if (logo && typeof logo === "string") {
-      setPreviewImage(logo);
-    } else if (logo instanceof File) {
-      const objectUrl = URL.createObjectURL(logo);
-      setPreviewImage(objectUrl);
-      return () => URL.revokeObjectURL(objectUrl);
+    if (!logo) return;
+
+    if (Array.isArray(logo)) {
+      const imgs = logo.map((img) => (typeof img === "string" ? img : img.url));
+      setPreviewImages(imgs);
     } else {
-      setPreviewImage(null);
+      setPreviewImages([logo]);
     }
   }, [logo]);
 
-  const ImageHandler = async (e) => {
-    const file = e[0];
+  const ImageHandler = async (files) => {
+    const file = files[0];
     if (!file) return;
 
     setUploading(true);
@@ -42,11 +42,18 @@ const BannerImage = ({
     );
 
     if (result.success) {
-      setFieldValue(fieldName, result.url);
-      setPreviewImage(result.url);
+      const updatedList = [...previewImages, result.url];
+      setPreviewImages(updatedList);
+      setFieldValue(fieldName, updatedList);
     }
 
     setUploading(false);
+  };
+
+  const removeImage = (index) => {
+    const updated = previewImages.filter((_, i) => i !== index);
+    setPreviewImages(updated);
+    setFieldValue(fieldName, updated);
   };
 
   return (
@@ -93,15 +100,28 @@ const BannerImage = ({
         </div>
       )}
 
-      {previewImage && (
-        <div className="my-4 w-80 h-40 mx-auto pt-4 border border-gray-300 rounded-xl overflow-hidden flex items-center justify-center bg-gray-100">
-          <img
-            src={previewImage}
-            alt={`${title} Preview`}
-            className="object-contain w-full h-full"
-          />
-        </div>
-      )}
+      {/* MULTIPLE IMAGE PREVIEW */}
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4">
+        {previewImages.map((img, index) => (
+          <div
+            key={index}
+            className="relative w-40 h-32 border border-gray-300 rounded-xl overflow-hidden bg-gray-100"
+          >
+            <img
+              src={img}
+              alt="preview"
+              className="object-cover w-full h-full"
+            />
+
+            <button
+              onClick={() => removeImage(index)}
+              className="absolute top-0 right-0 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-700"
+            >
+              ✕
+            </button>
+          </div>
+        ))}
+      </div>
     </AdaptableCard>
   );
 };
