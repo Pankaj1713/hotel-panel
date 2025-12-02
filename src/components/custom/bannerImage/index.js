@@ -115,6 +115,7 @@ const BannerImage = ({
 
             <button
               onClick={() => removeImage(index)}
+              type="button"
               className="absolute top-0 right-0 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-700"
             >
               ✕
