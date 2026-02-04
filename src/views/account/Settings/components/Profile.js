@@ -8,11 +8,9 @@ import {
   HiOutlineUserCircle,
   HiOutlineMail,
   HiOutlineUser,
-  HiCheck,
 } from "react-icons/hi";
 import * as Yup from "yup";
 import { useSelector } from "react-redux";
-const { Control } = components;
 
 const validationSchema = Yup.object().shape({
   name: Yup.string()
