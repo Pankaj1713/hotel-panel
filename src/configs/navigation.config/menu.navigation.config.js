@@ -36,6 +36,16 @@ const menuNavigationConfig = [
         isVisible: () => true,
         subMenu: [],
       },
+      {
+        key: "apps.properties",
+        path: `${APP_PREFIX_PATH}/properties`,
+        title: "Property Management",
+        icon: "users",
+        type: NAV_ITEM_TYPE_COLLAPSE,
+        authority: [ADMIN, USER],
+        isVisible: () => true,
+        subMenu: [],
+      },
     ],
   },
 ];

@@ -292,8 +292,7 @@ const Users = () => {
           options={userTypeOptions}
           value={userTypeOptions.find((opt) => opt.value === selectedType)}
           onChange={handleUserTypeChange}
-          // You can pass the notification icon as a custom component if desired,
-          // but usually, a placeholder is cleaner for a Select.
+          className="w-40"
         />
       </div>
 
