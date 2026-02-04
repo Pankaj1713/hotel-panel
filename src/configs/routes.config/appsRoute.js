@@ -12,12 +12,6 @@ const appsRoute = [
       pageContainerType: "gutterless",
     },
   },
-  {
-    key: "appsProject.issue",
-    path: `${APP_PREFIX_PATH}/project/issue`,
-    component: React.lazy(() => import("views/project/Issue")),
-    authority: [ADMIN, USER],
-  },
 
   {
     key: "appsAccount.settings",
@@ -29,24 +23,6 @@ const appsRoute = [
       header: "Settings",
       headerContainer: true,
     },
-  },
-  {
-    key: "appsAccount.invoice",
-    path: `${APP_PREFIX_PATH}/account/invoice/:id`,
-    component: React.lazy(() => import("views/account/Invoice")),
-    authority: [ADMIN, USER],
-  },
-  {
-    key: "appsAccount.activityLog",
-    path: `${APP_PREFIX_PATH}/account/activity-log`,
-    component: React.lazy(() => import("views/account/ActivityLog")),
-    authority: [ADMIN, USER],
-  },
-  {
-    key: "appsAccount.kycForm",
-    path: `${APP_PREFIX_PATH}/account/kyc-form`,
-    component: React.lazy(() => import("views/account/KycForm")),
-    authority: [ADMIN, USER],
   },
 ];
 

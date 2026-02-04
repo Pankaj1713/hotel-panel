@@ -10,8 +10,7 @@ export const sessionSlice = createSlice({
   reducers: {
     onSignInSuccess: (state, action) => {
       state.signedIn = true;
-      state.token = action.payload?.data?.token;
-      // state.imageUrl = action.payload?.s3BucketBaseUrl;
+      state.token = action.payload?.value?.token;
     },
     onSignOutSuccess: (state) => {
       state.signedIn = false;

@@ -7,6 +7,7 @@ import {
   Checkbox,
   Dialog,
   Notification,
+  Select,
   toast,
 } from "components/ui";
 import { AdaptableCard, DataTable } from "components/shared";
@@ -16,6 +17,11 @@ import { deleteApi, getApi, postApi, putApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
 import { IoIosNotificationsOutline } from "react-icons/io";
 import NotificationModal from "./notificationModal";
+
+const userTypeOptions = [
+  { value: "user", label: "User" },
+  { value: "host", label: "Host" },
+];
 
 const Users = () => {
   const [loading, setLoading] = useState(true);
@@ -30,14 +36,19 @@ const Users = () => {
   const [selectedUser, setSelectedUser] = useState(null);
   const [notificationModal, setNotificationModal] = useState(false);
   const [selectedUsers, setSelectedUsers] = useState([]);
+  const [selectedType, setSelectedType] = useState(userTypeOptions[0].value);
 
   useEffect(() => {
     fetchUsers();
-  }, [search, page, limit, refresh]);
+  }, [search, page, limit, refresh, selectedType]);
 
   const fetchUsers = () => {
     setLoading(true);
-    const params = { page: !!page ? page - 1 : 0, limit };
+    const params = {
+      page: !!page ? page - 1 : 0,
+      limit,
+      userType: selectedType,
+    };
 
     if (search) {
       params.search = search;
@@ -45,19 +56,21 @@ const Users = () => {
 
     getApi(APIS.USERS_LIST, params)
       .then((res) => {
-        setUsers(res?.data || []);
-        setTotalCount(res?.totalRecords || 0);
+        setUsers(res?.data?.data || []);
+        setTotalCount(res?.data?.total || 0);
       })
       .catch((err) => console.error("Fetch error:", err))
       .finally(() => setLoading(false));
   };
 
-  console.log({ users });
-
   const handleBlockUnblock = async (user, isDelete = false) => {
     try {
-      const params = `${APIS.BLOCK}/?_id=${user._id}`;
-      const res = await putApi(params);
+      const payload = {
+        userId: user._id,
+      };
+
+      const res = await putApi(APIS.BLOCK, payload);
+
       if (res) {
         toast.push(<Notification type="success">{res?.message}</Notification>);
         setShowBlockModal(false);
@@ -68,93 +81,98 @@ const Users = () => {
     }
   };
 
-  const handleDelete = async (user, isDelete = false) => {
-    const params = `${APIS.DELETE_USER}/?_id=${user._id}`;
-    try {
-      await deleteApi(params);
-      setShowDeleteModal(false);
-      setRefresh((prev) => !prev);
-    } catch (error) {
-      console.error("Error:", error);
-    }
-  };
+  // const handleDelete = async (user, isDelete = false) => {
+  //   const params = `${APIS.DELETE_USER}/?_id=${user._id}`;
+  //   try {
+  //     await deleteApi(params);
+  //     setShowDeleteModal(false);
+  //     setRefresh((prev) => !prev);
+  //   } catch (error) {
+  //     console.error("Error:", error);
+  //   }
+  // };
 
-  const handleSendNotification = async (data) => {
-    try {
-      const endpoint =
-        data.type === "email"
-          ? APIS.EMAIL_NOTIFICATION
-          : APIS.SEND_NOTIFICATION;
+  // const handleSendNotification = async (data) => {
+  //   try {
+  //     const endpoint =
+  //       data.type === "email"
+  //         ? APIS.EMAIL_NOTIFICATION
+  //         : APIS.SEND_NOTIFICATION;
 
-      const { type, ...payload } = data;
+  //     const { type, ...payload } = data;
 
-      const requestPayload = {
-        ...payload,
-        userIds: selectedUsers, // <-- key part
-      };
+  //     const requestPayload = {
+  //       ...payload,
+  //       userIds: selectedUsers, // <-- key part
+  //     };
 
-      await postApi(endpoint, requestPayload);
+  //     await postApi(endpoint, requestPayload);
 
-      toast.push(
-        <Notification type="success">
-          Notification sent successfully
-        </Notification>
-      );
+  //     toast.push(
+  //       <Notification type="success">
+  //         Notification sent successfully
+  //       </Notification>
+  //     );
 
-      setNotificationModal(false);
-      setRefresh((prev) => !prev);
-      setSelectedUsers([]);
-    } catch (error) {
-      console.error("Notification send error:", error);
-    }
-  };
+  //     setNotificationModal(false);
+  //     setRefresh((prev) => !prev);
+  //     setSelectedUsers([]);
+  //   } catch (error) {
+  //     console.error("Notification send error:", error);
+  //   }
+  // };
 
   const handleCheckboxChange = (checked, userId) => {
     setSelectedUsers((prev) =>
       checked ? [...prev, userId] : prev.filter((id) => id !== userId)
     );
   };
+  const handleUserTypeChange = (option) => {
+    if (option) {
+      setSelectedType(option.value);
+    }
+  };
 
   const columns = [
-    {
-      Header: () => {
-        const allChecked =
-          users.length > 0 &&
-          users.every((user) => selectedUsers.includes(user._id));
-        const partiallyChecked =
-          users.some((user) => selectedUsers.includes(user._id)) && !allChecked;
+    // {
+    //   Header: () => {
+    //     const allChecked =
+    //       users.length > 0 &&
+    //       users.every((user) => selectedUsers.includes(user._id));
+    //     const partiallyChecked =
+    //       users.some((user) => selectedUsers.includes(user._id)) && !allChecked;
 
-        return (
-          <div className="flex items-center gap-2">
-            <Checkbox
-              checked={allChecked}
-              indeterminate={partiallyChecked}
-              onChange={(val) => {
-                if (val) {
-                  const allIds = users.map((user) => user._id);
-                  setSelectedUsers(allIds);
-                } else {
-                  setSelectedUsers([]);
-                }
-              }}
-            />
-            <span className="text-sm font-medium">Send Notification</span>
-          </div>
-        );
-      },
-      accessor: "sendNotification",
-      Cell: ({ row }) => {
-        const user = row.original;
-        const isChecked = selectedUsers.includes(user._id);
+    //     return (
+    //       <div className="flex items-center gap-2">
+    //         <Checkbox
+    //           checked={allChecked}
+    //           indeterminate={partiallyChecked}
+    //           onChange={(val) => {
+    //             if (val) {
+    //               const allIds = users.map((user) => user._id);
+    //               setSelectedUsers(allIds);
+    //             } else {
+    //               setSelectedUsers([]);
+    //             }
+    //           }}
+    //         />
+    //         <span className="text-sm font-medium">Send Notification</span>
+    //       </div>
+    //     );
+    //   },
+    //   accessor: "sendNotification",
+    //   Cell: ({ row }) => {
+    //     const user = row.original;
+    //     const isChecked = selectedUsers.includes(user._id);
 
-        return (
-          <Checkbox
-            checked={isChecked}
-            onChange={(val) => handleCheckboxChange(val, user._id)}
-          />
-        );
-      },
-    },
+    //     return (
+    //       <Checkbox
+    //         checked={isChecked}
+    //         onChange={(val) => handleCheckboxChange(val, user._id)}
+    //       />
+    //     );
+    //   },
+    // },
     {
       Header: "Profile Image",
       accessor: "image",
@@ -191,48 +209,22 @@ const Users = () => {
       accessor: "email",
     },
     {
-      Header: "Role",
-      accessor: "userType",
-      Cell: ({ row }) => (
-        <div className="flex items-center capitalize">
-          {row.original.userType}
-        </div>
-      ),
-    },
-    {
-      Header: "Last Login",
-      accessor: "lastLogin",
+      Header: "Phone Number",
+      accessor: "phoneNumber",
       Cell: ({ row }) => {
-        const devices = row.original.devices || [];
-
-        if (!devices.length) return "No Login";
-
+        const countryCode = row.original.countryCode;
+        const phoneNumber = row.original.phoneNumber;
         return (
-          <div className="flex flex-col gap-2">
-            {devices.map((device) => {
-              const formattedDate = new Date(
-                device.lastActive
-              ).toLocaleString();
-
-              return (
-                <div key={device._id} className="whitespace-nowrap">
-                  <div>
-                    <span className="font-medium">Last Active:</span>{" "}
-                    {formattedDate}
-                  </div>
-
-                  <div className="text-gray-600">
-                    <span>{device.deviceType}</span> •{" "}
-                    <span>{device.browser}</span> • <span>{device.os}</span>
-                  </div>
-                </div>
-              );
-            })}
+          <div className="text-center">
+            {countryCode && phoneNumber ? `${countryCode} ${phoneNumber}` : "-"}
           </div>
         );
       },
     },
-
+    {
+      Header: "Booking Count",
+      accessor: "bookingCount",
+    },
     {
       Header: "Active/Inactive",
       accessor: "isBlocked",
@@ -254,27 +246,27 @@ const Users = () => {
         );
       },
     },
-    {
-      Header: "More Actions",
-      id: "icons",
-      accessor: (row) => row,
-      Cell: ({ row }) => {
-        const user = row.original;
-        return (
-          <div className="flex items-center gap-2">
-            <Button size="sm" variant="link">
-              <HiTrash
-                size={20}
-                onClick={() => {
-                  setSelectedUser(user);
-                  setShowDeleteModal(true);
-                }}
-              />
-            </Button>
-          </div>
-        );
-      },
-    },
+    // {
+    //   Header: "More Actions",
+    //   id: "icons",
+    //   accessor: (row) => row,
+    //   Cell: ({ row }) => {
+    //     const user = row.original;
+    //     return (
+    //       <div className="flex items-center gap-2">
+    //         <Button size="sm" variant="link">
+    //           <HiTrash
+    //             size={20}
+    //             onClick={() => {
+    //               setSelectedUser(user);
+    //               setShowDeleteModal(true);
+    //             }}
+    //           />
+    //         </Button>
+    //       </div>
+    //     );
+    //   },
+    // },
   ];
 
   return (
@@ -286,14 +278,23 @@ const Users = () => {
             setPage(0);
           }}
         />
-        <Button
+        {/* <Button
           variant="solid"
           size="sm"
           onClick={() => setNotificationModal(true)}
           icon={<IoIosNotificationsOutline />}
         >
           Send Notification
-        </Button>
+        </Button> */}
+        <Select
+          size="sm"
+          placeholder="Select User"
+          options={userTypeOptions}
+          value={userTypeOptions.find((opt) => opt.value === selectedType)}
+          onChange={handleUserTypeChange}
+          // You can pass the notification icon as a custom component if desired,
+          // but usually, a placeholder is cleaner for a Select.
+        />
       </div>
 
       <AdaptableCard className="h-full" bodyClass="h-full">
@@ -327,7 +328,7 @@ const Users = () => {
         </Dialog>
       )}
 
-      {showDeleteModal && (
+      {/* {showDeleteModal && (
         <Dialog
           isOpen={showDeleteModal}
           onClose={() => setShowDeleteModal(false)}
@@ -338,15 +339,15 @@ const Users = () => {
         >
           Are you sure you want to delete this user?
         </Dialog>
-      )}
+      )} */}
 
-      {notificationModal && (
+      {/* {notificationModal && (
         <NotificationModal
           isOpen={notificationModal}
           onClose={() => setNotificationModal(false)}
           handleNotification={handleSendNotification}
         />
-      )}
+      )} */}
     </>
   );
 };

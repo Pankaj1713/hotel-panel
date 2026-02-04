@@ -22,18 +22,11 @@ function useAuth() {
 
       console.log({ resp });
 
-      if (resp?.data?.token) {
+      if (resp?.value?.token) {
         dispatch(onSignInSuccess(resp));
         dispatch(
           setUser({
             ...resp?.data,
-            appConfig: [
-              {
-                ...resp.data?.appConfig?.[0],
-                businessLogo:
-                  resp.data?.appConfig?.[0]?.businessLogo?.[0]?.original || "",
-              },
-            ],
             authority: ["ADMIN"],
           })
         );

@@ -1,10 +1,6 @@
 import axios from "axios";
 import appConfig from "configs/app.config";
-import {
-  TOKEN_TYPE,
-  REQUEST_HEADER_AUTH_KEY,
-  REFERAL,
-} from "constants/api.constant";
+import { REQUEST_HEADER_AUTH_KEY, TOKEN_TYPE } from "constants/api.constant";
 import { PERSIST_STORE_NAME } from "constants/app.constant";
 import deepParseJson from "utils/deepParseJson";
 import store from "../store";
@@ -33,8 +29,7 @@ BaseService.interceptors.request.use(
 
     const accessToken = persistData.auth.session.token;
     if (accessToken) {
-      config.headers[REQUEST_HEADER_AUTH_KEY] = `${accessToken}`;
-      config.headers[REFERAL] = "https://theshortfilmshowcase.com";
+      config.headers[REQUEST_HEADER_AUTH_KEY] = `${TOKEN_TYPE} ${accessToken}`;
     }
 
     return config;

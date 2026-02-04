@@ -1,11 +1,13 @@
 import React, { cloneElement } from "react";
-import Logo from "components/template/Logo";
 import { APP_NAME } from "constants/app.constant";
 
 const Cover = ({ children, content, ...rest }) => {
   return (
-    <div className="grid lg:grid-cols-3 h-full">
-      <div className="col-span-2  py-6 px-16 flex-col justify-between bg-yellow-500 dark:bg-gray-800 hidden lg:flex">
+    <div
+      className="grid lg:grid-cols-3 min-h-screen
+    "
+    >
+      <div className="col-span-2  py-6 px-16 flex-col justify-between bg-blue-900 dark:bg-gray-800 hidden lg:flex">
         <h2
           className="text-6xl  text-white"
           style={{

@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[3442],{13442:function(s,t,e){s.exports=e.p+"static/media/CustomMarker.a52325f3017c101ca27f.md"}}]);

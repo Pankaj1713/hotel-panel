@@ -1,3 +1,3 @@
-export const APP_NAME = "Short-Film";
+export const APP_NAME = "lebanon-rental";
 export const PERSIST_STORE_NAME = "admin";
 export const REDIRECT_URL_KEY = "redirectUrl";

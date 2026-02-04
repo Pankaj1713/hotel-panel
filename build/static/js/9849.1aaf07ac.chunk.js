@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[9849],{39849:function(e,s,t){e.exports=t.p+"static/media/HeaderFooterBorder.a68e3a906f2f92d986f6.md"}}]);

@@ -11,29 +11,10 @@ import {
 import FormDesription from "./FormDesription";
 import FormRow from "./FormRow";
 import { Field, Form, Formik } from "formik";
-import {
-  HiOutlineDesktopComputer,
-  HiOutlineDeviceMobile,
-  HiOutlineDeviceTablet,
-} from "react-icons/hi";
 import * as Yup from "yup";
-import { useSelector } from "react-redux";
 import { putApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
 import { useNavigate } from "react-router-dom";
-
-const LoginHistoryIcon = ({ type }) => {
-  switch (type) {
-    case "Desktop":
-      return <HiOutlineDesktopComputer />;
-    case "Mobile":
-      return <HiOutlineDeviceMobile />;
-    case "Tablet":
-      return <HiOutlineDeviceTablet />;
-    default:
-      return <HiOutlineDesktopComputer />;
-  }
-};
 
 const validationSchema = Yup.object().shape({
   password: Yup.string().required("Password Required"),

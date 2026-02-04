@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[4174],{54174:function(t,a,e){t.exports=e.p+"static/media/StaticBackdrop.7eb5da31a67bbd16face.md"}}]);

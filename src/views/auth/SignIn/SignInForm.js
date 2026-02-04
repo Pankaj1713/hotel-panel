@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import {
   Input,
   Button,
@@ -6,7 +6,7 @@ import {
   FormItem,
   FormContainer,
 } from "components/ui";
-import { PasswordInput, ActionLink } from "components/shared";
+import { PasswordInput } from "components/shared";
 import { Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import useAuth from "utils/hooks/useAuth";
@@ -14,22 +14,15 @@ import useAuth from "utils/hooks/useAuth";
 const validationSchema = Yup.object().shape({
   email: Yup.string().required("Please enter your user name"),
   password: Yup.string().required("Please enter your password"),
-  rememberMe: Yup.bool(),
 });
 
 const INITIAL_VALUES = {
   email: "",
   password: "",
-  rememberMe: true,
 };
 
 const SignInForm = (props) => {
-  const {
-    disableSubmit = false,
-    className,
-    forgotPasswordUrl = "/forgot-password",
-    signUpUrl = "/sign-up",
-  } = props;
+  const { disableSubmit = false, className } = props;
 
   const { signIn } = useAuth();
 
@@ -81,15 +74,6 @@ const SignInForm = (props) => {
                   component={PasswordInput}
                 />
               </FormItem>
-              {/* <div className="flex justify-between mb-6">
-                <Field
-                  className="mb-0"
-                  name="rememberMe"
-                  component={Checkbox}
-                  children="Remember Me"
-                />
-                <ActionLink to={forgotPasswordUrl}>Forgot Password?</ActionLink>
-              </div> */}
               <Button
                 block
                 loading={isSubmitting}
@@ -99,11 +83,6 @@ const SignInForm = (props) => {
               >
                 {isSubmitting ? "Signing in..." : "Sign In"}
               </Button>
-
-              {/* <div className="mt-4 text-center">
-                <span>Don't have an account yet? </span>
-                <ActionLink to={signUpUrl}>Sign up</ActionLink>
-              </div> */}
             </FormContainer>
           </Form>
         )}

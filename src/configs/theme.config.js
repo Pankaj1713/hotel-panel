@@ -1,11 +1,11 @@
 import { THEME_ENUM } from "constants/theme.constant";
 
 export const themeConfig = {
-  themeColor: "yellow",
+  themeColor: "blue",
   direction: THEME_ENUM.DIR_LTR,
   mode: THEME_ENUM.MODE_LIGHT,
   locale: "en",
-  primaryColorLevel: 500,
+  primaryColorLevel: 900,
   cardBordered: true,
   panelExpand: false,
   controlSize: "md",

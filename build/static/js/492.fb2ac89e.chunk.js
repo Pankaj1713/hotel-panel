@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkshort_film=self.webpackChunkshort_film||[]).push([[492],{10492:function(e,s,t){e.exports=t.p+"static/media/Animation.bcbfee39ab9799c8e22e.md"}}]);

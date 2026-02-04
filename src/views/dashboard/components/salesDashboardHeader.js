@@ -1,8 +1,11 @@
 import React from "react";
 import { Box, Typography, useMediaQuery, useTheme, Card } from "@mui/material";
-import { FaPoundSign, FaUserAlt } from "react-icons/fa";
-import { RiAdvertisementFill } from "react-icons/ri";
-import { GiMedal, GiAchievement } from "react-icons/gi";
+import {
+  FaUserAlt,
+  FaBuilding,
+  FaCalendarCheck,
+  FaUsers,
+} from "react-icons/fa";
 import CountUp from "react-countup";
 import { useNavigate } from "react-router-dom";
 
@@ -20,10 +23,10 @@ const StatCard = ({ label, value, icon, onClick }) => {
         alignItems: "center",
         backgroundColor: "#fff",
         cursor: "pointer",
+        transition: "transform 0.2s",
       }}
       onClick={onClick}
     >
-      {/* Icon Section */}
       <Box
         sx={{
           width: 64,
@@ -36,10 +39,11 @@ const StatCard = ({ label, value, icon, onClick }) => {
           mr: 2,
         }}
       >
-        <Box sx={{ fontSize: 32, color: "#000" }}>{icon}</Box>
+        <Box sx={{ fontSize: 32, color: "#073A56", display: "flex" }}>
+          {icon}
+        </Box>
       </Box>
 
-      {/* Value and Label Section */}
       <Box>
         <Typography variant="h4" sx={{ fontWeight: "bold", lineHeight: 1.2 }}>
           <CountUp end={value || 0} duration={1.2} separator="," />
@@ -55,14 +59,10 @@ const StatCard = ({ label, value, icon, onClick }) => {
   );
 };
 
-const ProjectDashboardHeader = ({ dashboardData, revenueData }) => {
+const ProjectDashboardHeader = ({ dashboardData }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const navigate = useNavigate();
-  const revenue = revenueData?.[0] || {};
-
-  const totalRevenue =
-    revenue?.advertisement + revenue?.basic + revenue?.premium;
 
   return (
     <Box
@@ -75,34 +75,32 @@ const ProjectDashboardHeader = ({ dashboardData, revenueData }) => {
       <StatCard
         label="Total Users"
         value={dashboardData?.totalUsers}
-        icon={<FaUserAlt size={32} />}
+        icon={<FaUserAlt />}
         onClick={() => navigate("/app/users")}
       />
+
+      {/* Changed to Calendar icon for Bookings */}
       <StatCard
-        label="Total Revenue"
-        value={totalRevenue}
-        icon={<FaPoundSign size={32} />}
-        onClick={() => navigate("/app/payout")}
+        label="Total Bookings"
+        value={dashboardData?.totalBookings}
+        icon={<FaCalendarCheck />}
+        // onClick={() => navigate("/app/payout")}
       />
 
-      {/* Revenue Breakdown */}
+      {/* Changed to Users (plural) icon for Hosts */}
       <StatCard
-        label="Ad Revenue"
-        value={revenue?.advertisement}
-        icon={<RiAdvertisementFill size={32} />}
-        onClick={() => navigate("/app/payout")}
+        label="Total Hosts"
+        value={dashboardData?.totalHost}
+        icon={<FaUsers />}
+        // onClick={() => navigate("/app/payout")}
       />
+
+      {/* Changed to Building icon for Properties */}
       <StatCard
-        label="Basic Plan Revenue"
-        value={revenue?.basic}
-        icon={<GiMedal size={32} />}
-        onClick={() => navigate("/app/payout")}
-      />
-      <StatCard
-        label="Premium Plan Revenue"
-        value={revenue?.premium}
-        icon={<GiAchievement size={32} />}
-        onClick={() => navigate("/app/payout")}
+        label="Total Properties"
+        value={dashboardData?.totalProperties}
+        icon={<FaBuilding />}
+        // onClick={() => navigate("/app/payout")}
       />
     </Box>
   );
