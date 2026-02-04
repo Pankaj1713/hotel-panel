@@ -66,18 +66,6 @@ const DataTable = (props) => {
     [pageSizes]
   );
 
-  const handleCheckBoxChange = (checked, row) => {
-    if (!loading) {
-      onCheckBoxChange?.(checked, row);
-    }
-  };
-
-  const handleIndeterminateCheckBoxChange = (checked, rows) => {
-    if (!loading) {
-      onIndeterminateCheckBoxChange?.(checked, rows);
-    }
-  };
-
   const { getTableProps, getTableBodyProps, headerGroups, prepareRow, page } =
     useTable(
       {
@@ -96,11 +84,11 @@ const DataTable = (props) => {
             {
               id: "selection",
               Header: (props) => (
-                <div>
+                <div className="flex items-center justify-center">
                   <IndeterminateCheckbox
                     {...props.getToggleAllRowsSelectedProps()}
                     onIndeterminateCheckBoxChange={(e) =>
-                      handleIndeterminateCheckBoxChange(
+                      onIndeterminateCheckBoxChange?.(
                         e.target.checked,
                         props.rows
                       )
@@ -109,16 +97,17 @@ const DataTable = (props) => {
                 </div>
               ),
               Cell: ({ row }) => (
-                <div>
+                <div className="flex items-center justify-center">
                   <IndeterminateCheckbox
                     {...row.getToggleRowSelectedProps()}
                     onCheckBoxChange={(e) =>
-                      handleCheckBoxChange(e.target.checked, row.original)
+                      onCheckBoxChange?.(e.target.checked, row.original)
                     }
                   />
                 </div>
               ),
               sortable: false,
+              width: 50,
             },
             ...columns,
           ]);
@@ -126,20 +115,8 @@ const DataTable = (props) => {
       }
     );
 
-  const handlePaginationChange = (page) => {
-    if (!loading) {
-      onPaginationChange?.(page);
-    }
-  };
-
-  const handleSelectChange = (value) => {
-    if (!loading) {
-      onSelectChange?.(Number(value));
-    }
-  };
-
   const handleSort = (column) => {
-    if (!loading) {
+    if (!loading && column.sortable !== false) {
       const { id, isSortedDesc, toggleSortBy, clearSortBy } = column;
       const sortOrder = isSortedDesc ? "desc" : "asc";
       toggleSortBy(!isSortedDesc);
@@ -149,82 +126,90 @@ const DataTable = (props) => {
 
   return (
     <Loading loading={loading && data.length !== 0} type="cover">
-      <Table {...getTableProps()}>
-        <THead>
-          {headerGroups.map((headerGroup) => (
-            <Tr {...headerGroup.getHeaderGroupProps()}>
-              {headerGroup.headers.map((column) => (
-                <Th {...column.getHeaderProps()} className="whitespace-nowrap">
-                  {
-                    (column.unhidden === undefined || false) &&
-                      column.render("Header")
-                    //  &&
-                    // (column.sortable ? (
-                    //   <div
-                    //     className="cursor-pointer"
-                    //     onClick={() => handleSort(column)}
-                    //   >
-                    //     {column.render("Header")}
-                    //     <span>
-                    //       <Sorter sort={column.isSortedDesc} />
-                    //     </span>
-                    //   </div>
-                    // ) : (
-                    //   <div>{column.render("Header")}</div>
-                    // ))
-                    // (!column.unhidden ? (
-                    //   ""
-                    // ) : (
-                    //   <div>{column.render("Header")}</div>
-                    // ))
-                  }
-                </Th>
-              ))}
-            </Tr>
-          ))}
-        </THead>
-        {loading && data.length === 0 ? (
-          <TableRowSkeleton
-            columns={columns?.length}
-            rows={pagingData.pageSize}
-            avatarInColumns={skeletonAvatarColumns}
-            avatarProps={skeletonAvatarProps}
-          />
-        ) : data.length === 0 ? (
-          <TBody>
-            <Tr>
-              <Td>No record found</Td>
-            </Tr>
-          </TBody>
-        ) : (
-          <TBody {...getTableBodyProps()}>
-            {page.map((row, i) => {
-              prepareRow(row);
-              return (
-                <Tr
-                  className="cursor-pointer"
-                  // {...row.getRowProps({
-                  //   onClick: () => props.onRowClicked(row),
-                  // })}
+      {/* Table Container with improved UI */}
+      <div className="overflow-x-auto border border-gray-200 dark:border-gray-700 rounded-xl shadow-sm bg-white dark:bg-gray-800">
+        <Table {...getTableProps()} className="w-full">
+          <THead className="bg-gray-50 dark:bg-gray-700/50">
+            {headerGroups.map((headerGroup) => (
+              <Tr {...headerGroup.getHeaderGroupProps()}>
+                {headerGroup.headers.map((column) => (
+                  <Th
+                    {...column.getHeaderProps()}
+                    className="py-4 px-5 text-left font-bold uppercase tracking-wider text-gray-500 dark:text-gray-300 text-[10px]"
+                  >
+                    {column.sortable !== false ? (
+                      <div
+                        className="flex items-center cursor-pointer gap-1"
+                        onClick={() => handleSort(column)}
+                      >
+                        {column.render("Header")}
+                        <Sorter sort={column.isSortedDesc} />
+                      </div>
+                    ) : (
+                      <div>{column.render("Header")}</div>
+                    )}
+                  </Th>
+                ))}
+              </Tr>
+            ))}
+          </THead>
+
+          {loading && data.length === 0 ? (
+            <TableRowSkeleton
+              columns={columns?.length + (selectable ? 1 : 0)}
+              rows={pageSize}
+              avatarInColumns={skeletonAvatarColumns}
+              avatarProps={skeletonAvatarProps}
+            />
+          ) : data.length === 0 ? (
+            <TBody>
+              <Tr>
+                <Td
+                  colSpan={columns.length + (selectable ? 1 : 0)}
+                  className="py-24 text-center"
                 >
-                  {row.cells.map((cell) => {
-                    return (
-                      <Td {...cell.getCellProps()}>{cell.render("Cell")}</Td>
-                    );
-                  })}
-                </Tr>
-              );
-            })}
-          </TBody>
-        )}
-      </Table>
+                  <div className="flex flex-col items-center justify-center space-y-2">
+                    <span className="text-gray-400 text-4xl">∅</span>
+                    <p className="text-gray-500 font-medium">
+                      No records found
+                    </p>
+                  </div>
+                </Td>
+              </Tr>
+            </TBody>
+          ) : (
+            <TBody {...getTableBodyProps()}>
+              {page.map((row) => {
+                prepareRow(row);
+                return (
+                  <Tr
+                    {...row.getRowProps()}
+                    className="border-t border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/40 transition-colors"
+                  >
+                    {row.cells.map((cell) => (
+                      <Td
+                        {...cell.getCellProps()}
+                        className="py-4 px-5 text-gray-600 dark:text-gray-300 whitespace-nowrap"
+                      >
+                        {cell.render("Cell")}
+                      </Td>
+                    ))}
+                  </Tr>
+                );
+              })}
+            </TBody>
+          )}
+        </Table>
+      </div>
+
+      {/* Improved Pagination Section */}
       {!showPagination && (
         <div className="flex items-center justify-between mt-4">
           <Pagination
             pageSize={pageSize}
             currentPage={pageIndex}
             total={total}
-            onChange={handlePaginationChange}
+            onChange={(page) => onPaginationChange?.(page)}
           />
           <div style={{ minWidth: 130 }}>
             <Select
@@ -235,7 +220,7 @@ const DataTable = (props) => {
                 (option) => option.value === pageSize
               )}
               options={pageSizeOption}
-              onChange={(option) => handleSelectChange(option.value)}
+              onChange={(option) => onSelectChange?.(Number(option.value))}
             />
           </div>
         </div>
@@ -245,8 +230,8 @@ const DataTable = (props) => {
 };
 
 DataTable.propTypes = {
-  columns: PropTypes.array,
-  data: PropTypes.array,
+  columns: PropTypes.array.isRequired,
+  data: PropTypes.array.isRequired,
   loading: PropTypes.bool,
   onCheckBoxChange: PropTypes.func,
   onIndeterminateCheckBoxChange: PropTypes.func,
@@ -263,6 +248,7 @@ DataTable.propTypes = {
     pageSize: PropTypes.number,
   }),
   autoResetSelectedRows: PropTypes.bool,
+  showPagination: PropTypes.bool,
 };
 
 DataTable.defaultProps = {
@@ -277,6 +263,7 @@ DataTable.defaultProps = {
   selectable: false,
   loading: false,
   autoResetSelectedRows: true,
+  showPagination: false,
 };
 
 export default DataTable;

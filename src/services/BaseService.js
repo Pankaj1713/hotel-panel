@@ -44,7 +44,7 @@ BaseService.interceptors.response.use(
   (error) => {
     const { response } = error;
     console.log({ error });
-    showErrorToast(response?.data?.message || "Something went wrong");
+    showErrorToast(response?.data?.data || "Something went wrong");
     if (response && unauthorizedCode.includes(response.status)) {
       store.dispatch(onSignOutSuccess());
     }

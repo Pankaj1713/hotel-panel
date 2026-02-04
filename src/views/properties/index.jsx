@@ -5,6 +5,7 @@ import {
   Dialog,
   Notification,
   Select,
+  Input,
   toast,
 } from "components/ui";
 import { AdaptableCard, DataTable } from "components/shared";
@@ -13,142 +14,275 @@ import { getApi, putApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
 
 const userTypeOptions = [
-  { value: "user", label: "User" },
-  { value: "host", label: "Host" },
+  { value: "accepted", label: "Accepted" },
+  { value: "pending", label: "Pending" },
 ];
 
 const Properties = () => {
   const [loading, setLoading] = useState(true);
-  const [users, setUsers] = useState([]);
+  const [properties, setProperties] = useState([]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
   const [totalCount, setTotalCount] = useState(0);
   const [refresh, setRefresh] = useState(false);
-  const [showBlockModal, setShowBlockModal] = useState(false);
-  const [selectedUser, setSelectedUser] = useState(null);
-  const [selectedType, setSelectedType] = useState(userTypeOptions[0].value);
+
+  const [showStatusModal, setShowStatusModal] = useState(false);
+  const [selectedProperty, setSelectedProperty] = useState(null);
+  const [rejectionReason, setRejectionReason] = useState("");
+
+  const [selectedFilter, setSelectedFilter] = useState(
+    userTypeOptions[0].value
+  );
+  const [actionType, setActionType] = useState(null);
 
   useEffect(() => {
-    fetchUsers();
-  }, [search, page, limit, refresh, selectedType]);
+    fetchProperties();
+  }, [search, page, limit, refresh, selectedFilter]);
 
-  const fetchUsers = () => {
+  const fetchProperties = () => {
     setLoading(true);
     const params = {
-      page: !!page ? page - 1 : 0,
+      page: page > 0 ? page - 1 : 0,
       limit,
-      userType: selectedType,
+      filter: selectedFilter,
+      ...(search && { search }),
     };
 
-    if (search) {
-      params.search = search;
-    }
-
-    getApi(APIS.USERS_LIST, params)
+    getApi(APIS.PROPERTY_LIST, params)
       .then((res) => {
-        setUsers(res?.data?.data || []);
+        setProperties(res?.data?.data || []);
         setTotalCount(res?.data?.total || 0);
       })
       .catch((err) => console.error("Fetch error:", err))
       .finally(() => setLoading(false));
   };
 
-  const handleBlockUnblock = async (user, isDelete = false) => {
-    try {
-      const payload = {
-        userId: user._id,
-      };
+  const handleStatusUpdate = async (newStatus) => {
+    if (!selectedProperty) return;
 
-      const res = await putApi(APIS.BLOCK, payload);
+    if (newStatus === "Rejected" && !rejectionReason.trim()) {
+      toast.push(
+        <Notification type="danger">
+          Please provide a reason for rejecting this property.
+        </Notification>
+      );
+      return;
+    }
 
-      if (res) {
-        toast.push(<Notification type="success">{res?.message}</Notification>);
-        setShowBlockModal(false);
-        setRefresh((prev) => !prev);
-      }
-    } catch (error) {
-      console.error("Error:", error);
+    const payload = {
+      propertyId: selectedProperty._id,
+      status: newStatus,
+      reason: newStatus === "Accepted" ? "" : rejectionReason,
+    };
+
+    const res = await putApi(APIS.TOGGLE_PROPERTY_STATUS, payload);
+
+    if (res) {
+      toast.push(
+        <Notification type="success">
+          Property has been {newStatus.toLowerCase()} successfully.
+        </Notification>
+      );
+      handleCloseModal();
+      setRefresh((prev) => !prev);
     }
   };
 
-  const handleUserTypeChange = (option) => {
+  const handleCloseModal = () => {
+    setShowStatusModal(false);
+    setSelectedProperty(null);
+    setRejectionReason("");
+    setActionType(null);
+  };
+
+  const handleFilterChange = (option) => {
     if (option) {
-      setSelectedType(option.value);
+      setSelectedFilter(option.value);
+      setPage(0);
     }
   };
 
+  //   const columns = [
+  //     {
+  //       Header: "Property Title",
+  //       accessor: "title",
+  //       Cell: ({ row }) => (
+  //         <div className="font-semibold capitalize text-gray-800">
+  //           {row.original.title || "Untitled Property"}
+  //         </div>
+  //       ),
+  //     },
+  //     {
+  //       Header: "Host",
+  //       accessor: "user.name",
+  //       Cell: ({ row }) => {
+  //         const user = row.original.user;
+  //         return (
+  //           <div className="flex items-center gap-2">
+  //             <Avatar src={user?.image} shape="circle" size={30}>
+  //               {user?.name?.charAt(0)?.toUpperCase()}
+  //             </Avatar>
+  //             <span className="capitalize">{user?.name || "-"}</span>
+  //           </div>
+  //         );
+  //       },
+  //     },
+  //     {
+  //       Header: "Price",
+  //       accessor: "basePrice",
+  //       Cell: ({ row }) => <span>${row.original.basePrice || 0}</span>,
+  //     },
+  //     {
+  //       Header: "Status",
+  //       accessor: "adminStatus",
+  //       Cell: ({ row }) => {
+  //         const status = row.original.adminStatus;
+
+  //         if (status === "Pending") {
+  //           return (
+  //             <Button
+  //               size="xs"
+  //               variant="twoTone"
+  //               className="bg-amber-50 text-amber-600 border-amber-200 hover:bg-amber-100"
+  //               onClick={() => {
+  //                 setSelectedProperty(row.original);
+  //                 setShowStatusModal(true);
+  //               }}
+  //             >
+  //               Review Submission
+  //             </Button>
+  //           );
+  //         }
+
+  //         const statusStyles = {
+  //           Accepted: "bg-green-100 text-green-700",
+  //           Rejected: "bg-red-100 text-red-700",
+  //         };
+
+  //         return (
+  //           <span
+  //             className={`px-2 py-1 rounded text-xs font-bold ${
+  //               statusStyles[status] || "bg-gray-100"
+  //             }`}
+  //           >
+  //             {status}
+  //           </span>
+  //         );
+  //       },
+  //     },
+  //   ];
   const columns = [
     {
-      Header: "Profile Image",
-      accessor: "image",
-      Cell: ({ row }) => {
-        const { image, name } = row.original;
-        return (
-          <Avatar
-            src={image}
-            shape="circle"
-            size={40}
-            className="border border-gray-200"
-          >
-            {name
-              ?.split(" ")
-              .map((n) => n[0])
-              .join("")
-              .slice(0, 2)
-              .toUpperCase()}
-          </Avatar>
-        );
-      },
-    },
-    {
-      Header: "Full Name",
-      accessor: "name",
+      Header: "Property Title",
+      accessor: "title",
       Cell: ({ row }) => (
-        <div className="flex items-center capitalize">
-          <span>{row.original.name}</span>
+        <div className="font-semibold capitalize">
+          {row.original.title || "Untitled Property"}
         </div>
       ),
     },
     {
-      Header: "Email",
-      accessor: "email",
-    },
-    {
-      Header: "Phone Number",
-      accessor: "phoneNumber",
+      Header: "Host",
+      accessor: "user.name",
       Cell: ({ row }) => {
-        const countryCode = row.original.countryCode;
-        const phoneNumber = row.original.phoneNumber;
+        const user = row.original.user;
         return (
-          <div className="text-center">
-            {countryCode && phoneNumber ? `${countryCode} ${phoneNumber}` : "-"}
+          <div className="flex items-center gap-2">
+            <Avatar
+              src={user?.image}
+              shape="circle"
+              size={35}
+              className="border border-gray-200"
+            >
+              {user?.name?.charAt(0)?.toUpperCase()}
+            </Avatar>
+            <span className="capitalize">{user?.name || "-"}</span>
           </div>
         );
       },
     },
     {
-      Header: "Booking Count",
-      accessor: "bookingCount",
+      Header: "Category",
+      accessor: "placeCategory",
+      Cell: ({ row }) => row.original.placeCategory || "-",
     },
     {
-      Header: "Active/Inactive",
-      accessor: "isBlocked",
+      Header: "Price",
+      accessor: "basePrice",
+      Cell: ({ row }) => (
+        <div className="font-medium">
+          ${row.original.basePrice || 0}
+          <span className="text-xs text-gray-400"> /night</span>
+        </div>
+      ),
+    },
+    {
+      Header: "Location",
+      accessor: "address.city",
+      Cell: ({ row }) => row.original.address?.city || "N/A",
+    },
+    {
+      Header: "Serial ID",
+      accessor: "serialId",
+      Cell: ({ row }) => (
+        <code className="text-xs">{row.original.serialId}</code>
+      ),
+    },
+    {
+      Header: "Action",
+      accessor: "adminStatus",
       Cell: ({ row }) => {
-        const isBlocked = row.original.isBlocked;
-        const user = row.original;
+        const property = row.original;
+        const status = property.adminStatus;
+
+        if (status === "Pending") {
+          return (
+            <Button
+              size="sm"
+              variant="twoTone"
+              className="bg-amber-50 text-amber-600 border-amber-200 hover:bg-amber-100"
+              onClick={() => {
+                setSelectedProperty(property);
+                setShowStatusModal(true);
+              }}
+            >
+              Review Pending
+            </Button>
+          );
+        }
+
         return (
-          <Button
-            size="sm"
-            className={isBlocked ? "bg-red-500 " : "bg-green-500"}
-            onClick={() => {
-              setSelectedUser(user);
-              setShowBlockModal(true);
-            }}
-            style={{ color: "white" }}
+          <span
+            className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
+              status === "Accepted"
+                ? "bg-green-100 text-green-700"
+                : "bg-red-100 text-red-700"
+            }`}
           >
-            {isBlocked ? "Inactive" : "Active"}
-          </Button>
+            {status}
+          </span>
+        );
+      },
+    },
+    {
+      Header: "Status",
+      accessor: "isActive",
+
+      Cell: ({ row }) => {
+        const property = row.original;
+        const isActive = property.adminStatus;
+
+        return (
+          <span
+            className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
+              isActive === "Accepted"
+                ? "bg-green-100 text-green-700"
+                : "bg-red-100 text-red-700"
+            }`}
+          >
+            {isActive ? "Active" : "Inactive"}
+          </span>
         );
       },
     },
@@ -156,30 +290,30 @@ const Properties = () => {
 
   return (
     <>
-      <div className="md:flex items-center justify-between mb-4">
+      <div className="md:flex justify-between items-center mb-6 gap-4">
         <TableSearchBar
           onChange={(query) => {
             setSearch(query);
             setPage(0);
           }}
         />
-        <Select
-          size="sm"
-          placeholder="Select User"
-          options={userTypeOptions}
-          value={userTypeOptions.find((opt) => opt.value === selectedType)}
-          onChange={handleUserTypeChange}
-          className="w-40"
-        />
+        <div className="flex items-center gap-2 mt-4 md:mt-0">
+          <span className="text-sm font-medium">Filter Status:</span>
+          <Select
+            size="sm"
+            options={userTypeOptions}
+            value={userTypeOptions.find((o) => o.value === selectedFilter)}
+            onChange={handleFilterChange}
+            className="w-40"
+          />
+        </div>
       </div>
 
-      <AdaptableCard className="h-full" bodyClass="h-full">
+      <AdaptableCard>
         <DataTable
           columns={columns}
-          data={users}
+          data={properties}
           loading={loading}
-          skeletonAvatarColumns={[1]}
-          skeletonAvatarProps={{ width: 28, height: 28 }}
           pagingData={{
             pageIndex: page,
             pageSize: limit,
@@ -190,19 +324,57 @@ const Properties = () => {
         />
       </AdaptableCard>
 
-      {showBlockModal && (
-        <Dialog
-          isOpen={showBlockModal}
-          onClose={() => setShowBlockModal(false)}
-          onConfirm={() => handleBlockUnblock(selectedUser)}
-          title="Delete User"
-          confirmButtonText="Yes"
-          confirmButtonColor="red"
-        >
-          Are you sure you want to{" "}
-          {selectedUser?.isBlocked ? "Active" : "Inactive"} this user?
-        </Dialog>
-      )}
+      <Dialog
+        isOpen={showStatusModal}
+        onClose={handleCloseModal}
+        title="Review Property Submission"
+        width={480}
+      >
+        <div className="flex flex-col gap-4">
+          {/* Info */}
+          <div>Are you sure you want to review this property?</div>
+
+          {/* Reason (only for reject) */}
+          {actionType === "Rejected" && (
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Rejection Reason
+              </label>
+              <Input
+                textArea
+                rows={3}
+                placeholder="Enter rejection reason"
+                value={rejectionReason}
+                onChange={(e) => setRejectionReason(e.target.value)}
+              />
+            </div>
+          )}
+
+          {/* Footer */}
+          <div className="flex justify-end gap-3 pt-4">
+            <Button
+              className="bg-red-500 hover:bg-red-600 text-white border-none"
+              onClick={() => {
+                if (actionType !== "Rejected") {
+                  setActionType("Rejected");
+                  return;
+                }
+                handleStatusUpdate("Rejected");
+              }}
+            >
+              Reject
+            </Button>
+
+            <Button
+              variant="solid"
+              className="bg-green-600 hover:bg-green-700 border-none"
+              onClick={() => handleStatusUpdate("Accepted")}
+            >
+              Accept
+            </Button>
+          </div>
+        </div>
+      </Dialog>
     </>
   );
 };

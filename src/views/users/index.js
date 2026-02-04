@@ -226,7 +226,7 @@ const Users = () => {
       accessor: "bookingCount",
     },
     {
-      Header: "Active/Inactive",
+      Header: "Status",
       accessor: "isBlocked",
       Cell: ({ row }) => {
         const isBlocked = row.original.isBlocked;
@@ -271,7 +271,7 @@ const Users = () => {
 
   return (
     <>
-      <div className="md:flex items-center justify-between mb-4">
+      <div className="md:flex justify-between mb-4">
         <TableSearchBar
           onChange={(query) => {
             setSearch(query);

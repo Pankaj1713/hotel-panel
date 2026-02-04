@@ -7,4 +7,7 @@ export const APIS = {
   CHANGE_PASSWORD: "/admin/chnagePassword",
   USERS_LIST: "/admin/userList",
   BLOCK: "/admin/userAction",
+  PROPERTY_LIST: "/admin/propertyList",
+
+  TOGGLE_PROPERTY_STATUS: "/admin/actionOnProperty",
 };
