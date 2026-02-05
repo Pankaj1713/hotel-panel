@@ -18,9 +18,23 @@ const menuRoute = [
     show: () => true,
   },
   {
+    key: "routes.users",
+    path: `${APP_PREFIX_PATH}/users/:id`,
+    component: React.lazy(() => import("views/hostDetails")),
+    authority: [ADMIN, USER],
+    show: () => true,
+  },
+  {
     key: "routes.properties",
     path: `${APP_PREFIX_PATH}/properties`,
     component: React.lazy(() => import("views/properties")),
+    authority: [ADMIN, USER],
+    show: () => true,
+  },
+  {
+    key: "routes.properties",
+    path: `${APP_PREFIX_PATH}/properties/:id`,
+    component: React.lazy(() => import("views/propertyDetails")),
     authority: [ADMIN, USER],
     show: () => true,
   },

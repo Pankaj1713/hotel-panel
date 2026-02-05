@@ -1,0 +1,2 @@
+(self.webpackChunklebanon_rental=self.webpackChunklebanon_rental||[]).push([[466],{69466:function(e){e.exports=function(){"use strict";return{name:"en",weekdays:"Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday".split("_"),months:"January_February_March_April_May_June_July_August_September_October_November_December".split("_"),ordinal:function(e){var n=["th","st","nd","rd"],a=e%100;return"["+e+(n[(a-20)%10]||n[a]||n[0])+"]"}}}()}}]);
+//# sourceMappingURL=466.943400f6.chunk.js.map

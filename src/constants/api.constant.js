@@ -8,6 +8,7 @@ export const APIS = {
   USERS_LIST: "/admin/userList",
   BLOCK: "/admin/userAction",
   PROPERTY_LIST: "/admin/propertyList",
-
+  PROPERTY_DETAILS: "/admin/propertyDetails",
+  PROPERTY_LIST_BY_HOST: "/admin/propertyListByHost",
   TOGGLE_PROPERTY_STATUS: "/admin/actionOnProperty",
 };

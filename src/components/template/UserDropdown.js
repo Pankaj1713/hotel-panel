@@ -2,36 +2,27 @@ import React from "react";
 import { Avatar, Dropdown } from "components/ui";
 import withHeaderItem from "utils/hoc/withHeaderItem";
 import useAuth from "utils/hooks/useAuth";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import classNames from "classnames";
 import { HiOutlineUser, HiOutlineCog, HiOutlineLogout } from "react-icons/hi";
-import { FiActivity } from "react-icons/fi";
-import { onSignOutSuccess } from "store/auth/sessionSlice";
 
 const dropdownItemList = [
-  // {
-  //   label: "Profile",
-  //   path: "/app/account/settings/profile",
-  //   icon: <HiOutlineUser />,
-  // },
   {
     label: "Account Setting",
     path: "/app/account/settings/profile",
     icon: <HiOutlineCog />,
   },
-  // {
-  //   label: "Activity Log",
-  //   path: "/app/account/activity-log",
-  //   icon: <FiActivity />,
-  // },
 ];
 
 export const UserDropdown = ({ className }) => {
   const data = useSelector((state) => state?.auth?.user);
 
   const { signOut } = useAuth();
-  const dispatch = useDispatch();
+
+  const handleLogout = async () => {
+    signOut();
+  };
 
   const UserAvatar = (
     <div className={classNames(className, "flex items-center gap-2")}>
@@ -90,7 +81,7 @@ export const UserDropdown = ({ className }) => {
         <Dropdown.Item variant="divider" />
         <Dropdown.Item
           onClick={() => {
-            dispatch(onSignOutSuccess());
+            handleLogout();
           }}
           eventKey="Sign Out"
           className="gap-2"

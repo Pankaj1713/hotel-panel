@@ -86,7 +86,7 @@ function useAuth() {
   };
 
   const signOut = async () => {
-    await apiSignOut({ deviceId: "321" });
+    await apiSignOut();
     handleSignOut();
   };
 

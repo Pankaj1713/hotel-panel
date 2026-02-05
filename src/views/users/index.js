@@ -12,7 +12,7 @@ import {
 } from "components/ui";
 import { AdaptableCard, DataTable } from "components/shared";
 import TableSearchBar from "components/ui/TableSearchBar";
-import { HiTrash } from "react-icons/hi";
+import { HiEye, HiTrash } from "react-icons/hi";
 import { deleteApi, getApi, postApi, putApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
 import { IoIosNotificationsOutline } from "react-icons/io";
@@ -37,6 +37,7 @@ const Users = () => {
   const [notificationModal, setNotificationModal] = useState(false);
   const [selectedUsers, setSelectedUsers] = useState([]);
   const [selectedType, setSelectedType] = useState(userTypeOptions[0].value);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchUsers();
@@ -267,6 +268,27 @@ const Users = () => {
     //     );
     //   },
     // },
+
+    {
+      Header: "More Actions",
+      id: "actions",
+      accessor: (row) => row,
+      Cell: ({ row }) => {
+        const user = row.original;
+
+        return (
+          <div className="flex items-center gap-2">
+            <Button
+              size="sm"
+              variant="link"
+              onClick={() => navigate(`/app/users/${user._id}`)}
+            >
+              <HiEye size={20} />
+            </Button>
+          </div>
+        );
+      },
+    },
   ];
 
   return (

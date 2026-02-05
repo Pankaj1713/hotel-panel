@@ -135,7 +135,7 @@ const DataTable = (props) => {
                 {headerGroup.headers.map((column) => (
                   <Th
                     {...column.getHeaderProps()}
-                    className="py-4 px-5 text-left font-bold uppercase tracking-wider text-gray-500 dark:text-gray-300 text-[10px]"
+                    className="py-4 px-5 text-left font-bold uppercase tracking-wider text-gray-500 dark:text-gray-300 text-[10px] whitespace-nowrap"
                   >
                     {column.sortable !== false ? (
                       <div

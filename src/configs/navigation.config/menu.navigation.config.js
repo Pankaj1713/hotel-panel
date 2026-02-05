@@ -25,7 +25,6 @@ const menuNavigationConfig = [
         isVisible: () => true,
         subMenu: [],
       },
-
       {
         key: "apps.users",
         path: `${APP_PREFIX_PATH}/users`,
@@ -36,6 +35,7 @@ const menuNavigationConfig = [
         isVisible: () => true,
         subMenu: [],
       },
+
       {
         key: "apps.properties",
         path: `${APP_PREFIX_PATH}/properties`,

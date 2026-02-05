@@ -12,6 +12,8 @@ import { AdaptableCard, DataTable } from "components/shared";
 import TableSearchBar from "components/ui/TableSearchBar";
 import { getApi, putApi } from "services/CommonService";
 import { APIS } from "constants/api.constant";
+import { HiEye } from "react-icons/hi";
+import { useNavigate } from "react-router-dom";
 
 const userTypeOptions = [
   { value: "accepted", label: "Accepted" },
@@ -35,6 +37,7 @@ const Properties = () => {
     userTypeOptions[0].value
   );
   const [actionType, setActionType] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchProperties();
@@ -283,6 +286,26 @@ const Properties = () => {
           >
             {isActive ? "Active" : "Inactive"}
           </span>
+        );
+      },
+    },
+    {
+      Header: "More Actions",
+      id: "actions",
+      accessor: (row) => row,
+      Cell: ({ row }) => {
+        const user = row.original;
+
+        return (
+          <div className="flex items-center gap-2">
+            <Button
+              size="sm"
+              variant="link"
+              onClick={() => navigate(`/app/properties/${user._id}`)}
+            >
+              <HiEye size={20} />
+            </Button>
+          </div>
         );
       },
     },
